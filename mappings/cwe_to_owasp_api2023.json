@@ -1,0 +1,32 @@
+{
+  "version": "2023",
+  "description": "Mapeo de debilidades CWE hacia las categorías de OWASP API Security Top 10:2023",
+  "mappings": {
+    "CWE-639": {"owasp_api_id": "API1:2023", "name": "Broken Object Level Authorization (BOLA)", "status": "evaluable"},
+    "CWE-284": {"owasp_api_id": "API1:2023", "name": "Improper Access Control to Object", "status": "evaluable"},
+
+    "CWE-287": {"owasp_api_id": "API2:2023", "name": "Broken Authentication", "status": "evaluable"},
+    "CWE-306": {"owasp_api_id": "API2:2023", "name": "Missing Authentication for Critical API Function", "status": "evaluable"},
+    "CWE-798": {"owasp_api_id": "API2:2023", "name": "Hard-coded API Keys or JWT Secrets", "status": "evaluable"},
+
+    "CWE-915": {"owasp_api_id": "API3:2023", "name": "Improperly Controlled Modification of Dynamically-Determined Object Attributes (Mass Assignment)", "status": "evaluable"},
+    "CWE-213": {"owasp_api_id": "API3:2023", "name": "Exposure of Sensitive Information Through Object Properties", "status": "evaluable"},
+
+    "CWE-770": {"owasp_api_id": "API4:2023", "name": "Allocation of Resources Without Limits or Throttling", "status": "no_evaluada", "reason": "Requiere análisis dinámico de tasa de consumo y pruebas de estrés en runtime"},
+
+    "CWE-862": {"owasp_api_id": "API5:2023", "name": "Broken Function Level Authorization (BFLA)", "status": "evaluable"},
+    "CWE-285": {"owasp_api_id": "API5:2023", "name": "Improper Authorization on Administrative API Endpoints", "status": "evaluable"},
+
+    "CWE-799": {"owasp_api_id": "API6:2023", "name": "Improper Control of Interaction Frequency", "status": "no_evaluada", "reason": "Requiere análisis contextual de flujos de negocio"},
+
+    "CWE-918": {"owasp_api_id": "API7:2023", "name": "Server-Side Request Forgery (SSRF)", "status": "evaluable"},
+
+    "CWE-16": {"owasp_api_id": "API8:2023", "name": "Security Misconfiguration in API Gateway or Microservice", "status": "evaluable"},
+    "CWE-942": {"owasp_api_id": "API8:2023", "name": "Permissive CORS Policy in REST API", "status": "evaluable"},
+    "CWE-209": {"owasp_api_id": "API8:2023", "name": "Detailed Stack Trace Leakage in API JSON Responses", "status": "evaluable"},
+
+    "CWE-1059": {"owasp_api_id": "API9:2023", "name": "Improper Inventory Management (Shadow/Zombie APIs)", "status": "no_evaluada", "reason": "Requiere catálogo centralizado de endpoints y trazabilidad de tráfico"},
+
+    "CWE-20": {"owasp_api_id": "API10:2023", "name": "Unsafe Consumption of APIs", "status": "evaluable"}
+  }
+}

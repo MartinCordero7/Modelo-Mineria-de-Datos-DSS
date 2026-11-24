@@ -1,0 +1,52 @@
+{
+  "dataset_name": "vulnminer_microservices_dataset",
+  "version": "1.0.0",
+  "description": "Dataset etiquetado para minería de datos y clasificación supervisada de vulnerabilidades en arquitecturas de microservicios según OWASP Top 10:2025 y OWASP API Security 2023.",
+  "total_records_target": 550,
+  "fields": {
+    "id": {
+      "type": "string",
+      "description": "Identificador único del registro (ej. VULN-PY-001, SAFE-JS-015)."
+    },
+    "code_snippet": {
+      "type": "string",
+      "description": "Fragmento de código fuente o bloque de configuración a analizar."
+    },
+    "language": {
+      "type": "string",
+      "description": "Lenguaje de programación o formato del archivo (python, javascript, yaml, dockerfile)."
+    },
+    "source": {
+      "type": "string",
+      "description": "Repositorio, suite o estándar de origen verificable (NIST SARD, OWASP Benchmark, CVE GitHub, Lab ESPE)."
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Identificador del proyecto o repositorio de procedencia, utilizado para GroupShuffleSplit."
+    },
+    "vulnerability_type": {
+      "type": "string",
+      "description": "Denominación técnica de la vulnerabilidad o 'Safe Code / Remediated' si es seguro."
+    },
+    "is_vulnerable": {
+      "type": "integer",
+      "description": "Etiqueta binaria: 1 = vulnerable / sospechoso, 0 = no vulnerable / benigno."
+    },
+    "cwe_id": {
+      "type": "string",
+      "description": "Identificador de debilidad Common Weakness Enumeration (ej. CWE-89, CWE-79, None)."
+    },
+    "owasp_web": {
+      "type": "string",
+      "description": "Categoría aplicable de OWASP Top 10:2025 (ej. A05:2025, A01:2025, None)."
+    },
+    "owasp_api": {
+      "type": "string",
+      "description": "Categoría aplicable de OWASP API Security Top 10:2023 (ej. API1:2023, API8:2023, None)."
+    },
+    "file_type": {
+      "type": "string",
+      "description": "Clase de archivo analizado (source_code, configuration)."
+    }
+  }
+}

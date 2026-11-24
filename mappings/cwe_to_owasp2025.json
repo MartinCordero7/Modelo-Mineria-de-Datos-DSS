@@ -1,0 +1,45 @@
+{
+  "version": "2025",
+  "description": "Mapeo de debilidades CWE hacia las categorías de OWASP Top 10:2025",
+  "mappings": {
+    "CWE-22": {"owasp_id": "A01:2025", "name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')", "status": "evaluable"},
+    "CWE-23": {"owasp_id": "A01:2025", "name": "Relative Path Traversal", "status": "evaluable"},
+    "CWE-284": {"owasp_id": "A01:2025", "name": "Improper Access Control", "status": "evaluable"},
+    "CWE-639": {"owasp_id": "A01:2025", "name": "Authorization Bypass Through User-Controlled Key", "status": "evaluable"},
+    "CWE-862": {"owasp_id": "A01:2025", "name": "Missing Authorization", "status": "evaluable"},
+    "CWE-863": {"owasp_id": "A01:2025", "name": "Incorrect Authorization", "status": "evaluable"},
+
+    "CWE-16": {"owasp_id": "A02:2025", "name": "Configuration", "status": "evaluable"},
+    "CWE-200": {"owasp_id": "A02:2025", "name": "Exposure of Sensitive Information to an Unauthorized Actor", "status": "evaluable"},
+    "CWE-611": {"owasp_id": "A02:2025", "name": "Improper Restriction of XML External Entity Reference", "status": "evaluable"},
+    "CWE-1004": {"owasp_id": "A02:2025", "name": "Sensitive Cookie Without 'HttpOnly' Flag", "status": "evaluable"},
+    "CWE-942": {"owasp_id": "A02:2025", "name": "Permissive Cross-Domain Policy with Untrusted Domains (CORS)", "status": "evaluable"},
+
+    "CWE-1395": {"owasp_id": "A03:2025", "name": "Dependency on Vulnerable Third-Party Component", "status": "no_evaluada", "reason": "Requiere análisis SCA dinámico de paquetes"},
+
+    "CWE-327": {"owasp_id": "A04:2025", "name": "Use of a Broken or Risky Cryptographic Algorithm", "status": "evaluable"},
+    "CWE-328": {"owasp_id": "A04:2025", "name": "Use of Weak Hash", "status": "evaluable"},
+    "CWE-330": {"owasp_id": "A04:2025", "name": "Use of Insufficiently Random Values", "status": "evaluable"},
+    "CWE-798": {"owasp_id": "A04:2025", "name": "Use of Hard-coded Credentials", "status": "evaluable"},
+
+    "CWE-78": {"owasp_id": "A05:2025", "name": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')", "status": "evaluable"},
+    "CWE-79": {"owasp_id": "A05:2025", "name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')", "status": "evaluable"},
+    "CWE-89": {"owasp_id": "A05:2025", "name": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')", "status": "evaluable"},
+    "CWE-94": {"owasp_id": "A05:2025", "name": "Improper Control of Generation of Code ('Code Injection')", "status": "evaluable"},
+    "CWE-95": {"owasp_id": "A05:2025", "name": "Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')", "status": "evaluable"},
+
+    "CWE-73": {"owasp_id": "A06:2025", "name": "External Control of File Name or Path", "status": "pendiente_revision"},
+
+    "CWE-287": {"owasp_id": "A07:2025", "name": "Improper Authentication", "status": "evaluable"},
+    "CWE-306": {"owasp_id": "A07:2025", "name": "Missing Authentication for Critical Function", "status": "evaluable"},
+    "CWE-522": {"owasp_id": "A07:2025", "name": "Insufficiently Protected Credentials", "status": "evaluable"},
+    "CWE-798_AUTH": {"owasp_id": "A07:2025", "name": "Hard-coded Authentication Secrets", "status": "evaluable"},
+
+    "CWE-502": {"owasp_id": "A08:2025", "name": "Deserialization of Untrusted Data", "status": "evaluable"},
+
+    "CWE-778": {"owasp_id": "A09:2025", "name": "Insufficient Logging", "status": "pendiente_revision", "reason": "Requiere verificación de políticas operativas de auditoría"},
+
+    "CWE-209": {"owasp_id": "A10:2025", "name": "Generation of Error Message Containing Sensitive Information", "status": "evaluable"},
+    "CWE-703": {"owasp_id": "A10:2025", "name": "Improper Check or Handling of Exceptional Conditions", "status": "evaluable"}
+  }
+}

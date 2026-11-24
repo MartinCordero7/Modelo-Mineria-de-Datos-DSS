@@ -1,0 +1,188 @@
+{
+  "standards": {
+    "owasp_top_10_2025": [
+      {
+        "id": "A01:2025",
+        "name": "Pérdida de control de acceso (Broken Access Control)",
+        "description": "Fallas que permiten a los atacantes eludir los controles de autorización y actuar como usuarios estándar o administradores, o acceder a objetos no autorizados.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-22", "CWE-23", "CWE-284", "CWE-639", "CWE-862"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Análisis de parámetros de rutas sin validación de pertenencia", "Falta de decoradores/middlewares de autorización", "Path traversal"]
+      },
+      {
+        "id": "A02:2025",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "Configuraciones inseguras por defecto, puertos abiertos innecesariamente, encabezados HTTP ausentes, modo depuración activado o políticas CORS permisivas.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-16", "CWE-200", "CWE-611", "CWE-1004", "CWE-942"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Inspección estática de application.yml", "docker-compose con puertos expuestos a 0.0.0.0", "Headers CORS '*'"]
+      },
+      {
+        "id": "A03:2025",
+        "name": "Fallas en la cadena de suministro de software (Software Supply Chain Failures)",
+        "description": "Uso de dependencias con vulnerabilidades conocidas o componentes desactualizados sin firma de integridad.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-1395"],
+        "evaluation_status": "no_evaluada",
+        "detection_mechanisms": ["Requiere integración con bases de datos dinámicas de CVE/OSV"]
+      },
+      {
+        "id": "A04:2025",
+        "name": "Fallas criptográficas (Cryptographic Failures)",
+        "description": "Exposición de datos sensibles en tránsito o reposo, uso de algoritmos débiles (MD5, SHA1, DES) o claves criptográficas hardcodeadas.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-327", "CWE-328", "CWE-330", "CWE-798"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Detección léxica y sintáctica de primitivas criptográficas obsoletas", "Identificación de secrets en código fuente"]
+      },
+      {
+        "id": "A05:2025",
+        "name": "Inyección (Injection)",
+        "description": "Inyección de SQL, comandos de sistema operativo, código o expresiones evaluadas dinámicamente debido a datos no confiables.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-95"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["AST de concatenación de cadenas en llamadas SQL", "Uso de eval(), exec(), child_process.exec()"]
+      },
+      {
+        "id": "A06:2025",
+        "name": "Diseño inseguro (Insecure Design)",
+        "description": "Defectos en el diseño de arquitectura y patrones de seguridad que no pueden corregirse únicamente con una implementación perfecta.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-73"],
+        "evaluation_status": "pendiente_revision",
+        "detection_mechanisms": ["Requiere modelado de amenazas manual"]
+      },
+      {
+        "id": "A07:2025",
+        "name": "Fallas de autenticación (Authentication Failures)",
+        "description": "Confirmación errónea de la identidad del usuario, tokens de sesión débiles o ausencia de autenticación en funciones críticas.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-287", "CWE-306", "CWE-522"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Rutas REST sin validación de JWT", "Manejo de contraseñas sin hash"]
+      },
+      {
+        "id": "A08:2025",
+        "name": "Fallas en la integridad del software o de los datos (Software or Data Integrity Failures)",
+        "description": "Código e infraestructura que no protegen contra violaciones de integridad, como deserialización no segura.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-502"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Uso de pickle.loads, yaml.load sin SafeLoader"]
+      },
+      {
+        "id": "A09:2025",
+        "name": "Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)",
+        "description": "Registro insuficiente de eventos de seguridad y transacciones críticas que impiden detectar intrusiones.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-778"],
+        "evaluation_status": "pendiente_revision",
+        "detection_mechanisms": ["Auditoría de políticas operativas de telemetría"]
+      },
+      {
+        "id": "A10:2025",
+        "name": "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)",
+        "description": "Captura inadecuada de excepciones, omisión de errores o divulgación de stack traces internos al cliente.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": ["CWE-209", "CWE-703"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Bloques try/except que retornan el objeto de excepción directamente en respuestas HTTP"]
+      }
+    ],
+    "owasp_api_security_top_10_2023": [
+      {
+        "id": "API1:2023",
+        "name": "Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA)",
+        "description": "La API expone endpoints que manejan identificadores de objetos sin verificar que el usuario autenticado sea el legítimo propietario.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-639", "CWE-284"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Endpoints REST con path params de IDs de usuario consultados en BD sin vincular al token del sujeto"]
+      },
+      {
+        "id": "API2:2023",
+        "name": "Autenticación incorrecta (Broken Authentication)",
+        "description": "Mecanismos de autenticación deficientes que permiten comprometer tokens o hacerse pasar por otros usuarios.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-287", "CWE-306", "CWE-798"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Tokens JWT sin verificar firma ('none'), claves simétricas hardcodeadas en controladores"]
+      },
+      {
+        "id": "API3:2023",
+        "name": "Autorización incorrecta a nivel de propiedades del objeto (Broken Object Property Level Authorization)",
+        "description": "Exposición excesiva de datos de objetos o manipulación de propiedades sensibles mediante asignación masiva (Mass Assignment).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-915", "CWE-213"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Asignación directa de req.body o request.json() a modelos ORM sin DTO / lista blanca"]
+      },
+      {
+        "id": "API4:2023",
+        "name": "Consumo ilimitado de recursos (Unrestricted Resource Consumption)",
+        "description": "Falta de límites en el tamaño de solicitudes, paginación o tasa de llamadas (Rate Limiting).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-770"],
+        "evaluation_status": "no_evaluada",
+        "reason": "Requiere pruebas de estrés dinámicas y métricas de consumo en tiempo de ejecución"
+      },
+      {
+        "id": "API5:2023",
+        "name": "Autorización incorrecta a nivel de función (Broken Function Level Authorization - BFLA)",
+        "description": "Endpoints administrativos o privilegiados accesibles por usuarios con roles regulares debido a falta de verificación de rol/función.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-862", "CWE-285"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Rutas '/admin/*' o '/management/*' sin comprobación de roles requeridos"]
+      },
+      {
+        "id": "API6:2023",
+        "name": "Acceso ilimitado a flujos de negocio sensibles (Unrestricted Access to Sensitive Business Flows)",
+        "description": "Automatización abusiva de flujos legítimos (ej. compra de boletos, creación de cuentas masivas).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-799"],
+        "evaluation_status": "no_evaluada",
+        "reason": "Requiere análisis de lógica de negocio contextual"
+      },
+      {
+        "id": "API7:2023",
+        "name": "Falsificación de solicitudes del lado del servidor (Server Side Request Forgery - SSRF)",
+        "description": "La API obtiene un recurso remoto utilizando una URI suministrada por el usuario sin validación estricta de destino.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-918"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Llamadas a requests/fetch/axios pasando parámetros directos de query o body"]
+      },
+      {
+        "id": "API8:2023",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "APIs mal configuradas con mensajes de error detallados, CORS excesivamente permisivos o interfaces de depuración habilitadas.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-16", "CWE-942", "CWE-209"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Documentación interactiva Swagger expuesta en microservicios productivos, headers faltantes"]
+      },
+      {
+        "id": "API9:2023",
+        "name": "Gestión inadecuada del inventario de API (Improper Inventory Management)",
+        "description": "Presencia de versiones obsoletas o endpoints no documentados (APIs zombi/sombra) que no aplican parches de seguridad.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-1059"],
+        "evaluation_status": "no_evaluada",
+        "reason": "Requiere inventario cruzado de infraestructura y gateways de producción"
+      },
+      {
+        "id": "API10:2023",
+        "name": "Consumo inseguro de API (Unsafe Consumption of APIs)",
+        "description": "Confiar ciegamente en datos provenientes de APIs de terceros o microservicios adyacentes sin validación.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": ["CWE-20"],
+        "evaluation_status": "evaluable",
+        "detection_mechanisms": ["Procesamiento directo de respuestas JSON de terceros sin validación de esquema"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+"""
+Definición de unidades de hallazgo y clase base para analizadores estáticos de VULNMINER.
+"""
+
+from abc import ABC, abstractmethod
+from pathlib import Path
+from typing import List, Optional, Dict, Any
+
+class CodeFindingUnit:
+    """
+    Representa una unidad de código extraída (función, bloque de configuración o endpoint)
+    para ser evaluada por el pipeline de Machine Learning y el motor de clasificación.
+    """
+    def __init__(
+        self,
+        service_name: str,
+        file_path: Path,
+        line_start: int,
+        line_end: int,
+        snippet: str,
+        language: str,
+        evidence: str,
+        file_type: str = "source_code",
+        cwe_hint: Optional[str] = None
+    ):
+        self.service_name = service_name
+        self.file_path = file_path
+        self.line_start = line_start
+        self.line_end = line_end
+        self.snippet = snippet
+        self.language = language
+        self.evidence = evidence
+        self.file_type = file_type
+        self.cwe_hint = cwe_hint
+
+        # Campos rellenados tras la inferencia del modelo
+        self.is_vulnerable_pred: int = 0
+        self.confidence: float = 0.0
+        self.owasp_web: Optional[str] = None
+        self.owasp_api: Optional[str] = None
+        self.cwe_id: Optional[str] = None
+        self.severity: str = "Informativa"
+        self.severity_justification: str = ""
+        self.recommendation: str = ""
+        self.verification_status: str = "Pendiente de revisión"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "id": f"{self.service_name}_{self.file_path.name}_{self.line_start}",
+            "service": self.service_name,
+            "file": str(self.file_path),
+            "line": self.line_start,
+            "line_end": self.line_end,
+            "language": self.language,
+            "description": f"Patrón sospechoso detectado en {self.file_path.name} (Línea {self.line_start})",
+            "evidence": self.evidence,
+            "owasp_web": self.owasp_web or "None",
+            "owasp_api": self.owasp_api or "None",
+            "cwe": self.cwe_id or "CWE-NoDefinida",
+            "confidence": round(float(self.confidence), 4),
+            "severity": self.severity,
+            "severity_justification": self.severity_justification,
+            "recommendation": self.recommendation,
+            "verification_status": self.verification_status,
+            "code_snippet": self.snippet
+        }
+
+class BaseAnalyzer(ABC):
+    """Interfaz abstracta para los analizadores de código y configuración."""
+    @abstractmethod
+    def analyze(self, file_path: Path, service_name: str) -> List[CodeFindingUnit]:
+        pass

@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "source_id": "NIST-SARD",
+      "name": "NIST Software Assurance Reference Dataset",
+      "url": "https://samate.nist.gov/SARD/",
+      "license": "Public Domain (US Government)",
+      "languages": ["python", "javascript"],
+      "cwes_covered": ["CWE-89", "CWE-78", "CWE-79", "CWE-22", "CWE-327", "CWE-502"],
+      "description": "Casos de prueba sintéticos y de producción curados por NIST con pares 'bad' (vulnerables) y 'good' (seguros remediados)."
+    },
+    {
+      "source_id": "OWASP-BENCHMARK-EXT",
+      "name": "OWASP Benchmark & Vulnerable Apps Suites (NodeGoat, Juice Shop, PyGoat)",
+      "url": "https://owasp.org/www-project-benchmark/",
+      "license": "Apache-2.0 / MIT",
+      "languages": ["python", "javascript"],
+      "cwes_covered": ["CWE-89", "CWE-79", "CWE-287", "CWE-639", "CWE-915", "CWE-918"],
+      "description": "Controladores y microservicios representativos de aplicaciones web y APIs modernas con vulnerabilidades documentadas."
+    },
+    {
+      "source_id": "CVE-GITHUB-ADVISORIES",
+      "name": "GitHub Security Advisories & Public CVE Patches",
+      "url": "https://github.com/advisories",
+      "license": "Open Source Licenses (MIT, Apache-2.0)",
+      "languages": ["python", "javascript"],
+      "cwes_covered": ["CWE-918", "CWE-639", "CWE-209", "CWE-798"],
+      "description": "Commits de vulnerabilidad y parches de remediación correspondientes extraídos de proyectos reales de microservicios."
+    },
+    {
+      "source_id": "ESPE-SEC-LAB",
+      "name": "Casos Controlados de Arquitecturas de Microservicios ESPE",
+      "url": "Internal Laboratory Dataset",
+      "license": "Educational / Academic Use",
+      "languages": ["python", "javascript", "yaml", "dockerfile"],
+      "cwes_covered": ["CWE-16", "CWE-942", "CWE-1004", "CWE-639", "CWE-798", "CWE-209"],
+      "description": "Microservicios FastAPI, Express y configuraciones Docker/Compose diseñados específicamente para modelar fallas en arquitecturas distribuidas."
+    }
+  ]
+}
