@@ -1,55 +1,55 @@
 {
   "version": "1.0.0",
-  "best_binary_model": "random_forest",
-  "best_multilabel_model": "logistic_regression",
+  "best_binary_model": "logistic_regression",
+  "best_multilabel_model": "random_forest",
   "binary_test_metrics": {
-    "accuracy": 0.8979591836734694,
-    "precision": 0.8863636363636364,
+    "accuracy": 1.0,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1_score": 0.9397590361445783,
-    "roc_auc": 0.9615384615384616
+    "f1_score": 1.0,
+    "roc_auc": 1.0
   },
   "multilabel_test_metrics": {
-    "hamming_loss": 0.007849293563579277,
-    "micro_f1": 0.9659863945578231,
-    "macro_f1": 0.6720647773279352
+    "hamming_loss": 0.0,
+    "micro_f1": 1.0,
+    "macro_f1": 1.0
   },
   "category_metrics": {
     "A01:2025": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 32
+      "support": 24
     },
     "A02:2025": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 12
+      "support": 6
     },
     "A04:2025": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
-      "support": 0
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 6
     },
     "A05:2025": {
-      "precision": 0.5833333333333334,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1_score": 0.7368421052631579,
-      "support": 14
+      "f1_score": 1.0,
+      "support": 26
     },
     "A07:2025": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 14
+      "support": 12
     },
     "A08:2025": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
-      "support": 0
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 6
     },
     "A10:2025": {
       "precision": 1.0,
@@ -61,37 +61,37 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 20
+      "support": 6
     },
     "API2:2023": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 14
+      "support": 12
     },
     "API3:2023": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
-      "support": 0
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 6
     },
     "API5:2023": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
-      "support": 0
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 6
     },
     "API7:2023": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 12
+      "support": 6
     },
     "API8:2023": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 18
+      "support": 12
     }
   },
   "labels": [

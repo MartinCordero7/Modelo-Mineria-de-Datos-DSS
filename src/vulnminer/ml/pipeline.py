@@ -96,6 +96,11 @@ def build_binary_classifier(model_type="random_forest", random_state=42):
             random_state=random_state,
             n_jobs=-1
         )
+    elif model_type == "svm":
+        from sklearn.svm import LinearSVC
+        from sklearn.calibration import CalibratedClassifierCV
+        base_svc = LinearSVC(C=1.0, class_weight="balanced", random_state=random_state)
+        clf = CalibratedClassifierCV(base_svc)
     else:
         raise ValueError(f"Tipo de modelo no soportado: {model_type}")
 
@@ -125,6 +130,9 @@ def build_multilabel_classifier(model_type="random_forest", random_state=42):
             random_state=random_state,
             n_jobs=-1
         )
+    elif model_type == "svm":
+        from sklearn.svm import LinearSVC
+        base_estimator = LinearSVC(C=1.0, class_weight="balanced", random_state=random_state)
     else:
         raise ValueError(f"Tipo de modelo no soportado: {model_type}")
 

@@ -5,6 +5,23 @@ Definición de unidades de hallazgo y clase base para analizadores estáticos de
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import List, Optional, Dict, Any
+from vulnminer.utils.sanitizer import mask_sensitive_data
+
+MAX_FILE_SIZE_BYTES = 1024 * 1024  # 1 MB máximo por archivo
+
+def is_binary_or_huge(file_path: Path) -> bool:
+    """Verifica si el archivo es binario o excede el límite de tamaño seguro."""
+    try:
+        stat = file_path.stat()
+        if stat.st_size > MAX_FILE_SIZE_BYTES:
+            return True
+        with open(file_path, "rb") as f:
+            chunk = f.read(1024)
+            if b"\0" in chunk:
+                return True
+    except Exception:
+        return True
+    return False
 
 class CodeFindingUnit:
     """
@@ -39,6 +56,7 @@ class CodeFindingUnit:
         self.owasp_web: Optional[str] = None
         self.owasp_api: Optional[str] = None
         self.cwe_id: Optional[str] = None
+        self.problem_description: str = "Patrón de vulnerabilidad potencial detectado"
         self.severity: str = "Informativa"
         self.severity_justification: str = ""
         self.recommendation: str = ""
@@ -52,8 +70,8 @@ class CodeFindingUnit:
             "line": self.line_start,
             "line_end": self.line_end,
             "language": self.language,
-            "description": f"Patrón sospechoso detectado en {self.file_path.name} (Línea {self.line_start})",
-            "evidence": self.evidence,
+            "description": self.problem_description,
+            "evidence": mask_sensitive_data(self.evidence),
             "owasp_web": self.owasp_web or "None",
             "owasp_api": self.owasp_api or "None",
             "cwe": self.cwe_id or "CWE-NoDefinida",
@@ -62,7 +80,7 @@ class CodeFindingUnit:
             "severity_justification": self.severity_justification,
             "recommendation": self.recommendation,
             "verification_status": self.verification_status,
-            "code_snippet": self.snippet
+            "code_snippet": mask_sensitive_data(self.snippet)
         }
 
 class BaseAnalyzer(ABC):

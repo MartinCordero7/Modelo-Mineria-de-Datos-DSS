@@ -6,11 +6,13 @@ Utiliza el árbol de sintaxis abstracta (AST) para extraer funciones, métodos y
 import ast
 from pathlib import Path
 from typing import List
-from vulnminer.analyzers.base import BaseAnalyzer, CodeFindingUnit
+from vulnminer.analyzers.base import BaseAnalyzer, CodeFindingUnit, is_binary_or_huge
 
 class PythonAnalyzer(BaseAnalyzer):
     def analyze(self, file_path: Path, service_name: str) -> List[CodeFindingUnit]:
         units: List[CodeFindingUnit] = []
+        if is_binary_or_huge(file_path):
+            return units
         try:
             with open(file_path, "r", encoding="utf-8", errors="replace") as f:
                 content = f.read()

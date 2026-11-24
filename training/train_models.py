@@ -70,7 +70,7 @@ def main():
     # FASE 4: MODEL - CLASIFICADOR BINARIO (NIVEL 1)
     # =========================================================================
     print("\n--- 1. COMPARACIÓN MODELOS BINARIOS (Vulnerable vs Seguro) ---")
-    algorithms = ["logistic_regression", "random_forest"]
+    algorithms = ["logistic_regression", "random_forest", "svm"]
     binary_results = {}
     fitted_binary_models = {}
 

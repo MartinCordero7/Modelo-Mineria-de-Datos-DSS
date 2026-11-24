@@ -79,6 +79,9 @@ class ConsoleReporter:
             finding_text.append(f"Debilidad:    ", style="bold yellow")
             finding_text.append(f"{f.cwe_id}\n\n")
 
+            finding_text.append(f"Problema potencial:\n", style="bold red")
+            finding_text.append(f"{f.problem_description}\n\n")
+
             finding_text.append(f"Evidencia:    ", style="bold")
             finding_text.append(f"{f.evidence}\n")
             finding_text.append(f"Confianza:    ", style="bold")

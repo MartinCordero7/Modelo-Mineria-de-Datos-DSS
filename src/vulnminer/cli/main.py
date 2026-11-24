@@ -37,7 +37,8 @@ def scan(
     path: str = typer.Argument(".", help="Directorio raíz del proyecto o microservicio a escanear."),
     standards: str = typer.Option("owasp2025,api2023", "--standards", "-s", help="Estándares de seguridad a evaluar separados por comas."),
     format: str = typer.Option("json,html", "--format", "-f", help="Formatos de reporte a exportar (json, html)."),
-    output: str = typer.Option("./reports", "--output", "-o", help="Directorio destino para guardar los reportes generados.")
+    output: str = typer.Option("./reports", "--output", "-o", help="Directorio destino para guardar los reportes generados."),
+    exclude: Optional[str] = typer.Option(None, "--exclude", "-e", help="Directorios adicionales a excluir separados por comas.")
 ):
     """
     Ejecuta un análisis estático inteligente sobre la arquitectura de microservicios.
@@ -50,8 +51,10 @@ def scan(
         console.print(f"[bold red]Error:[/bold red] La ruta especificada no existe: {project_path}")
         raise typer.Exit(code=1)
 
+    custom_excl = set([d.strip() for d in exclude.split(",") if d.strip()]) if exclude else None
+
     with console.status("[bold green]Descubriendo microservicios y mapeando arquitectura...[/bold green]", spinner="dots"):
-        discovery = ServiceDiscovery(root_path=str(project_path))
+        discovery = ServiceDiscovery(root_path=str(project_path), custom_exclusions=custom_excl)
         services = discovery.discover_services()
 
     # Recolectar archivos por analizador

@@ -90,6 +90,25 @@ class InferenceEngine:
                     primary_code = unit.owasp_api or unit.owasp_web or "A05:2025"
                     unit.cwe_id = self.cwe_mapper.infer_cwe_from_owasp(primary_code)
 
+                # Asignar descripción clara del problema potencial
+                descriptions = {
+                    "A01:2025": "Pérdida de control de acceso / Manipulación no autorizada de recursos",
+                    "A02:2025": "Configuración de seguridad incorrecta en servicio o contenedor",
+                    "A04:2025": "Fallas criptográficas / Uso de algoritmos o claves débiles",
+                    "A05:2025": "Inyección de código / SQL dinámico sin sanitizar",
+                    "A07:2025": "Fallas de autenticación / Secretos hardcodeados en código",
+                    "A08:2025": "Fallas de integridad / Deserialización insegura de objetos",
+                    "A10:2025": "Manejo inadecuado de excepciones / Divulgación de trazas técnicas",
+                    "API1:2023": "Autorización insuficiente a nivel de objeto (BOLA)",
+                    "API2:2023": "Autenticación rota en endpoint de microservicio",
+                    "API3:2023": "Asignación masiva / Exposición indebida de propiedades de objeto",
+                    "API5:2023": "Autorización rota a nivel de función (BFLA)",
+                    "API7:2023": "Falsificación de solicitudes del lado del servidor (SSRF)",
+                    "API8:2023": "Configuración de seguridad incorrecta en API"
+                }
+                primary_key = unit.owasp_api or unit.owasp_web or ""
+                unit.problem_description = descriptions.get(primary_key, "Patrón de vulnerabilidad potencial detectado")
+
                 # Calcular severidad independiente, estado y recomendaciones
                 sev, just, rec, stat = calculate_severity_and_status(
                     confidence=unit.confidence,

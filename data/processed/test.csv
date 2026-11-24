@@ -1,272 +1,385 @@
 id,code_snippet,language,source,project_id,vulnerability_type,is_vulnerable,cwe_id,owasp_web,owasp_api,file_type
-VULN-JS-0063,"router.get('/orders/search', (req, res) => {
-    const q = req.query.id;
-    const sql = `SELECT * FROM orders WHERE id = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0067,"router.get('/credentials/search', (req, res) => {
-    const q = req.query.username;
-    const sql = `SELECT * FROM credentials WHERE username = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0071,"router.get('/invoices/search', (req, res) => {
-    const q = req.query.role;
-    const sql = `SELECT * FROM invoices WHERE role = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0075,"router.get('/users/search', (req, res) => {
-    const q = req.query.id;
-    const sql = `SELECT * FROM users WHERE id = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0079,"router.get('/products/search', (req, res) => {
-    const q = req.query.username;
-    const sql = `SELECT * FROM products WHERE username = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0083,"router.get('/accounts/search', (req, res) => {
-    const q = req.query.role;
-    const sql = `SELECT * FROM accounts WHERE role = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-JS-0087,"router.get('/customers/search', (req, res) => {
-    const q = req.query.id;
-    const sql = `SELECT * FROM customers WHERE id = '${q}'`;
-    db.query(sql, (err, rows) => res.json(rows));
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p3,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
-VULN-PY-0111,"import os
-def ping_host_0(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0115,"import os
-def ping_host_4(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0119,"import os
-def ping_host_8(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0123,"import os
-def ping_host_12(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0127,"import os
-def ping_host_16(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0131,"import os
-def ping_host_20(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-VULN-PY-0135,"import os
-def ping_host_24(request):
-    ip = request.POST.get('ip')
-    cmd = f'ping -c 1 {ip}'
-    return os.system(cmd)",python,NIST-SARD,nist_sard_cwe78_p1,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
-SAFE-PY-0136,"import subprocess, shlex
-def safe_ping_0(ip_address):
+VULN-PY-0005,"def find_by_role_4(req):
+    val = req.args.get('role')
+    sql = f'SELECT id, name FROM products WHERE role = \'{val}\' '
+    return psycopg2_conn.cursor().execute(sql)",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0010,"def get_record_9(user_input):
+    query = f'SELECT * FROM orders WHERE account_number = ' + user_input
+    return psycopg2_conn.execute(query).fetchall()",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0015,"def query_users_14(search_term):
+    stmt = 'SELECT * FROM users WHERE id LIKE ""%' + search_term + '%""'
+    return psycopg2_conn.raw(stmt)",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0020,"def find_by_email_19(req):
+    val = req.args.get('email')
+    sql = f'SELECT id, name FROM customers WHERE email = \'{val}\' '
+    return psycopg2_conn.cursor().execute(sql)",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0025,"def get_record_24(user_input):
+    query = f'SELECT * FROM invoices WHERE username = ' + user_input
+    return psycopg2_conn.execute(query).fetchall()",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0030,"def query_accounts_29(search_term):
+    stmt = 'SELECT * FROM accounts WHERE api_key LIKE ""%' + search_term + '%""'
+    return psycopg2_conn.raw(stmt)",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+VULN-PY-0035,"def find_by_role_34(req):
+    val = req.args.get('role')
+    sql = f'SELECT id, name FROM credentials WHERE role = \'{val}\' '
+    return psycopg2_conn.cursor().execute(sql)",python,NIST-SARD,nist_sard_cwe89_p5,SQL Injection (Concatenated Query),1,CWE-89,A05:2025,None,source_code
+SAFE-PY-0039,"def get_secure_record_3(db_conn, account_number_param):
+    query = 'SELECT * FROM invoices WHERE account_number = ?'
+    return db_conn.execute(query, (account_number_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+SAFE-PY-0043,"def get_secure_record_7(db_conn, email_param):
+    query = 'SELECT * FROM users WHERE email = ?'
+    return db_conn.execute(query, (email_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+SAFE-PY-0047,"def get_secure_record_11(db_conn, api_key_param):
+    query = 'SELECT * FROM products WHERE api_key = ?'
+    return db_conn.execute(query, (api_key_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+SAFE-PY-0051,"def get_secure_record_15(db_conn, account_number_param):
+    query = 'SELECT * FROM accounts WHERE account_number = ?'
+    return db_conn.execute(query, (account_number_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+SAFE-PY-0055,"def get_secure_record_19(db_conn, email_param):
+    query = 'SELECT * FROM customers WHERE email = ?'
+    return db_conn.execute(query, (email_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+SAFE-PY-0059,"def get_secure_record_23(db_conn, api_key_param):
+    query = 'SELECT * FROM orders WHERE api_key = ?'
+    return db_conn.execute(query, (api_key_param,)).fetchone()",python,NIST-SARD,nist_sard_cwe89_safe_p4,Safe Code (Parametrized SQL),0,None,None,None,source_code
+VULN-JS-0064,"async function getInvoicesByAccount_number(req, res) {
+    const val = req.body.account_number;
+    const query = 'SELECT * FROM ' + 'invoices' + ' WHERE account_number = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0068,"async function getUsersByEmail(req, res) {
+    const val = req.body.email;
+    const query = 'SELECT * FROM ' + 'users' + ' WHERE email = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0072,"async function getProductsByApi_key(req, res) {
+    const val = req.body.api_key;
+    const query = 'SELECT * FROM ' + 'products' + ' WHERE api_key = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0076,"async function getAccountsByAccount_number(req, res) {
+    const val = req.body.account_number;
+    const query = 'SELECT * FROM ' + 'accounts' + ' WHERE account_number = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0080,"async function getCustomersByEmail(req, res) {
+    const val = req.body.email;
+    const query = 'SELECT * FROM ' + 'customers' + ' WHERE email = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0084,"async function getOrdersByApi_key(req, res) {
+    const val = req.body.api_key;
+    const query = 'SELECT * FROM ' + 'orders' + ' WHERE api_key = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+VULN-JS-0088,"async function getCredentialsByAccount_number(req, res) {
+    const val = req.body.account_number;
+    const query = 'SELECT * FROM ' + 'credentials' + ' WHERE account_number = \'' + val + '\'';
+    const data = await pool.query(query);
+    return res.status(200).send(data);
+}",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_p4,SQL Injection (Unsanitized Template Literal),1,CWE-89,A05:2025,None,source_code
+SAFE-JS-0093,"router.get('/orders/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM orders WHERE id = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+SAFE-JS-0096,"router.get('/customers/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM customers WHERE api_key = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+SAFE-JS-0099,"router.get('/accounts/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM accounts WHERE id = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+SAFE-JS-0102,"router.get('/products/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM products WHERE api_key = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+SAFE-JS-0105,"router.get('/users/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM users WHERE id = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+SAFE-JS-0108,"router.get('/invoices/:id', async (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT * FROM invoices WHERE api_key = $1';
+    const result = await pool.query(query, [id]);
+    return res.json(result.rows[0]);
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe89_safe_p3,Safe Code (Prepared Statement),0,None,None,None,source_code
+VULN-PY-0114,"import subprocess
+def process_file_3(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+VULN-PY-0118,"import subprocess
+def process_file_7(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+VULN-PY-0122,"import subprocess
+def process_file_11(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+VULN-PY-0126,"import subprocess
+def process_file_15(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+VULN-PY-0130,"import subprocess
+def process_file_19(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+VULN-PY-0134,"import subprocess
+def process_file_23(filename):
+    cmd = 'cat ' + filename
+    return subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE).communicate()",python,NIST-SARD,nist_sard_cwe78_p4,OS Command Injection (shell=True),1,CWE-78,A05:2025,None,source_code
+SAFE-PY-0138,"import subprocess, shlex
+def safe_ping_2(ip_address):
     # Argument list without shell=True avoids command injection
     cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p1,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0137,"import subprocess, shlex
-def safe_ping_1(ip_address):
+    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p3,Safe Code (subprocess without shell),0,None,None,None,source_code
+SAFE-PY-0141,"import subprocess, shlex
+def safe_ping_5(ip_address):
     # Argument list without shell=True avoids command injection
     cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p2,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0139,"import subprocess, shlex
-def safe_ping_3(ip_address):
+    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p3,Safe Code (subprocess without shell),0,None,None,None,source_code
+SAFE-PY-0144,"import subprocess, shlex
+def safe_ping_8(ip_address):
     # Argument list without shell=True avoids command injection
     cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p1,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0140,"import subprocess, shlex
-def safe_ping_4(ip_address):
+    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p3,Safe Code (subprocess without shell),0,None,None,None,source_code
+SAFE-PY-0147,"import subprocess, shlex
+def safe_ping_11(ip_address):
     # Argument list without shell=True avoids command injection
     cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p2,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0142,"import subprocess, shlex
-def safe_ping_6(ip_address):
+    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p3,Safe Code (subprocess without shell),0,None,None,None,source_code
+SAFE-PY-0150,"import subprocess, shlex
+def safe_ping_14(ip_address):
     # Argument list without shell=True avoids command injection
     cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p1,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0143,"import subprocess, shlex
-def safe_ping_7(ip_address):
-    # Argument list without shell=True avoids command injection
-    cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p2,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0145,"import subprocess, shlex
-def safe_ping_9(ip_address):
-    # Argument list without shell=True avoids command injection
-    cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p1,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0146,"import subprocess, shlex
-def safe_ping_10(ip_address):
-    # Argument list without shell=True avoids command injection
-    cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p2,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0148,"import subprocess, shlex
-def safe_ping_12(ip_address):
-    # Argument list without shell=True avoids command injection
-    cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p1,Safe Code (subprocess without shell),0,None,None,None,source_code
-SAFE-PY-0149,"import subprocess, shlex
-def safe_ping_13(ip_address):
-    # Argument list without shell=True avoids command injection
-    cmd = ['ping', '-c', '1', ip_address]
-    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p2,Safe Code (subprocess without shell),0,None,None,None,source_code
-VULN-PY-0209,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_3(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+    return subprocess.run(cmd, shell=False, capture_output=True, check=True)",python,NIST-SARD,nist_sard_cwe78_safe_p3,Safe Code (subprocess without shell),0,None,None,None,source_code
+VULN-JS-0153,"const exec = require('child_process');
+app.post('/api/backup', (req, res) => {
+    const path = req.body.path;
+    exec('tar -czf backup.tar.gz ' + path, (err, stdout) => res.send(stdout));
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-78,A05:2025,None,source_code
+VULN-JS-0156,"app.post('/api/calc', (req, res) => {
+    const expr = req.body.formula;
+    const result = eval(expr);
+    res.json({ result });
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-95,A05:2025,None,source_code
+VULN-JS-0159,"const exec = require('child_process');
+app.post('/api/backup', (req, res) => {
+    const path = req.body.path;
+    exec('tar -czf backup.tar.gz ' + path, (err, stdout) => res.send(stdout));
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-78,A05:2025,None,source_code
+VULN-JS-0162,"app.post('/api/calc', (req, res) => {
+    const expr = req.body.formula;
+    const result = eval(expr);
+    res.json({ result });
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-95,A05:2025,None,source_code
+VULN-JS-0165,"const exec = require('child_process');
+app.post('/api/backup', (req, res) => {
+    const path = req.body.path;
+    exec('tar -czf backup.tar.gz ' + path, (err, stdout) => res.send(stdout));
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-78,A05:2025,None,source_code
+VULN-JS-0168,"app.post('/api/calc', (req, res) => {
+    const expr = req.body.formula;
+    const result = eval(expr);
+    res.json({ result });
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_cwe78_p3,Command Injection / Dynamic Evaluation,1,CWE-95,A05:2025,None,source_code
+VULN-PY-0173,"def download_report_2(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+VULN-PY-0176,"def download_report_5(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+VULN-PY-0179,"def download_report_8(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+VULN-PY-0182,"def download_report_11(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+VULN-PY-0185,"def download_report_14(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+VULN-PY-0188,"def download_report_17(filename):
+    base_dir = '/var/reports/'
+    target_path = base_dir + filename
+    with open(target_path, 'rb') as f:
+        return f.read()",python,NIST-SARD,nist_sard_cwe22_p3,Path Traversal (Unsanitized File Access),1,CWE-22,A01:2025,None,source_code
+SAFE-PY-0193,"import os
+def safe_download_2(filename):
+    base_dir = os.path.abspath('/var/reports')
+    safe_path = os.path.abspath(os.path.join(base_dir, os.path.basename(filename)))
+    if not safe_path.startswith(base_dir):
+        raise PermissionError('Path traversal detected')
+    return open(safe_path, 'rb').read()",python,NIST-SARD,nist_sard_cwe22_safe_p3,Safe Code (Canonical Path Validation),0,None,None,None,source_code
+SAFE-PY-0196,"import os
+def safe_download_5(filename):
+    base_dir = os.path.abspath('/var/reports')
+    safe_path = os.path.abspath(os.path.join(base_dir, os.path.basename(filename)))
+    if not safe_path.startswith(base_dir):
+        raise PermissionError('Path traversal detected')
+    return open(safe_path, 'rb').read()",python,NIST-SARD,nist_sard_cwe22_safe_p3,Safe Code (Canonical Path Validation),0,None,None,None,source_code
+SAFE-PY-0199,"import os
+def safe_download_8(filename):
+    base_dir = os.path.abspath('/var/reports')
+    safe_path = os.path.abspath(os.path.join(base_dir, os.path.basename(filename)))
+    if not safe_path.startswith(base_dir):
+        raise PermissionError('Path traversal detected')
+    return open(safe_path, 'rb').read()",python,NIST-SARD,nist_sard_cwe22_safe_p3,Safe Code (Canonical Path Validation),0,None,None,None,source_code
+SAFE-PY-0202,"import os
+def safe_download_11(filename):
+    base_dir = os.path.abspath('/var/reports')
+    safe_path = os.path.abspath(os.path.join(base_dir, os.path.basename(filename)))
+    if not safe_path.startswith(base_dir):
+        raise PermissionError('Path traversal detected')
+    return open(safe_path, 'rb').read()",python,NIST-SARD,nist_sard_cwe22_safe_p3,Safe Code (Canonical Path Validation),0,None,None,None,source_code
+SAFE-PY-0205,"import os
+def safe_download_14(filename):
+    base_dir = os.path.abspath('/var/reports')
+    safe_path = os.path.abspath(os.path.join(base_dir, os.path.basename(filename)))
+    if not safe_path.startswith(base_dir):
+        raise PermissionError('Path traversal detected')
+    return open(safe_path, 'rb').read()",python,NIST-SARD,nist_sard_cwe22_safe_p3,Safe Code (Canonical Path Validation),0,None,None,None,source_code
+VULN-JS-0253,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+VULN-JS-0256,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+VULN-JS-0259,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+VULN-JS-0262,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+VULN-JS-0265,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+VULN-JS-0268,"router.get('/accounts/:accountId/statement', async (req, res) => {
+    // BOLA: Fetches statement solely by accountId param with no tenant/user check
+    const statement = await AccountService.findStatement(req.params.accountId);
+    return res.status(200).json(statement);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p3,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
+SAFE-PY-0233,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_2(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0213,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_7(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+SAFE-PY-0236,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_5(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0217,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_11(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+SAFE-PY-0239,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_8(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0221,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_15(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+SAFE-PY-0242,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_11(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0225,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_19(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+SAFE-PY-0245,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_14(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0229,"@app.get('/api/v1/orders/{order_id}')
-async def get_order_23(order_id: int, db: Session = Depends(get_db)):
-    # BOLA: Direct lookup by ID from route without verifying authenticated user owns it
-    order = db.query(Order).filter(Order.id == order_id).first()
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+SAFE-PY-0248,"@app.get('/api/v1/orders/{order_id}')
+async def get_order_secure_17(order_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Safe: filter ensures object belongs to authenticated subject
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()
     if not order:
-        raise HTTPException(status_code=404)
-    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_p4,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0251,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0252,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0254,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0255,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0257,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0258,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0260,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0261,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0263,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0264,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0266,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0267,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0269,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p1,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-JS-0270,"router.get('/accounts/:accountId/statement', async (req, res) => {
-    // BOLA: Fetches statement solely by accountId param with no tenant/user check
-    const statement = await AccountService.findStatement(req.params.accountId);
-    return res.status(200).json(statement);
-});",javascript,ESPE-SEC-LAB,espe_sec_lab_js_bola_p2,Broken Object Level Authorization (BOLA),1,CWE-639,A01:2025,API1:2023,source_code
-VULN-PY-0271,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_0(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0275,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_4(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0279,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_8(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0283,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_12(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0287,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_16(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0291,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_20(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-PY-0295,"JWT_SECRET = 'supersecret_key_12345'
-JWT_ALGORITHM = 'HS256'
-def verify_token_24(token):
-    # Hardcoded symmetric secret and insecure decode
-    return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p1,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
-VULN-JS-0312,"const jwt = require('jsonwebtoken');
+        raise HTTPException(status_code=404, detail='Order not found')
+    return order",python,ESPE-SEC-LAB,espe_sec_lab_bola_safe_p3,Safe Code (Object Ownership Enforcement),0,None,None,None,source_code
+VULN-PY-0274,"def authenticate_admin_3(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-PY-0278,"def authenticate_admin_7(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-PY-0282,"def authenticate_admin_11(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-PY-0286,"def authenticate_admin_15(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-PY-0290,"def authenticate_admin_19(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-PY-0294,"def authenticate_admin_23(username, password):
+    # Insecure plaintext check and hardcoded backdoor credentials
+    if username == 'admin' and password == 'admin1234':
+        return {'status': 'authenticated', 'role': 'root'}",python,CVE-GITHUB-ADVISORIES,cve_github_auth_p4,Hard-coded Secret / Insecure Authentication,1,CWE-798,A07:2025,API2:2023,source_code
+SAFE-PY-0298,"import os, hmac, hashlib
+def verify_password_hash_2(provided_pwd, stored_hash, salt):
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', provided_pwd.encode(), salt, 100000)
+    return hmac.compare_digest(pwd_hash, stored_hash)",python,CVE-GITHUB-ADVISORIES,cve_github_auth_safe_p3,Safe Code (PBKDF2 & Constant-Time Compare),0,None,None,None,source_code
+SAFE-PY-0301,"import os, hmac, hashlib
+def verify_password_hash_5(provided_pwd, stored_hash, salt):
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', provided_pwd.encode(), salt, 100000)
+    return hmac.compare_digest(pwd_hash, stored_hash)",python,CVE-GITHUB-ADVISORIES,cve_github_auth_safe_p3,Safe Code (PBKDF2 & Constant-Time Compare),0,None,None,None,source_code
+SAFE-PY-0304,"import os, hmac, hashlib
+def verify_password_hash_8(provided_pwd, stored_hash, salt):
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', provided_pwd.encode(), salt, 100000)
+    return hmac.compare_digest(pwd_hash, stored_hash)",python,CVE-GITHUB-ADVISORIES,cve_github_auth_safe_p3,Safe Code (PBKDF2 & Constant-Time Compare),0,None,None,None,source_code
+SAFE-PY-0307,"import os, hmac, hashlib
+def verify_password_hash_11(provided_pwd, stored_hash, salt):
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', provided_pwd.encode(), salt, 100000)
+    return hmac.compare_digest(pwd_hash, stored_hash)",python,CVE-GITHUB-ADVISORIES,cve_github_auth_safe_p3,Safe Code (PBKDF2 & Constant-Time Compare),0,None,None,None,source_code
+SAFE-PY-0310,"import os, hmac, hashlib
+def verify_password_hash_14(provided_pwd, stored_hash, salt):
+    pwd_hash = hashlib.pbkdf2_hmac('sha256', provided_pwd.encode(), salt, 100000)
+    return hmac.compare_digest(pwd_hash, stored_hash)",python,CVE-GITHUB-ADVISORIES,cve_github_auth_safe_p3,Safe Code (PBKDF2 & Constant-Time Compare),0,None,None,None,source_code
+VULN-JS-0313,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -274,8 +387,8 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0315,"const jwt = require('jsonwebtoken');
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-JS-0316,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -283,8 +396,8 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0318,"const jwt = require('jsonwebtoken');
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-JS-0319,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -292,8 +405,8 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0321,"const jwt = require('jsonwebtoken');
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-JS-0322,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -301,8 +414,8 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0324,"const jwt = require('jsonwebtoken');
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-JS-0325,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -310,8 +423,8 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0327,"const jwt = require('jsonwebtoken');
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-JS-0328,"const jwt = require('jsonwebtoken');
 const API_SECRET = 'my_jwt_shared_secret_key';
 app.use('/api/*', (req, res, next) => {
     const token = req.headers['authorization'];
@@ -319,200 +432,299 @@ app.use('/api/*', (req, res, next) => {
     const decoded = jwt.verify(token, API_SECRET);
     req.user = decoded;
     next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-JS-0330,"const jwt = require('jsonwebtoken');
-const API_SECRET = 'my_jwt_shared_secret_key';
-app.use('/api/*', (req, res, next) => {
-    const token = req.headers['authorization'];
-    if (!token) return next(); // Insecure: skips auth if header missing
-    const decoded = jwt.verify(token, API_SECRET);
-    req.user = decoded;
-    next();
-});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p2,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
-VULN-PY-0372,"import urllib.request
-def webhook_dispatcher_1(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0373,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_2(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0376,"import urllib.request
-def webhook_dispatcher_5(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0377,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_6(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0380,"import urllib.request
-def webhook_dispatcher_9(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0381,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_10(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0384,"import urllib.request
-def webhook_dispatcher_13(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0385,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_14(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0388,"import urllib.request
-def webhook_dispatcher_17(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0389,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_18(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0392,"import urllib.request
-def webhook_dispatcher_21(request):
-    dest = request.POST.get('callback')
-    return urllib.request.urlopen(dest).read()",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p2,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0393,"import requests
-from fastapi import FastAPI, Query
-app = FastAPI()
-@app.get('/api/proxy')
-def fetch_remote_resource_22(target_url: str = Query(...)):
-    # SSRF: Fetches unvalidated client-controlled URL directly from microservice
-    resp = requests.get(target_url, timeout=5)
-    return resp.text",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
-VULN-PY-0468,"import traceback
-@app.post('/api/process')
-def process_transaction_2(payload: dict):
+});",javascript,OWASP-BENCHMARK-EXT,nodegoat_auth_p3,Broken Authentication Middleware,1,CWE-287,A07:2025,API2:2023,source_code
+VULN-PY-0334,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_3(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+VULN-PY-0338,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_7(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+VULN-PY-0342,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_11(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+VULN-PY-0346,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_15(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+VULN-PY-0350,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_19(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+VULN-PY-0354,"from Crypto.Cipher import DES
+def encrypt_sensitive_token_23(key, data):
+    # Broken algorithm: DES has 56-bit weak key space
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(data)",python,NIST-SARD,nist_sard_cwe327_p4,Weak Cryptographic Primitive (MD5/DES),1,CWE-327,A04:2025,None,source_code
+SAFE-PY-0358,"import secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def safe_encrypt_2(plaintext_bytes):
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = secrets.token_bytes(12)
+    return aesgcm.encrypt(nonce, plaintext_bytes, None)",python,NIST-SARD,nist_sard_cwe327_safe_p3,Safe Code (AES-256 GCM AEAD),0,None,None,None,source_code
+SAFE-PY-0361,"import secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def safe_encrypt_5(plaintext_bytes):
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = secrets.token_bytes(12)
+    return aesgcm.encrypt(nonce, plaintext_bytes, None)",python,NIST-SARD,nist_sard_cwe327_safe_p3,Safe Code (AES-256 GCM AEAD),0,None,None,None,source_code
+SAFE-PY-0364,"import secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def safe_encrypt_8(plaintext_bytes):
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = secrets.token_bytes(12)
+    return aesgcm.encrypt(nonce, plaintext_bytes, None)",python,NIST-SARD,nist_sard_cwe327_safe_p3,Safe Code (AES-256 GCM AEAD),0,None,None,None,source_code
+SAFE-PY-0367,"import secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def safe_encrypt_11(plaintext_bytes):
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = secrets.token_bytes(12)
+    return aesgcm.encrypt(nonce, plaintext_bytes, None)",python,NIST-SARD,nist_sard_cwe327_safe_p3,Safe Code (AES-256 GCM AEAD),0,None,None,None,source_code
+SAFE-PY-0370,"import secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+def safe_encrypt_14(plaintext_bytes):
+    key = AESGCM.generate_key(bit_length=256)
+    aesgcm = AESGCM(key)
+    nonce = secrets.token_bytes(12)
+    return aesgcm.encrypt(nonce, plaintext_bytes, None)",python,NIST-SARD,nist_sard_cwe327_safe_p3,Safe Code (AES-256 GCM AEAD),0,None,None,None,source_code
+VULN-JS-0398,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+VULN-JS-0401,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+VULN-JS-0404,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+VULN-JS-0407,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+VULN-JS-0410,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+VULN-JS-0413,"const axios = require('axios');
+app.post('/api/v1/import-url', async (req, res) => {
+    const url = req.body.url;
+    // SSRF: Directly calling untrusted external URL from internal network
+    const response = await axios.get(url);
+    return res.status(200).send(response.data);
+});",javascript,CVE-GITHUB-ADVISORIES,cve_github_js_ssrf_p3,Server Side Request Forgery (SSRF),1,CWE-918,A01:2025,API7:2023,source_code
+SAFE-PY-0418,"import ipaddress
+from urllib.parse import urlparse
+ALLOWED_DOMAINS = ['api.partner.com', 'hooks.trusted.espe.edu.ec']
+def safe_webhook_call_2(target_url):
+    parsed = urlparse(target_url)
+    if parsed.scheme != 'https' or parsed.hostname not in ALLOWED_DOMAINS:
+        raise ValueError('Domain not in allowlist')
+    return requests.get(target_url, timeout=3)",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_safe_p3,Safe Code (Domain Allowlist & HTTPS),0,None,None,None,source_code
+SAFE-PY-0421,"import ipaddress
+from urllib.parse import urlparse
+ALLOWED_DOMAINS = ['api.partner.com', 'hooks.trusted.espe.edu.ec']
+def safe_webhook_call_5(target_url):
+    parsed = urlparse(target_url)
+    if parsed.scheme != 'https' or parsed.hostname not in ALLOWED_DOMAINS:
+        raise ValueError('Domain not in allowlist')
+    return requests.get(target_url, timeout=3)",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_safe_p3,Safe Code (Domain Allowlist & HTTPS),0,None,None,None,source_code
+SAFE-PY-0424,"import ipaddress
+from urllib.parse import urlparse
+ALLOWED_DOMAINS = ['api.partner.com', 'hooks.trusted.espe.edu.ec']
+def safe_webhook_call_8(target_url):
+    parsed = urlparse(target_url)
+    if parsed.scheme != 'https' or parsed.hostname not in ALLOWED_DOMAINS:
+        raise ValueError('Domain not in allowlist')
+    return requests.get(target_url, timeout=3)",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_safe_p3,Safe Code (Domain Allowlist & HTTPS),0,None,None,None,source_code
+SAFE-PY-0427,"import ipaddress
+from urllib.parse import urlparse
+ALLOWED_DOMAINS = ['api.partner.com', 'hooks.trusted.espe.edu.ec']
+def safe_webhook_call_11(target_url):
+    parsed = urlparse(target_url)
+    if parsed.scheme != 'https' or parsed.hostname not in ALLOWED_DOMAINS:
+        raise ValueError('Domain not in allowlist')
+    return requests.get(target_url, timeout=3)",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_safe_p3,Safe Code (Domain Allowlist & HTTPS),0,None,None,None,source_code
+SAFE-PY-0430,"import ipaddress
+from urllib.parse import urlparse
+ALLOWED_DOMAINS = ['api.partner.com', 'hooks.trusted.espe.edu.ec']
+def safe_webhook_call_14(target_url):
+    parsed = urlparse(target_url)
+    if parsed.scheme != 'https' or parsed.hostname not in ALLOWED_DOMAINS:
+        raise ValueError('Domain not in allowlist')
+    return requests.get(target_url, timeout=3)",python,CVE-GITHUB-ADVISORIES,cve_github_ssrf_safe_p3,Safe Code (Domain Allowlist & HTTPS),0,None,None,None,source_code
+VULN-JS-0433,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+VULN-JS-0436,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+VULN-JS-0439,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+VULN-JS-0442,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+VULN-JS-0445,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+VULN-JS-0448,"router.put('/api/users/:id', async (req, res) => {
+    // Mass Assignment: req.body directly assigns sensitive props like isAdmin or balance
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_p3,Mass Assignment (Unrestricted Model Update),1,CWE-915,None,API3:2023,source_code
+SAFE-JS-0453,"router.put('/api/users/:id', async (req, res) => {
+    // Safe: Explicit property whitelist prevents privilege escalation
+    const { name, email, phone } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, { name, email, phone }, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_safe_p3,Safe Code (DTO Whitelist),0,None,None,None,source_code
+SAFE-JS-0456,"router.put('/api/users/:id', async (req, res) => {
+    // Safe: Explicit property whitelist prevents privilege escalation
+    const { name, email, phone } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, { name, email, phone }, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_safe_p3,Safe Code (DTO Whitelist),0,None,None,None,source_code
+SAFE-JS-0459,"router.put('/api/users/:id', async (req, res) => {
+    // Safe: Explicit property whitelist prevents privilege escalation
+    const { name, email, phone } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, { name, email, phone }, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_safe_p3,Safe Code (DTO Whitelist),0,None,None,None,source_code
+SAFE-JS-0462,"router.put('/api/users/:id', async (req, res) => {
+    // Safe: Explicit property whitelist prevents privilege escalation
+    const { name, email, phone } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, { name, email, phone }, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_safe_p3,Safe Code (DTO Whitelist),0,None,None,None,source_code
+SAFE-JS-0465,"router.put('/api/users/:id', async (req, res) => {
+    // Safe: Explicit property whitelist prevents privilege escalation
+    const { name, email, phone } = req.body;
+    const updatedUser = await User.findByIdAndUpdate(req.params.id, { name, email, phone }, { new: true });
+    res.json(updatedUser);
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_mass_assign_safe_p3,Safe Code (DTO Whitelist),0,None,None,None,source_code
+VULN-PY-0469,"def handle_query_3(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-VULN-PY-0472,"import traceback
-@app.post('/api/process')
-def process_transaction_6(payload: dict):
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+VULN-PY-0473,"def handle_query_7(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-VULN-PY-0476,"import traceback
-@app.post('/api/process')
-def process_transaction_10(payload: dict):
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+VULN-PY-0477,"def handle_query_11(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-VULN-PY-0480,"import traceback
-@app.post('/api/process')
-def process_transaction_14(payload: dict):
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+VULN-PY-0481,"def handle_query_15(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-VULN-PY-0484,"import traceback
-@app.post('/api/process')
-def process_transaction_18(payload: dict):
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+VULN-PY-0485,"def handle_query_19(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-VULN-PY-0488,"import traceback
-@app.post('/api/process')
-def process_transaction_22(payload: dict):
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+VULN-PY-0489,"def handle_query_23(sql_stmt):
     try:
-        return run_engine(payload)
-    except Exception as e:
-        # CWE-209: Leaking internal stack trace and SQL schema to API consumer
-        return {'status': 'error', 'details': str(e), 'trace': traceback.format_exc()}, 500",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p3,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
-SAFE-PY-0492,"import logging
+        return db.raw(sql_stmt)
+    except DatabaseError as err:
+        return HttpResponseBadRequest('Database failure at statement: ' + str(err))",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_p4,Information Leakage in Exception,1,CWE-209,A10:2025,API8:2023,source_code
+SAFE-PY-0493,"import logging
 logger = logging.getLogger(__name__)
 @app.post('/api/process')
-def safe_process_transaction_1(payload: dict):
+def safe_process_transaction_2(payload: dict):
     try:
         return run_engine(payload)
     except Exception as e:
         # Safe: logs error internally with unique tracking id, returns generic message
         err_id = uuid.uuid4().hex[:8]
         logger.error(f'Internal failure ref={err_id}: {e}', exc_info=True)
-        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p2,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
-SAFE-PY-0495,"import logging
+        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p3,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
+SAFE-PY-0496,"import logging
 logger = logging.getLogger(__name__)
 @app.post('/api/process')
-def safe_process_transaction_4(payload: dict):
+def safe_process_transaction_5(payload: dict):
     try:
         return run_engine(payload)
     except Exception as e:
         # Safe: logs error internally with unique tracking id, returns generic message
         err_id = uuid.uuid4().hex[:8]
         logger.error(f'Internal failure ref={err_id}: {e}', exc_info=True)
-        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p2,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
-SAFE-PY-0498,"import logging
+        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p3,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
+SAFE-PY-0499,"import logging
 logger = logging.getLogger(__name__)
 @app.post('/api/process')
-def safe_process_transaction_7(payload: dict):
+def safe_process_transaction_8(payload: dict):
     try:
         return run_engine(payload)
     except Exception as e:
         # Safe: logs error internally with unique tracking id, returns generic message
         err_id = uuid.uuid4().hex[:8]
         logger.error(f'Internal failure ref={err_id}: {e}', exc_info=True)
-        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p2,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
-SAFE-PY-0501,"import logging
+        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p3,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
+SAFE-PY-0502,"import logging
 logger = logging.getLogger(__name__)
 @app.post('/api/process')
-def safe_process_transaction_10(payload: dict):
+def safe_process_transaction_11(payload: dict):
     try:
         return run_engine(payload)
     except Exception as e:
         # Safe: logs error internally with unique tracking id, returns generic message
         err_id = uuid.uuid4().hex[:8]
         logger.error(f'Internal failure ref={err_id}: {e}', exc_info=True)
-        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p2,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
-SAFE-PY-0504,"import logging
+        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p3,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
+SAFE-PY-0505,"import logging
 logger = logging.getLogger(__name__)
 @app.post('/api/process')
-def safe_process_transaction_13(payload: dict):
+def safe_process_transaction_14(payload: dict):
     try:
         return run_engine(payload)
     except Exception as e:
         # Safe: logs error internally with unique tracking id, returns generic message
         err_id = uuid.uuid4().hex[:8]
         logger.error(f'Internal failure ref={err_id}: {e}', exc_info=True)
-        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p2,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
-VULN-CFG-0507,"server:
-  port: 8081
-security:
-  cors:
-    allowed-origins: '*'
-    allow-credentials: true
-logging:
-  level:
-    root: DEBUG",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
+        raise HTTPException(status_code=500, detail=f'Internal error. Reference ID: {err_id}')",python,ESPE-SEC-LAB,espe_sec_lab_cwe209_safe_p3,Safe Code (Generic Error & Internal Logging),0,None,None,None,source_code
 VULN-CFG-0509,"version: '3.8'
 services:
   user-service:
@@ -523,14 +735,6 @@ services:
       - CORS_ORIGIN=*
     ports:
       - '0.0.0.0:5432:5432'",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
-VULN-CFG-0511,"FROM node:18
-WORKDIR /app
-COPY . .
-RUN npm install
-# Running as root without USER non-root definition
-ENV DEBUG=*
-EXPOSE 3000
-CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
 VULN-CFG-0513,"server:
   port: 8087
 security:
@@ -540,16 +744,6 @@ security:
 logging:
   level:
     root: DEBUG",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
-VULN-CFG-0515,"version: '3.8'
-services:
-  user-service:
-    image: user-svc:1.0
-    environment:
-      - DATABASE_PASSWORD=root_secret_pw_9
-      - DEBUG=True
-      - CORS_ORIGIN=*
-    ports:
-      - '0.0.0.0:5432:5432'",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
 VULN-CFG-0517,"FROM node:18
 WORKDIR /app
 COPY . .
@@ -558,15 +752,6 @@ RUN npm install
 ENV DEBUG=*
 EXPOSE 3000
 CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
-VULN-CFG-0519,"server:
-  port: 8083
-security:
-  cors:
-    allowed-origins: '*'
-    allow-credentials: true
-logging:
-  level:
-    root: DEBUG",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
 VULN-CFG-0521,"version: '3.8'
 services:
   user-service:
@@ -577,14 +762,6 @@ services:
       - CORS_ORIGIN=*
     ports:
       - '0.0.0.0:5432:5432'",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
-VULN-CFG-0523,"FROM node:18
-WORKDIR /app
-COPY . .
-RUN npm install
-# Running as root without USER non-root definition
-ENV DEBUG=*
-EXPOSE 3000
-CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
 VULN-CFG-0525,"server:
   port: 8089
 security:
@@ -594,16 +771,6 @@ security:
 logging:
   level:
     root: DEBUG",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
-VULN-CFG-0527,"version: '3.8'
-services:
-  user-service:
-    image: user-svc:1.0
-    environment:
-      - DATABASE_PASSWORD=root_secret_pw_21
-      - DEBUG=True
-      - CORS_ORIGIN=*
-    ports:
-      - '0.0.0.0:5432:5432'",yaml,ESPE-SEC-LAB,espe_sec_lab_config_p2,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
 VULN-CFG-0529,"FROM node:18
 WORKDIR /app
 COPY . .
@@ -612,6 +779,155 @@ RUN npm install
 ENV DEBUG=*
 EXPOSE 3000
 CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_p4,Security Misconfiguration (Permissive CORS / Plaintext Secrets / Root),1,CWE-16,A02:2025,API8:2023,configuration
+SAFE-CFG-0533,"version: '3.8'
+services:
+  user-service:
+    image: user-svc:1.0
+    environment:
+      - DATABASE_PASSWORD_FILE=/run/secrets/db_password
+      - DEBUG=False
+      - CORS_ORIGIN=https://portal.espe.edu.ec
+    ports:
+      - '127.0.0.1:8080:8080'
+    secrets:
+      - db_password",yaml,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+SAFE-CFG-0536,"FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+# Non-root unprivileged container user
+USER node
+EXPOSE 3000
+CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+SAFE-CFG-0539,"version: '3.8'
+services:
+  user-service:
+    image: user-svc:1.0
+    environment:
+      - DATABASE_PASSWORD_FILE=/run/secrets/db_password
+      - DEBUG=False
+      - CORS_ORIGIN=https://portal.espe.edu.ec
+    ports:
+      - '127.0.0.1:8080:8080'
+    secrets:
+      - db_password",yaml,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+SAFE-CFG-0542,"FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+# Non-root unprivileged container user
+USER node
+EXPOSE 3000
+CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+SAFE-CFG-0545,"version: '3.8'
+services:
+  user-service:
+    image: user-svc:1.0
+    environment:
+      - DATABASE_PASSWORD_FILE=/run/secrets/db_password
+      - DEBUG=False
+      - CORS_ORIGIN=https://portal.espe.edu.ec
+    ports:
+      - '127.0.0.1:8080:8080'
+    secrets:
+      - db_password",yaml,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+SAFE-CFG-0548,"FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+# Non-root unprivileged container user
+USER node
+EXPOSE 3000
+CMD ['node', 'server.js']",dockerfile,ESPE-SEC-LAB,espe_sec_lab_config_safe_p3,Safe Code (Hardened Configuration / Non-Root),0,None,None,None,configuration
+VULN-PY-0553,"import pickle, base64
+def restore_user_state_2(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+VULN-PY-0556,"import pickle, base64
+def restore_user_state_5(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+VULN-PY-0559,"import pickle, base64
+def restore_user_state_8(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+VULN-PY-0562,"import pickle, base64
+def restore_user_state_11(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+VULN-PY-0565,"import pickle, base64
+def restore_user_state_14(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+VULN-PY-0568,"import pickle, base64
+def restore_user_state_17(raw_cookie_payload):
+    # CWE-502: Deserializing untrusted arbitrary objects enables RCE
+    data = base64.b64decode(raw_cookie_payload)
+    return pickle.loads(data)",python,NIST-SARD,nist_sard_cwe502_p3,Insecure Deserialization (pickle.loads),1,CWE-502,A08:2025,None,source_code
+SAFE-PY-0573,"import json
+def safe_restore_state_2(raw_json_str):
+    # Safe: Standard JSON parser deserializes only primitive datatypes
+    return json.loads(raw_json_str)",python,NIST-SARD,nist_sard_cwe502_safe_p3,Safe Code (JSON Deserialization),0,None,None,None,source_code
+SAFE-PY-0576,"import json
+def safe_restore_state_5(raw_json_str):
+    # Safe: Standard JSON parser deserializes only primitive datatypes
+    return json.loads(raw_json_str)",python,NIST-SARD,nist_sard_cwe502_safe_p3,Safe Code (JSON Deserialization),0,None,None,None,source_code
+SAFE-PY-0579,"import json
+def safe_restore_state_8(raw_json_str):
+    # Safe: Standard JSON parser deserializes only primitive datatypes
+    return json.loads(raw_json_str)",python,NIST-SARD,nist_sard_cwe502_safe_p3,Safe Code (JSON Deserialization),0,None,None,None,source_code
+SAFE-PY-0582,"import json
+def safe_restore_state_11(raw_json_str):
+    # Safe: Standard JSON parser deserializes only primitive datatypes
+    return json.loads(raw_json_str)",python,NIST-SARD,nist_sard_cwe502_safe_p3,Safe Code (JSON Deserialization),0,None,None,None,source_code
+SAFE-PY-0585,"import json
+def safe_restore_state_14(raw_json_str):
+    # Safe: Standard JSON parser deserializes only primitive datatypes
+    return json.loads(raw_json_str)",python,NIST-SARD,nist_sard_cwe502_safe_p3,Safe Code (JSON Deserialization),0,None,None,None,source_code
+VULN-JS-0588,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
+VULN-JS-0591,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
+VULN-JS-0594,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
+VULN-JS-0597,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
+VULN-JS-0600,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
+VULN-JS-0603,"app.delete('/api/v1/admin/users/:id', (req, res) => {
+    // BFLA: Admin action exposed without verifying admin role
+    const id = req.params.id;
+    userService.deleteUser(id);
+    res.status(200).send('Deleted');
+});",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_p3,Broken Function Level Authorization (BFLA),1,CWE-862,A01:2025,API5:2023,source_code
 SAFE-JS-0608,"app.delete('/api/v1/admin/users/:id', requireRole('ADMIN'), (req, res) => {
     // Safe: Role-based middleware enforces administrative authority
     const id = req.params.id;

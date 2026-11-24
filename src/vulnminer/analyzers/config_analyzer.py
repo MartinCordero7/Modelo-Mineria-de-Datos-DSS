@@ -6,11 +6,13 @@ Inspecciona Dockerfiles, docker-compose.yml y archivos YAML/Properties para dete
 import re
 from pathlib import Path
 from typing import List
-from vulnminer.analyzers.base import BaseAnalyzer, CodeFindingUnit
+from vulnminer.analyzers.base import BaseAnalyzer, CodeFindingUnit, is_binary_or_huge
 
 class ConfigurationAnalyzer(BaseAnalyzer):
     def analyze(self, file_path: Path, service_name: str) -> List[CodeFindingUnit]:
         units: List[CodeFindingUnit] = []
+        if is_binary_or_huge(file_path):
+            return units
         try:
             with open(file_path, "r", encoding="utf-8", errors="replace") as f:
                 lines = f.readlines()

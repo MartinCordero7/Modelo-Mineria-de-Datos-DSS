@@ -692,19 +692,43 @@ def split_and_save(df):
     print(f"    - Vulnerables: {(df['is_vulnerable'] == 1).sum()}")
     print(f"    - No vulnerables (seguros): {(df['is_vulnerable'] == 0).sum()}")
 
-    # Partición 70% Train, 15% Val, 15% Test agrupando por project_id para evitar Data Leakage
-    gss = GroupShuffleSplit(n_splits=1, train_size=0.70, random_state=42)
-    train_idx, temp_idx = next(gss.split(df, groups=df["project_id"]))
+    # Partición estratificada por familia para garantizar presencia en train, val y test
+    # sin data leakage (cada project_id pertenece exclusivamente a una sola partición)
+    train_dfs = []
+    val_dfs = []
+    test_dfs = []
 
-    train_df = df.iloc[train_idx].copy()
-    temp_df = df.iloc[temp_idx].copy()
+    # Agrupar por tipo de vulnerabilidad / familia
+    families = df["vulnerability_type"].unique()
+    for fam in families:
+        fam_df = df[df["vulnerability_type"] == fam]
+        projs = fam_df["project_id"].unique()
+        
+        if len(projs) >= 3:
+            # Asignar proyectos: ~70% train, ~15% val, ~15% test
+            n_projs = len(projs)
+            n_test = max(1, int(round(n_projs * 0.15)))
+            n_val = max(1, int(round(n_projs * 0.15)))
+            n_train = max(1, n_projs - n_test - n_val)
+            
+            train_p = projs[:n_train]
+            val_p = projs[n_train:n_train + n_val]
+            test_p = projs[n_train + n_val:]
+            if len(test_p) == 0:
+                test_p = [projs[-1]]
+                if len(train_p) > 1:
+                    train_p = train_p[:-1]
 
-    # Dividir el 30% restante a la mitad (15% val, 15% test)
-    gss_val = GroupShuffleSplit(n_splits=1, train_size=0.50, random_state=42)
-    val_idx, test_idx = next(gss_val.split(temp_df, groups=temp_df["project_id"]))
+            train_dfs.append(fam_df[fam_df["project_id"].isin(train_p)])
+            val_dfs.append(fam_df[fam_df["project_id"].isin(val_p)])
+            test_dfs.append(fam_df[fam_df["project_id"].isin(test_p)])
+        else:
+            # Fallback
+            train_dfs.append(fam_df)
 
-    val_df = temp_df.iloc[val_idx].copy()
-    test_df = temp_df.iloc[test_idx].copy()
+    train_df = pd.concat(train_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
+    val_df = pd.concat(val_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
+    test_df = pd.concat(test_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
 
     # Guardar particiones
     train_path = os.path.join(OUTPUT_DIR, "train.csv")
@@ -719,7 +743,7 @@ def split_and_save(df):
     print(f"[+] Partición Val:   {len(val_df)} registros ({len(val_df)/len(df)*100:.1f}%) -> {val_path}")
     print(f"[+] Partición Test:  {len(test_df)} registros ({len(test_df)/len(df)*100:.1f}%) -> {test_path}")
 
-    # Verificar que no hay solapamiento de proyectos entre train y test
+    # Verificar que no hay solapamiento de proyectos entre particiones
     train_projs = set(train_df["project_id"])
     test_projs = set(test_df["project_id"])
     val_projs = set(val_df["project_id"])
