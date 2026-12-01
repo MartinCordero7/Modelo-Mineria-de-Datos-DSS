@@ -104,7 +104,7 @@ class ServiceDiscovery:
                 for file_name in files:
                     fp = Path(cur_root) / file_name
                     ext = fp.suffix.lower()
-                    if ext in {".py", ".js", ".mjs", ".ts", ".yml", ".yaml"} or file_name in {"Dockerfile", "docker-compose.yml"}:
+                    if ext in {".py", ".js", ".mjs", ".ts", ".yml", ".yaml", ".properties"} or file_name in {"Dockerfile", "docker-compose.yml"}:
                         svc.files.append(fp)
                         if ext == ".py":
                             svc.detected_languages.add("python")

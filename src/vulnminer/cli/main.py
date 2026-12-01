@@ -86,6 +86,13 @@ def scan(
                     # Registro silencioso ante archivos problemáticos para no detener el escaneo
                     continue
 
+    # Rutas relativas a la raíz del proyecto para los reportes
+    for u in all_units:
+        try:
+            u.display_path = u.file_path.resolve().relative_to(project_path).as_posix()
+        except ValueError:
+            u.display_path = str(u.file_path)
+
     # Inferencia del modelo de Machine Learning
     with console.status("[bold green]Ejecutando inferencia supervisada mediante modelo SEMMA...[/bold green]", spinner="dots"):
         try:

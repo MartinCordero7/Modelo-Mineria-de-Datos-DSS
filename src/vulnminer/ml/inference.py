@@ -32,6 +32,42 @@ class InferenceEngine:
         self.multilabel_model = joblib.load(self.multi_model_path)
         self.cwe_mapper = CweMapper()
 
+    # Umbrales del Nivel 2: una etiqueta se activa con p >= 0.50; si ninguna lo hace, se
+    # admite la etiqueta más probable de cada estándar sólo si p >= MIN_LABEL_PROBA.
+    LABEL_THRESHOLD = 0.50
+    MIN_LABEL_PROBA = 0.30
+
+    def _multilabel_probabilities(self, snippets: List[str]) -> np.ndarray:
+        """Devuelve una matriz (N, K) con la probabilidad de cada etiqueta OWASP."""
+        clf = self.multilabel_model
+        if hasattr(clf, "predict_proba"):
+            per_label = clf.predict_proba(snippets)
+            cols = []
+            for p in per_label:
+                # p: (N, n_clases). Si la etiqueta sólo vio una clase en entrenamiento, su probabilidad positiva es 0
+                cols.append(p[:, 1] if p.shape[1] > 1 else np.zeros(p.shape[0]))
+            return np.column_stack(cols)
+        return clf.predict(snippets).astype(float)
+
+    def _select_labels(self, probs: np.ndarray):
+        web_best, api_best = (None, 0.0), (None, 0.0)
+        web_active, api_active = [], []
+        for i, p in enumerate(probs):
+            label = ALL_MULTILABEL_COLUMNS[i]
+            if label in OWASP_WEB_LABELS:
+                if p >= self.LABEL_THRESHOLD:
+                    web_active.append((label, p))
+                if p > web_best[1]:
+                    web_best = (label, p)
+            elif label in OWASP_API_LABELS:
+                if p >= self.LABEL_THRESHOLD:
+                    api_active.append((label, p))
+                if p > api_best[1]:
+                    api_best = (label, p)
+        web = max(web_active, key=lambda x: x[1])[0] if web_active else (web_best[0] if web_best[1] >= self.MIN_LABEL_PROBA else None)
+        api = max(api_active, key=lambda x: x[1])[0] if api_active else (api_best[0] if api_best[1] >= self.MIN_LABEL_PROBA else None)
+        return web, api
+
     def predict_units(self, units: List[CodeFindingUnit], confidence_threshold: float = 0.50) -> List[CodeFindingUnit]:
         """
         Ejecuta la inferencia jerárquica sobre una lista de unidades de código extraídas.
@@ -43,52 +79,62 @@ class InferenceEngine:
         snippets = [u.snippet for u in units]
 
         # 1. Inferencia Binaria (Nivel 1)
-        # Obtenemos las probabilidades de la clase positiva (vulnerable)
-        try:
-            probas = self.binary_model.predict_proba(snippets)[:, 1]
-        except Exception:
-            preds = self.binary_model.predict(snippets)
-            probas = np.array([0.85 if p == 1 else 0.15 for p in preds])
+        # Sin valores de respaldo: si el modelo serializado no puede ejecutarse (p. ej. por una
+        # versión incompatible de scikit-learn) el escaneo debe fallar de forma visible, para
+        # garantizar que todo hallazgo proviene del modelo entrenado y no de reglas fijas.
+        probas = self.binary_model.predict_proba(snippets)[:, 1]
 
-        # 2. Inferencia Multietiqueta (Nivel 2)
-        try:
-            multi_preds = self.multilabel_model.predict(snippets)
-        except Exception:
-            multi_preds = np.zeros((len(snippets), len(ALL_MULTILABEL_COLUMNS)), dtype=int)
+        # 2. Inferencia Multietiqueta (Nivel 2) con probabilidades por etiqueta
+        multi_probas = self._multilabel_probabilities(snippets)
 
         findings: List[CodeFindingUnit] = []
 
         for idx, (unit, prob) in enumerate(zip(units, probas)):
-            unit.confidence = float(prob)
-            
-            # Considerar sospechoso si la probabilidad supera el umbral o si el analizador detectó evidencia explícita de configuración
-            is_suspicious = (prob >= confidence_threshold) or (unit.file_type == "configuration" and unit.cwe_hint is not None)
+            # Decisión jerárquica combinada: el fragmento es sospechoso si el Nivel 1 (binario) o
+            # alguna etiqueta del Nivel 2 (multietiqueta) supera el umbral, o si un analizador de
+            # configuración aportó evidencia técnica explícita (CWE). La confianza reportada es la
+            # mayor probabilidad emitida por los modelos, nunca un valor fijo.
+            label_max = float(multi_probas[idx].max()) if multi_probas.shape[1] else 0.0
+            unit.confidence = max(float(prob), label_max)
+
+            is_suspicious = (
+                prob >= confidence_threshold
+                or label_max >= self.LABEL_THRESHOLD
+                or (unit.file_type == "configuration" and unit.cwe_hint is not None)
+            )
 
             if is_suspicious:
                 unit.is_vulnerable_pred = 1
 
-                # Determinar etiquetas multietiqueta predichas
-                active_indices = np.where(multi_preds[idx] == 1)[0]
-                pred_labels = [ALL_MULTILABEL_COLUMNS[i] for i in active_indices]
+                # Determinar etiquetas multietiqueta a partir de las probabilidades del Nivel 2
+                web_label, api_label = self._select_labels(multi_probas[idx])
+                unit.owasp_web = web_label
+                unit.owasp_api = api_label
 
-                # Asignar OWASP Web y OWASP API
-                web_matches = [lbl for lbl in pred_labels if lbl in OWASP_WEB_LABELS]
-                api_matches = [lbl for lbl in pred_labels if lbl in OWASP_API_LABELS]
-
-                unit.owasp_web = web_matches[0] if web_matches else None
-                unit.owasp_api = api_matches[0] if api_matches else None
-
-                # Si el modelo multietiqueta no activó ninguna pero el binario detectó alta sospecha, usar cwe_hint o heurística
+                # Sin categoría del modelo pero con CWE aportada por el analizador: se usa la tabla
+                # documentada de correspondencias CWE–OWASP (mappings/), como indica el enunciado.
                 if not unit.owasp_web and not unit.owasp_api and unit.cwe_hint:
-                    w, a = self.cwe_mapper.map_cwe_to_standards(unit.cwe_hint)
-                    unit.owasp_web = w
-                    unit.owasp_api = a
-                    unit.cwe_id = unit.cwe_hint
+                    unit.owasp_web, unit.owasp_api = self.cwe_mapper.map_cwe_to_standards(unit.cwe_hint)
 
-                # Si aún no tiene CWE, inferir la más representativa
-                if not unit.cwe_id:
-                    primary_code = unit.owasp_api or unit.owasp_web or "A05:2025"
-                    unit.cwe_id = self.cwe_mapper.infer_cwe_from_owasp(primary_code)
+                # CWE: evidencia del analizador si existe; si no, la CWE representativa de la
+                # categoría predicha. Sin categoría no se inventa una CWE (evita asignaciones arbitrarias).
+                if unit.cwe_hint:
+                    unit.cwe_id = unit.cwe_hint
+                elif unit.owasp_api or unit.owasp_web:
+                    unit.cwe_id = self.cwe_mapper.infer_cwe_from_owasp(unit.owasp_api or unit.owasp_web)
+
+                # Si el Nivel 2 no aporta evidencia suficiente, el hallazgo queda pendiente de revisión
+                if not unit.owasp_web and not unit.owasp_api:
+                    unit.problem_description = "Patrón sospechoso sin evidencia suficiente para asignar una categoría OWASP"
+                    unit.severity = "Por determinar"
+                    unit.severity_justification = (
+                        "El modelo binario marcó el fragmento como sospechoso, pero ninguna categoría OWASP "
+                        f"superó el umbral mínimo de confianza ({self.MIN_LABEL_PROBA:.2f}); no se asigna severidad sin categoría."
+                    )
+                    unit.recommendation = "Revisión manual del fragmento siguiendo las guías OWASP ASVS antes de clasificarlo."
+                    unit.verification_status = "Pendiente de revisión"
+                    findings.append(unit)
+                    continue
 
                 # Asignar descripción clara del problema potencial
                 descriptions = {

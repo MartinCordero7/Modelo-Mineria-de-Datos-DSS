@@ -53,7 +53,7 @@ class HtmlReporter:
                     <div>
                         <span class="finding-id">HALLAZGO #{idx:03d}</span>
                         <span class="finding-service">📦 {f.service_name}</span>
-                        <span class="finding-file">📄 {Path(f.file_path).name}:{f.line_start}</span>
+                        <span class="finding-file">📄 {f.display_path or Path(f.file_path).name}:{f.line_start}</span>
                     </div>
                     <span class="badge {badge_class}">{f.severity}</span>
                 </div>

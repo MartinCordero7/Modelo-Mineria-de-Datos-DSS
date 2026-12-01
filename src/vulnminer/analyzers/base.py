@@ -49,6 +49,8 @@ class CodeFindingUnit:
         self.evidence = evidence
         self.file_type = file_type
         self.cwe_hint = cwe_hint
+        # Ruta relativa a la raíz del proyecto analizado (la asigna la CLI)
+        self.display_path: Optional[str] = None
 
         # Campos rellenados tras la inferencia del modelo
         self.is_vulnerable_pred: int = 0
@@ -66,7 +68,7 @@ class CodeFindingUnit:
         return {
             "id": f"{self.service_name}_{self.file_path.name}_{self.line_start}",
             "service": self.service_name,
-            "file": str(self.file_path),
+            "file": self.display_path or str(self.file_path),
             "line": self.line_start,
             "line_end": self.line_end,
             "language": self.language,

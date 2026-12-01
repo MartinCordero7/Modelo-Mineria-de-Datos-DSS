@@ -66,7 +66,7 @@ class ConsoleReporter:
             finding_text.append(f"Servicio: ", style="bold")
             finding_text.append(f"{f.service_name}\n")
             finding_text.append(f"Archivo:  ", style="bold")
-            finding_text.append(f"{f.file_path}\n")
+            finding_text.append(f"{f.display_path or f.file_path}\n")
             finding_text.append(f"Línea:    ", style="bold")
             finding_text.append(f"{f.line_start}\n\n")
 

@@ -50,7 +50,13 @@ RECOMMENDATIONS = {
     "API3:2023": "Defina Data Transfer Objects (DTO) y listas blancas estrictas para deserialización de cargas útiles, evitando la asignación masiva de campos privilegiados (ej. isAdmin, role, balance).",
     "API5:2023": "Establezca controles de acceso basados en roles (RBAC) o atributos (ABAC) antes de ejecutar funciones administrativas o destructivas en la API.",
     "API7:2023": "Valide y restrinja mediante lista blanca las URLs de destino para peticiones remotas (SSRF) e impida el acceso a rangos de red privada (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.1).",
-    "API8:2023": "Deshabilite consolas interactivas de Swagger/OpenAPI en producción y evite divulgar versiones internas de servidores o frameworks en cabeceras HTTP."
+    "API8:2023": "Endurezca la configuración de la API: restrinja CORS a orígenes explícitos, desactive modos de depuración y trazas en respuestas, no exponga puertos internos y deshabilite Swagger/OpenAPI y endpoints de diagnóstico en producción."
+}
+
+CWE_RECOMMENDATIONS = {
+    "CWE-798": "Elimine credenciales del código y de los Dockerfile; inyéctelas en tiempo de ejecución mediante un gestor de secretos (Vault, Docker secrets) y rote las ya expuestas.",
+    "CWE-942": "Sustituya el comodín '*' de CORS por una lista blanca de orígenes confiables y no combine credentials=true con orígenes abiertos.",
+    "CWE-16": "Corrija la configuración insegura: ejecute el contenedor con un usuario no root (USER), no publique puertos de bases de datos en 0.0.0.0 y desactive el modo depuración.",
 }
 
 def calculate_severity_and_status(
@@ -78,7 +84,9 @@ def calculate_severity_and_status(
 
     # 2. Recomendación
     rec = "Revise el fragmento de código siguiendo las guías de desarrollo seguro de OWASP."
-    if owasp_api and owasp_api in RECOMMENDATIONS:
+    if cwe_id and cwe_id in CWE_RECOMMENDATIONS:
+        rec = CWE_RECOMMENDATIONS[cwe_id]
+    elif owasp_api and owasp_api in RECOMMENDATIONS:
         rec = RECOMMENDATIONS[owasp_api]
     elif owasp_web and owasp_web in RECOMMENDATIONS:
         rec = RECOMMENDATIONS[owasp_web]
