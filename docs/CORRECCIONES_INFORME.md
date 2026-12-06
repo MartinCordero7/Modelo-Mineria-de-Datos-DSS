@@ -1,5 +1,7 @@
 # Correcciones para el Informe Técnico (PDF)
 
+Este archivo registra correcciones de la versión histórica. Para el informe y las métricas vigentes, consulte [el informe técnico SEMMA](informe_tecnico_semma.md) y [la evaluación actual](MODEL_EVALUATION.md).
+
 Texto listo para reemplazar en `Informe_Tecnico_VULNMINER.pdf`. Las cifras provienen de `models/model_metadata.json`, de `data/processed/*.csv` y de la ejecución de `training/train_models.py`.
 
 ---
