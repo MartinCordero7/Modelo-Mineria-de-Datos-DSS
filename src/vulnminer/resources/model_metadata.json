@@ -1,0 +1,2803 @@
+{
+  "version": "2.0",
+  "dataset_version": "2.0",
+  "dataset_sha256": "dc4628d7e72fc7fdbb817536f7f6e8bb456e39ed6c927278edaf6bcdadfa5a73",
+  "partition_sha256": {
+    "train": "26d69ed2821c7a2580afa466403b37d6a8afee6a81703ca2bd3042809602c831",
+    "val": "a40fa80b8e121ba15930a0a738173d03fdedda9d14834be0abfadbf1f7dad276",
+    "test": "0f07ddc34927f99dc535e9b8f68a41bb296ed741cf9e19d78a5cad3073f26232"
+  },
+  "seed": 42,
+  "trained_at_utc": "2026-12-06T02:54:32.995736+00:00",
+  "python": "3.13.13",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "pandas": "3.1.1"
+  },
+  "artifact_sha256": {
+    "binary_classifier.joblib": "fb201f11aa3c011e66cd242c09a0df5bfb8073ad7d90b0bbd870b25018c70268",
+    "multilabel_classifier.joblib": "5a7f140ce34c50b909754d5d6cfd6b34c4547a8196012dbc26db6a4b706be42e"
+  },
+  "best_binary_model": "random_forest",
+  "best_multilabel_model": "svm",
+  "threshold_candidates": [
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6
+  ],
+  "labels": [
+    "A01:2025",
+    "A04:2025",
+    "A05:2025",
+    "A06:2025",
+    "A07:2025",
+    "A10:2025",
+    "API1:2023",
+    "API2:2023",
+    "API8:2023"
+  ],
+  "binary_threshold": 0.4,
+  "label_thresholds": {
+    "A01:2025": 0.4,
+    "A04:2025": 0.5,
+    "A05:2025": 0.4,
+    "A06:2025": 0.4,
+    "A07:2025": 0.55,
+    "A10:2025": 0.5,
+    "API1:2023": 0.5,
+    "API2:2023": 0.55,
+    "API8:2023": 0.5
+  },
+  "selected_binary": {
+    "algorithm": "random_forest",
+    "parameters": {
+      "max_depth": null
+    },
+    "threshold": 0.4,
+    "inference_ms": 30.011,
+    "samples": 53,
+    "support": 30,
+    "accuracy": 0.6415094339622641,
+    "balanced_accuracy": 0.5920289855072464,
+    "precision": 0.6170212765957447,
+    "recall": 0.9666666666666667,
+    "f1_score": 0.7532467532467533,
+    "macro_f1": 0.5490371697268249,
+    "confusion_matrix": [
+      [
+        5,
+        18
+      ],
+      [
+        1,
+        29
+      ]
+    ],
+    "roc_auc": 0.4376811594202899,
+    "average_precision": 0.5147276306854784
+  },
+  "selected_multilabel": {
+    "algorithm": "svm",
+    "parameters": {
+      "C": 0.25
+    },
+    "thresholds": {
+      "A01:2025": 0.4,
+      "A04:2025": 0.5,
+      "A05:2025": 0.4,
+      "A06:2025": 0.4,
+      "A07:2025": 0.55,
+      "A10:2025": 0.5,
+      "API1:2023": 0.5,
+      "API2:2023": 0.55,
+      "API8:2023": 0.5
+    },
+    "inference_ms": 22.713,
+    "hamming_loss": 0.08176100628930817,
+    "micro_f1": 0.5806451612903226,
+    "macro_f1_with_positive_support": 0.6943473193473193,
+    "subset_accuracy": 0.4716981132075472
+  },
+  "binary_score_type": "probability_uncalibrated",
+  "validation": {
+    "binary": [
+      {
+        "algorithm": "logistic_regression",
+        "parameters": {
+          "C": 0.5
+        },
+        "threshold": 0.4,
+        "inference_ms": 24.659,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.5471698113207547,
+        "balanced_accuracy": 0.5036231884057971,
+        "precision": 0.5681818181818182,
+        "recall": 0.8333333333333334,
+        "f1_score": 0.6756756756756757,
+        "macro_f1": 0.46283783783783783,
+        "confusion_matrix": [
+          [
+            4,
+            19
+          ],
+          [
+            5,
+            25
+          ]
+        ],
+        "roc_auc": 0.5449275362318841,
+        "average_precision": 0.628702671557139
+      },
+      {
+        "algorithm": "logistic_regression",
+        "parameters": {
+          "C": 2.0
+        },
+        "threshold": 0.4,
+        "inference_ms": 23.582,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.6037735849056604,
+        "balanced_accuracy": 0.5789855072463769,
+        "precision": 0.6216216216216216,
+        "recall": 0.7666666666666667,
+        "f1_score": 0.6865671641791045,
+        "macro_f1": 0.574052812858783,
+        "confusion_matrix": [
+          [
+            9,
+            14
+          ],
+          [
+            7,
+            23
+          ]
+        ],
+        "roc_auc": 0.5420289855072463,
+        "average_precision": 0.6225724577291017
+      },
+      {
+        "algorithm": "random_forest",
+        "parameters": {
+          "max_depth": 5
+        },
+        "threshold": 0.45,
+        "inference_ms": 29.617,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.5660377358490566,
+        "balanced_accuracy": 0.5,
+        "precision": 0.5660377358490566,
+        "recall": 1.0,
+        "f1_score": 0.7228915662650602,
+        "macro_f1": 0.3614457831325301,
+        "confusion_matrix": [
+          [
+            0,
+            23
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "roc_auc": 0.5086956521739131,
+        "average_precision": 0.5754058384061976
+      },
+      {
+        "algorithm": "random_forest",
+        "parameters": {
+          "max_depth": null
+        },
+        "threshold": 0.4,
+        "inference_ms": 30.011,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.6415094339622641,
+        "balanced_accuracy": 0.5920289855072464,
+        "precision": 0.6170212765957447,
+        "recall": 0.9666666666666667,
+        "f1_score": 0.7532467532467533,
+        "macro_f1": 0.5490371697268249,
+        "confusion_matrix": [
+          [
+            5,
+            18
+          ],
+          [
+            1,
+            29
+          ]
+        ],
+        "roc_auc": 0.4376811594202899,
+        "average_precision": 0.5147276306854784
+      },
+      {
+        "algorithm": "svm",
+        "parameters": {
+          "C": 0.25
+        },
+        "threshold": 0.4,
+        "inference_ms": 24.175,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.5660377358490566,
+        "balanced_accuracy": 0.5202898550724637,
+        "precision": 0.5777777777777777,
+        "recall": 0.8666666666666667,
+        "f1_score": 0.6933333333333334,
+        "macro_f1": 0.4756989247311828,
+        "confusion_matrix": [
+          [
+            4,
+            19
+          ],
+          [
+            4,
+            26
+          ]
+        ],
+        "roc_auc": 0.5376811594202898,
+        "average_precision": 0.6246507598560133
+      },
+      {
+        "algorithm": "svm",
+        "parameters": {
+          "C": 1.0
+        },
+        "threshold": 0.4,
+        "inference_ms": 23.432,
+        "samples": 53,
+        "support": 30,
+        "accuracy": 0.6037735849056604,
+        "balanced_accuracy": 0.5739130434782609,
+        "precision": 0.6153846153846154,
+        "recall": 0.8,
+        "f1_score": 0.6956521739130435,
+        "macro_f1": 0.564042303172738,
+        "confusion_matrix": [
+          [
+            8,
+            15
+          ],
+          [
+            6,
+            24
+          ]
+        ],
+        "roc_auc": 0.5376811594202898,
+        "average_precision": 0.6136033369237274
+      }
+    ],
+    "multilabel": [
+      {
+        "algorithm": "logistic_regression",
+        "parameters": {
+          "C": 0.5
+        },
+        "thresholds": {
+          "A01:2025": 0.4,
+          "A04:2025": 0.5,
+          "A05:2025": 0.4,
+          "A06:2025": 0.4,
+          "A07:2025": 0.55,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.5,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 23.736,
+        "hamming_loss": 0.10062893081761007,
+        "micro_f1": 0.5294117647058824,
+        "macro_f1_with_positive_support": 0.538963761605271,
+        "subset_accuracy": 0.4339622641509434
+      },
+      {
+        "algorithm": "logistic_regression",
+        "parameters": {
+          "C": 2.0
+        },
+        "thresholds": {
+          "A01:2025": 0.5,
+          "A04:2025": 0.5,
+          "A05:2025": 0.45,
+          "A06:2025": 0.5,
+          "A07:2025": 0.55,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.5,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 24.286,
+        "hamming_loss": 0.08385744234800839,
+        "micro_f1": 0.5238095238095238,
+        "macro_f1_with_positive_support": 0.5276826233347972,
+        "subset_accuracy": 0.49056603773584906
+      },
+      {
+        "algorithm": "random_forest",
+        "parameters": {
+          "max_depth": 5
+        },
+        "thresholds": {
+          "A01:2025": 0.5,
+          "A04:2025": 0.5,
+          "A05:2025": 0.4,
+          "A06:2025": 0.5,
+          "A07:2025": 0.5,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.5,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 74.386,
+        "hamming_loss": 0.05660377358490566,
+        "micro_f1": 0.5573770491803278,
+        "macro_f1_with_positive_support": 0.07709750566893424,
+        "subset_accuracy": 0.5849056603773585
+      },
+      {
+        "algorithm": "random_forest",
+        "parameters": {
+          "max_depth": null
+        },
+        "thresholds": {
+          "A01:2025": 0.5,
+          "A04:2025": 0.5,
+          "A05:2025": 0.4,
+          "A06:2025": 0.5,
+          "A07:2025": 0.5,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.5,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 72.304,
+        "hamming_loss": 0.06079664570230608,
+        "micro_f1": 0.5245901639344263,
+        "macro_f1_with_positive_support": 0.07256235827664398,
+        "subset_accuracy": 0.5471698113207547
+      },
+      {
+        "algorithm": "svm",
+        "parameters": {
+          "C": 0.25
+        },
+        "thresholds": {
+          "A01:2025": 0.4,
+          "A04:2025": 0.5,
+          "A05:2025": 0.4,
+          "A06:2025": 0.4,
+          "A07:2025": 0.55,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.55,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 22.713,
+        "hamming_loss": 0.08176100628930817,
+        "micro_f1": 0.5806451612903226,
+        "macro_f1_with_positive_support": 0.6943473193473193,
+        "subset_accuracy": 0.4716981132075472
+      },
+      {
+        "algorithm": "svm",
+        "parameters": {
+          "C": 1.0
+        },
+        "thresholds": {
+          "A01:2025": 0.4,
+          "A04:2025": 0.5,
+          "A05:2025": 0.4,
+          "A06:2025": 0.5,
+          "A07:2025": 0.5,
+          "A10:2025": 0.5,
+          "API1:2023": 0.5,
+          "API2:2023": 0.5,
+          "API8:2023": 0.5
+        },
+        "inference_ms": 23.009,
+        "hamming_loss": 0.07127882599580712,
+        "micro_f1": 0.5853658536585366,
+        "macro_f1_with_positive_support": 0.637037037037037,
+        "subset_accuracy": 0.5094339622641509
+      }
+    ],
+    "grouped_cv_binary": [
+      {
+        "samples": 353,
+        "support": 265,
+        "accuracy": 0.7138810198300283,
+        "balanced_accuracy": 0.5248070325900515,
+        "precision": 0.7611464968152867,
+        "recall": 0.9018867924528302,
+        "f1_score": 0.8255613126079447,
+        "macro_f1": 0.5151428610283818,
+        "confusion_matrix": [
+          [
+            13,
+            75
+          ],
+          [
+            26,
+            239
+          ]
+        ],
+        "roc_auc": 0.5593910806174958,
+        "average_precision": 0.7970165017660169
+      },
+      {
+        "samples": 28,
+        "support": 16,
+        "accuracy": 0.6071428571428571,
+        "balanced_accuracy": 0.5416666666666666,
+        "precision": 0.5925925925925926,
+        "recall": 1.0,
+        "f1_score": 0.7441860465116279,
+        "macro_f1": 0.4490161001788909,
+        "confusion_matrix": [
+          [
+            1,
+            11
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "roc_auc": 0.5807291666666666,
+        "average_precision": 0.6307309588559589
+      },
+      {
+        "samples": 27,
+        "support": 15,
+        "accuracy": 0.5555555555555556,
+        "balanced_accuracy": 0.5,
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1_score": 0.7142857142857143,
+        "macro_f1": 0.35714285714285715,
+        "confusion_matrix": [
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "roc_auc": 0.5666666666666667,
+        "average_precision": 0.5915211978511211
+      }
+    ]
+  },
+  "feature_order": {
+    "binary": [
+      "tfidf:$",
+      "tfidf:$ $",
+      "tfidf:$ scope",
+      "tfidf:$ str_lit",
+      "tfidf:$ this",
+      "tfidf:*",
+      "tfidf:+=",
+      "tfidf:+= str_lit",
+      "tfidf:/",
+      "tfidf:/ /",
+      "tfidf:/ div",
+      "tfidf:/ g",
+      "tfidf:/ span",
+      "tfidf:/ str_lit",
+      "tfidf::",
+      "tfidf:: /",
+      "tfidf:: case",
+      "tfidf:: false",
+      "tfidf:: function",
+      "tfidf:: num_lit",
+      "tfidf:: return",
+      "tfidf:: str_lit",
+      "tfidf:==",
+      "tfidf:== null",
+      "tfidf:== num_lit",
+      "tfidf:== str_lit",
+      "tfidf:== true",
+      "tfidf:== undefined",
+      "tfidf:_",
+      "tfidf:_ escape",
+      "tfidf:`",
+      "tfidf:a",
+      "tfidf:accesstoken",
+      "tfidf:addclass",
+      "tfidf:addclass str_lit",
+      "tfidf:addvalidation",
+      "tfidf:addvalidation str_lit",
+      "tfidf:ajaxlife",
+      "tfidf:app",
+      "tfidf:append",
+      "tfidf:appendchild",
+      "tfidf:apply",
+      "tfidf:ar_id",
+      "tfidf:arg",
+      "tfidf:args",
+      "tfidf:arguments",
+      "tfidf:arguments num_lit",
+      "tfidf:arrayforentry",
+      "tfidf:arrayforentry num_lit",
+      "tfidf:attr",
+      "tfidf:b",
+      "tfidf:base",
+      "tfidf:bind",
+      "tfidf:body",
+      "tfidf:br",
+      "tfidf:br /",
+      "tfidf:btn",
+      "tfidf:buffer",
+      "tfidf:button",
+      "tfidf:c",
+      "tfidf:call",
+      "tfidf:callback",
+      "tfidf:case",
+      "tfidf:case str_lit",
+      "tfidf:catch",
+      "tfidf:cb",
+      "tfidf:checked",
+      "tfidf:checked ==",
+      "tfidf:checked false",
+      "tfidf:children",
+      "tfidf:chk",
+      "tfidf:chunk",
+      "tfidf:class",
+      "tfidf:class str_lit",
+      "tfidf:click",
+      "tfidf:cmd",
+      "tfidf:cnt",
+      "tfidf:command",
+      "tfidf:comment",
+      "tfidf:connection",
+      "tfidf:console",
+      "tfidf:console log",
+      "tfidf:const",
+      "tfidf:constructor",
+      "tfidf:content",
+      "tfidf:context",
+      "tfidf:copy",
+      "tfidf:count",
+      "tfidf:createelement",
+      "tfidf:createelement str_lit",
+      "tfidf:cursor",
+      "tfidf:cwd",
+      "tfidf:d",
+      "tfidf:data",
+      "tfidf:date",
+      "tfidf:debug",
+      "tfidf:def",
+      "tfidf:delete",
+      "tfidf:destination",
+      "tfidf:deviceid",
+      "tfidf:dialog",
+      "tfidf:disabled",
+      "tfidf:display",
+      "tfidf:display str_lit",
+      "tfidf:div",
+      "tfidf:div class",
+      "tfidf:div str_lit",
+      "tfidf:document",
+      "tfidf:document createelement",
+      "tfidf:document getelementbyid",
+      "tfidf:dom",
+      "tfidf:dst",
+      "tfidf:e",
+      "tfidf:editorinstance",
+      "tfidf:el",
+      "tfidf:elem",
+      "tfidf:element",
+      "tfidf:else",
+      "tfidf:else if",
+      "tfidf:end",
+      "tfidf:entry",
+      "tfidf:env",
+      "tfidf:err",
+      "tfidf:error",
+      "tfidf:error str_lit",
+      "tfidf:errorhandler",
+      "tfidf:escape",
+      "tfidf:escape $",
+      "tfidf:event",
+      "tfidf:exec",
+      "tfidf:executed",
+      "tfidf:exports",
+      "tfidf:ext",
+      "tfidf:f",
+      "tfidf:f str_lit",
+      "tfidf:failures",
+      "tfidf:false",
+      "tfidf:false document",
+      "tfidf:false return",
+      "tfidf:field",
+      "tfidf:file",
+      "tfidf:files",
+      "tfidf:filter",
+      "tfidf:find",
+      "tfidf:find str_lit",
+      "tfidf:fm",
+      "tfidf:fn",
+      "tfidf:folderid",
+      "tfidf:for",
+      "tfidf:for var",
+      "tfidf:foreach",
+      "tfidf:foreignsource",
+      "tfidf:foreignsource str_lit",
+      "tfidf:frmvalidator",
+      "tfidf:frmvalidator addvalidation",
+      "tfidf:from",
+      "tfidf:function",
+      "tfidf:function data",
+      "tfidf:function e",
+      "tfidf:function if",
+      "tfidf:function return",
+      "tfidf:function test",
+      "tfidf:function var",
+      "tfidf:g",
+      "tfidf:get",
+      "tfidf:get str_lit",
+      "tfidf:getelementbyid",
+      "tfidf:getelementbyid str_lit",
+      "tfidf:growl",
+      "tfidf:growl success",
+      "tfidf:h",
+      "tfidf:hash",
+      "tfidf:hashes",
+      "tfidf:hasownproperty",
+      "tfidf:headers",
+      "tfidf:height",
+      "tfidf:helper",
+      "tfidf:hide",
+      "tfidf:hint",
+      "tfidf:href",
+      "tfidf:html",
+      "tfidf:i",
+      "tfidf:i if",
+      "tfidf:i num_lit",
+      "tfidf:id",
+      "tfidf:id str_lit",
+      "tfidf:if",
+      "tfidf:if $",
+      "tfidf:if this",
+      "tfidf:if typeof",
+      "tfidf:image",
+      "tfidf:in",
+      "tfidf:index",
+      "tfidf:indexof",
+      "tfidf:init",
+      "tfidf:innerhtml",
+      "tfidf:innerhtml str_lit",
+      "tfidf:input",
+      "tfidf:inputs",
+      "tfidf:isarray",
+      "tfidf:items",
+      "tfidf:join",
+      "tfidf:jquery",
+      "tfidf:json",
+      "tfidf:key",
+      "tfidf:key in",
+      "tfidf:keys",
+      "tfidf:l",
+      "tfidf:label",
+      "tfidf:last",
+      "tfidf:length",
+      "tfidf:length ==",
+      "tfidf:length i",
+      "tfidf:length num_lit",
+      "tfidf:let",
+      "tfidf:level",
+      "tfidf:li",
+      "tfidf:line",
+      "tfidf:log",
+      "tfidf:m",
+      "tfidf:map",
+      "tfidf:match",
+      "tfidf:math",
+      "tfidf:math round",
+      "tfidf:members",
+      "tfidf:message",
+      "tfidf:message str_lit",
+      "tfidf:model",
+      "tfidf:ms",
+      "tfidf:msg",
+      "tfidf:myarray",
+      "tfidf:n",
+      "tfidf:n str_lit",
+      "tfidf:name",
+      "tfidf:name str_lit",
+      "tfidf:new",
+      "tfidf:new date",
+      "tfidf:newinputvalue",
+      "tfidf:newvalue",
+      "tfidf:node",
+      "tfidf:none",
+      "tfidf:not",
+      "tfidf:null",
+      "tfidf:num_lit",
+      "tfidf:num_lit :",
+      "tfidf:num_lit entry",
+      "tfidf:num_lit i",
+      "tfidf:num_lit if",
+      "tfidf:num_lit num_lit",
+      "tfidf:num_lit return",
+      "tfidf:num_lit str_lit",
+      "tfidf:num_lit var",
+      "tfidf:o",
+      "tfidf:obj",
+      "tfidf:obj key",
+      "tfidf:object",
+      "tfidf:on",
+      "tfidf:on str_lit",
+      "tfidf:options",
+      "tfidf:opts",
+      "tfidf:p",
+      "tfidf:params",
+      "tfidf:parsedexpression",
+      "tfidf:passes",
+      "tfidf:pastecatcher",
+      "tfidf:pastecatcher style",
+      "tfidf:path",
+      "tfidf:paths",
+      "tfidf:props",
+      "tfidf:prototype",
+      "tfidf:push",
+      "tfidf:query",
+      "tfidf:r",
+      "tfidf:remove",
+      "tfidf:replace",
+      "tfidf:replace /",
+      "tfidf:req",
+      "tfidf:request",
+      "tfidf:requisition",
+      "tfidf:requisitionsservice",
+      "tfidf:res",
+      "tfidf:resolve",
+      "tfidf:response",
+      "tfidf:result",
+      "tfidf:return",
+      "tfidf:return false",
+      "tfidf:return function",
+      "tfidf:return new",
+      "tfidf:return str_lit",
+      "tfidf:return this",
+      "tfidf:return true",
+      "tfidf:return var",
+      "tfidf:round",
+      "tfidf:runner",
+      "tfidf:runner on",
+      "tfidf:s",
+      "tfidf:scope",
+      "tfidf:scope errorhandler",
+      "tfidf:self",
+      "tfidf:server",
+      "tfidf:session",
+      "tfidf:show",
+      "tfidf:slice",
+      "tfidf:slow",
+      "tfidf:source",
+      "tfidf:span",
+      "tfidf:split",
+      "tfidf:split str_lit",
+      "tfidf:src",
+      "tfidf:stats",
+      "tfidf:status",
+      "tfidf:str",
+      "tfidf:str_lit",
+      "tfidf:str_lit $",
+      "tfidf:str_lit /",
+      "tfidf:str_lit :",
+      "tfidf:str_lit _",
+      "tfidf:str_lit br",
+      "tfidf:str_lit data",
+      "tfidf:str_lit div",
+      "tfidf:str_lit document",
+      "tfidf:str_lit else",
+      "tfidf:str_lit frmvalidator",
+      "tfidf:str_lit function",
+      "tfidf:str_lit hide",
+      "tfidf:str_lit html",
+      "tfidf:str_lit id",
+      "tfidf:str_lit if",
+      "tfidf:str_lit n",
+      "tfidf:str_lit name",
+      "tfidf:str_lit num_lit",
+      "tfidf:str_lit object",
+      "tfidf:str_lit return",
+      "tfidf:str_lit span",
+      "tfidf:str_lit str_lit",
+      "tfidf:str_lit style",
+      "tfidf:str_lit t",
+      "tfidf:str_lit this",
+      "tfidf:str_lit ul",
+      "tfidf:str_lit val",
+      "tfidf:str_lit value",
+      "tfidf:str_lit var",
+      "tfidf:style",
+      "tfidf:style display",
+      "tfidf:style str_lit",
+      "tfidf:success",
+      "tfidf:success str_lit",
+      "tfidf:suite",
+      "tfidf:suites",
+      "tfidf:sync",
+      "tfidf:t",
+      "tfidf:target",
+      "tfidf:task",
+      "tfidf:td",
+      "tfidf:tdwrap",
+      "tfidf:tdwrap session",
+      "tfidf:test",
+      "tfidf:tests",
+      "tfidf:text",
+      "tfidf:the",
+      "tfidf:then",
+      "tfidf:then function",
+      "tfidf:this",
+      "tfidf:this options",
+      "tfidf:throw",
+      "tfidf:timestamp",
+      "tfidf:title",
+      "tfidf:title str_lit",
+      "tfidf:tmp",
+      "tfidf:top",
+      "tfidf:tostring",
+      "tfidf:transporter",
+      "tfidf:trim",
+      "tfidf:true",
+      "tfidf:type",
+      "tfidf:type :",
+      "tfidf:type str_lit",
+      "tfidf:typeof",
+      "tfidf:u",
+      "tfidf:ui",
+      "tfidf:ul",
+      "tfidf:ul str_lit",
+      "tfidf:undefined",
+      "tfidf:url",
+      "tfidf:url str_lit",
+      "tfidf:username",
+      "tfidf:v",
+      "tfidf:val",
+      "tfidf:value",
+      "tfidf:value var",
+      "tfidf:var",
+      "tfidf:var i",
+      "tfidf:w",
+      "tfidf:width",
+      "tfidf:window",
+      "tfidf:x",
+      "tfidf:xhr",
+      "tfidf:xmlhttp",
+      "tfidf:y",
+      "tfidf:zipentries",
+      "feat_dynamic_sql",
+      "feat_auth_mechanism",
+      "feat_bola_risk",
+      "feat_cmd_injection",
+      "feat_weak_crypto",
+      "feat_hardcoded_secrets",
+      "feat_error_disclosure",
+      "feat_safe_error_handling",
+      "feat_path_traversal",
+      "feat_ssrf",
+      "feat_insecure_deserialization",
+      "feat_mass_assignment",
+      "feat_misconfiguration",
+      "feat_rest_endpoint",
+      "feat_log_char_len",
+      "feat_log_line_len"
+    ],
+    "multilabel": [
+      "tfidf:$",
+      "tfidf:$ $",
+      "tfidf:$ scope",
+      "tfidf:$ str_lit",
+      "tfidf:$ this",
+      "tfidf:*",
+      "tfidf:+=",
+      "tfidf:+= str_lit",
+      "tfidf:/",
+      "tfidf:/ /",
+      "tfidf:/ div",
+      "tfidf:/ g",
+      "tfidf:/ span",
+      "tfidf:/ str_lit",
+      "tfidf::",
+      "tfidf:: /",
+      "tfidf:: case",
+      "tfidf:: false",
+      "tfidf:: function",
+      "tfidf:: num_lit",
+      "tfidf:: return",
+      "tfidf:: str_lit",
+      "tfidf:==",
+      "tfidf:== null",
+      "tfidf:== num_lit",
+      "tfidf:== str_lit",
+      "tfidf:== true",
+      "tfidf:== undefined",
+      "tfidf:_",
+      "tfidf:_ escape",
+      "tfidf:`",
+      "tfidf:a",
+      "tfidf:accesstoken",
+      "tfidf:addclass",
+      "tfidf:addclass str_lit",
+      "tfidf:addvalidation",
+      "tfidf:addvalidation str_lit",
+      "tfidf:ajaxlife",
+      "tfidf:app",
+      "tfidf:append",
+      "tfidf:appendchild",
+      "tfidf:apply",
+      "tfidf:ar_id",
+      "tfidf:arg",
+      "tfidf:args",
+      "tfidf:arguments",
+      "tfidf:arguments num_lit",
+      "tfidf:arrayforentry",
+      "tfidf:arrayforentry num_lit",
+      "tfidf:attr",
+      "tfidf:b",
+      "tfidf:base",
+      "tfidf:bind",
+      "tfidf:body",
+      "tfidf:br",
+      "tfidf:br /",
+      "tfidf:btn",
+      "tfidf:buffer",
+      "tfidf:button",
+      "tfidf:c",
+      "tfidf:call",
+      "tfidf:callback",
+      "tfidf:case",
+      "tfidf:case str_lit",
+      "tfidf:catch",
+      "tfidf:cb",
+      "tfidf:checked",
+      "tfidf:checked ==",
+      "tfidf:checked false",
+      "tfidf:children",
+      "tfidf:chk",
+      "tfidf:chunk",
+      "tfidf:class",
+      "tfidf:class str_lit",
+      "tfidf:click",
+      "tfidf:cmd",
+      "tfidf:cnt",
+      "tfidf:command",
+      "tfidf:comment",
+      "tfidf:connection",
+      "tfidf:console",
+      "tfidf:console log",
+      "tfidf:const",
+      "tfidf:constructor",
+      "tfidf:content",
+      "tfidf:context",
+      "tfidf:copy",
+      "tfidf:count",
+      "tfidf:createelement",
+      "tfidf:createelement str_lit",
+      "tfidf:cursor",
+      "tfidf:cwd",
+      "tfidf:d",
+      "tfidf:data",
+      "tfidf:date",
+      "tfidf:debug",
+      "tfidf:def",
+      "tfidf:delete",
+      "tfidf:destination",
+      "tfidf:deviceid",
+      "tfidf:dialog",
+      "tfidf:disabled",
+      "tfidf:display",
+      "tfidf:display str_lit",
+      "tfidf:div",
+      "tfidf:div class",
+      "tfidf:div str_lit",
+      "tfidf:document",
+      "tfidf:document createelement",
+      "tfidf:document getelementbyid",
+      "tfidf:dom",
+      "tfidf:dst",
+      "tfidf:e",
+      "tfidf:editorinstance",
+      "tfidf:el",
+      "tfidf:elem",
+      "tfidf:element",
+      "tfidf:else",
+      "tfidf:else if",
+      "tfidf:end",
+      "tfidf:entry",
+      "tfidf:env",
+      "tfidf:err",
+      "tfidf:error",
+      "tfidf:error str_lit",
+      "tfidf:errorhandler",
+      "tfidf:escape",
+      "tfidf:escape $",
+      "tfidf:event",
+      "tfidf:exec",
+      "tfidf:executed",
+      "tfidf:exports",
+      "tfidf:ext",
+      "tfidf:f",
+      "tfidf:f str_lit",
+      "tfidf:failures",
+      "tfidf:false",
+      "tfidf:false document",
+      "tfidf:false return",
+      "tfidf:field",
+      "tfidf:file",
+      "tfidf:files",
+      "tfidf:filter",
+      "tfidf:find",
+      "tfidf:find str_lit",
+      "tfidf:fm",
+      "tfidf:fn",
+      "tfidf:folderid",
+      "tfidf:for",
+      "tfidf:for var",
+      "tfidf:foreach",
+      "tfidf:foreignsource",
+      "tfidf:foreignsource str_lit",
+      "tfidf:frmvalidator",
+      "tfidf:frmvalidator addvalidation",
+      "tfidf:from",
+      "tfidf:function",
+      "tfidf:function data",
+      "tfidf:function e",
+      "tfidf:function if",
+      "tfidf:function return",
+      "tfidf:function test",
+      "tfidf:function var",
+      "tfidf:g",
+      "tfidf:get",
+      "tfidf:get str_lit",
+      "tfidf:getelementbyid",
+      "tfidf:getelementbyid str_lit",
+      "tfidf:growl",
+      "tfidf:growl success",
+      "tfidf:h",
+      "tfidf:hash",
+      "tfidf:hashes",
+      "tfidf:hasownproperty",
+      "tfidf:headers",
+      "tfidf:height",
+      "tfidf:helper",
+      "tfidf:hide",
+      "tfidf:hint",
+      "tfidf:href",
+      "tfidf:html",
+      "tfidf:i",
+      "tfidf:i if",
+      "tfidf:i num_lit",
+      "tfidf:id",
+      "tfidf:id str_lit",
+      "tfidf:if",
+      "tfidf:if $",
+      "tfidf:if this",
+      "tfidf:if typeof",
+      "tfidf:image",
+      "tfidf:in",
+      "tfidf:index",
+      "tfidf:indexof",
+      "tfidf:init",
+      "tfidf:innerhtml",
+      "tfidf:innerhtml str_lit",
+      "tfidf:input",
+      "tfidf:inputs",
+      "tfidf:isarray",
+      "tfidf:items",
+      "tfidf:join",
+      "tfidf:jquery",
+      "tfidf:json",
+      "tfidf:key",
+      "tfidf:key in",
+      "tfidf:keys",
+      "tfidf:l",
+      "tfidf:label",
+      "tfidf:last",
+      "tfidf:length",
+      "tfidf:length ==",
+      "tfidf:length i",
+      "tfidf:length num_lit",
+      "tfidf:let",
+      "tfidf:level",
+      "tfidf:li",
+      "tfidf:line",
+      "tfidf:log",
+      "tfidf:m",
+      "tfidf:map",
+      "tfidf:match",
+      "tfidf:math",
+      "tfidf:math round",
+      "tfidf:members",
+      "tfidf:message",
+      "tfidf:message str_lit",
+      "tfidf:model",
+      "tfidf:ms",
+      "tfidf:msg",
+      "tfidf:myarray",
+      "tfidf:n",
+      "tfidf:n str_lit",
+      "tfidf:name",
+      "tfidf:name str_lit",
+      "tfidf:new",
+      "tfidf:new date",
+      "tfidf:newinputvalue",
+      "tfidf:newvalue",
+      "tfidf:node",
+      "tfidf:none",
+      "tfidf:not",
+      "tfidf:null",
+      "tfidf:num_lit",
+      "tfidf:num_lit :",
+      "tfidf:num_lit entry",
+      "tfidf:num_lit i",
+      "tfidf:num_lit if",
+      "tfidf:num_lit num_lit",
+      "tfidf:num_lit return",
+      "tfidf:num_lit str_lit",
+      "tfidf:num_lit var",
+      "tfidf:o",
+      "tfidf:obj",
+      "tfidf:obj key",
+      "tfidf:object",
+      "tfidf:on",
+      "tfidf:on str_lit",
+      "tfidf:options",
+      "tfidf:opts",
+      "tfidf:p",
+      "tfidf:params",
+      "tfidf:parsedexpression",
+      "tfidf:passes",
+      "tfidf:pastecatcher",
+      "tfidf:pastecatcher style",
+      "tfidf:path",
+      "tfidf:paths",
+      "tfidf:props",
+      "tfidf:prototype",
+      "tfidf:push",
+      "tfidf:query",
+      "tfidf:r",
+      "tfidf:remove",
+      "tfidf:replace",
+      "tfidf:replace /",
+      "tfidf:req",
+      "tfidf:request",
+      "tfidf:requisition",
+      "tfidf:requisitionsservice",
+      "tfidf:res",
+      "tfidf:resolve",
+      "tfidf:response",
+      "tfidf:result",
+      "tfidf:return",
+      "tfidf:return false",
+      "tfidf:return function",
+      "tfidf:return new",
+      "tfidf:return str_lit",
+      "tfidf:return this",
+      "tfidf:return true",
+      "tfidf:return var",
+      "tfidf:round",
+      "tfidf:runner",
+      "tfidf:runner on",
+      "tfidf:s",
+      "tfidf:scope",
+      "tfidf:scope errorhandler",
+      "tfidf:self",
+      "tfidf:server",
+      "tfidf:session",
+      "tfidf:show",
+      "tfidf:slice",
+      "tfidf:slow",
+      "tfidf:source",
+      "tfidf:span",
+      "tfidf:split",
+      "tfidf:split str_lit",
+      "tfidf:src",
+      "tfidf:stats",
+      "tfidf:status",
+      "tfidf:str",
+      "tfidf:str_lit",
+      "tfidf:str_lit $",
+      "tfidf:str_lit /",
+      "tfidf:str_lit :",
+      "tfidf:str_lit _",
+      "tfidf:str_lit br",
+      "tfidf:str_lit data",
+      "tfidf:str_lit div",
+      "tfidf:str_lit document",
+      "tfidf:str_lit else",
+      "tfidf:str_lit frmvalidator",
+      "tfidf:str_lit function",
+      "tfidf:str_lit hide",
+      "tfidf:str_lit html",
+      "tfidf:str_lit id",
+      "tfidf:str_lit if",
+      "tfidf:str_lit n",
+      "tfidf:str_lit name",
+      "tfidf:str_lit num_lit",
+      "tfidf:str_lit object",
+      "tfidf:str_lit return",
+      "tfidf:str_lit span",
+      "tfidf:str_lit str_lit",
+      "tfidf:str_lit style",
+      "tfidf:str_lit t",
+      "tfidf:str_lit this",
+      "tfidf:str_lit ul",
+      "tfidf:str_lit val",
+      "tfidf:str_lit value",
+      "tfidf:str_lit var",
+      "tfidf:style",
+      "tfidf:style display",
+      "tfidf:style str_lit",
+      "tfidf:success",
+      "tfidf:success str_lit",
+      "tfidf:suite",
+      "tfidf:suites",
+      "tfidf:sync",
+      "tfidf:t",
+      "tfidf:target",
+      "tfidf:task",
+      "tfidf:td",
+      "tfidf:tdwrap",
+      "tfidf:tdwrap session",
+      "tfidf:test",
+      "tfidf:tests",
+      "tfidf:text",
+      "tfidf:the",
+      "tfidf:then",
+      "tfidf:then function",
+      "tfidf:this",
+      "tfidf:this options",
+      "tfidf:throw",
+      "tfidf:timestamp",
+      "tfidf:title",
+      "tfidf:title str_lit",
+      "tfidf:tmp",
+      "tfidf:top",
+      "tfidf:tostring",
+      "tfidf:transporter",
+      "tfidf:trim",
+      "tfidf:true",
+      "tfidf:type",
+      "tfidf:type :",
+      "tfidf:type str_lit",
+      "tfidf:typeof",
+      "tfidf:u",
+      "tfidf:ui",
+      "tfidf:ul",
+      "tfidf:ul str_lit",
+      "tfidf:undefined",
+      "tfidf:url",
+      "tfidf:url str_lit",
+      "tfidf:username",
+      "tfidf:v",
+      "tfidf:val",
+      "tfidf:value",
+      "tfidf:value var",
+      "tfidf:var",
+      "tfidf:var i",
+      "tfidf:w",
+      "tfidf:width",
+      "tfidf:window",
+      "tfidf:x",
+      "tfidf:xhr",
+      "tfidf:xmlhttp",
+      "tfidf:y",
+      "tfidf:zipentries",
+      "feat_dynamic_sql",
+      "feat_auth_mechanism",
+      "feat_bola_risk",
+      "feat_cmd_injection",
+      "feat_weak_crypto",
+      "feat_hardcoded_secrets",
+      "feat_error_disclosure",
+      "feat_safe_error_handling",
+      "feat_path_traversal",
+      "feat_ssrf",
+      "feat_insecure_deserialization",
+      "feat_mass_assignment",
+      "feat_misconfiguration",
+      "feat_rest_endpoint",
+      "feat_log_char_len",
+      "feat_log_line_len"
+    ]
+  },
+  "label_support": {
+    "train": {
+      "A01:2025": 22,
+      "A02:2025": 3,
+      "A03:2025": 0,
+      "A04:2025": 2,
+      "A05:2025": 253,
+      "A06:2025": 8,
+      "A07:2025": 4,
+      "A08:2025": 3,
+      "A09:2025": 0,
+      "A10:2025": 1,
+      "API1:2023": 1,
+      "API2:2023": 3,
+      "API3:2023": 0,
+      "API4:2023": 0,
+      "API5:2023": 0,
+      "API6:2023": 0,
+      "API7:2023": 2,
+      "API8:2023": 3,
+      "API9:2023": 0,
+      "API10:2023": 0
+    },
+    "val": {
+      "A01:2025": 5,
+      "A02:2025": 0,
+      "A03:2025": 0,
+      "A04:2025": 1,
+      "A05:2025": 20,
+      "A06:2025": 1,
+      "A07:2025": 1,
+      "A08:2025": 0,
+      "A09:2025": 0,
+      "A10:2025": 1,
+      "API1:2023": 1,
+      "API2:2023": 1,
+      "API3:2023": 1,
+      "API4:2023": 0,
+      "API5:2023": 0,
+      "API6:2023": 0,
+      "API7:2023": 0,
+      "API8:2023": 1,
+      "API9:2023": 0,
+      "API10:2023": 0
+    },
+    "test": {
+      "A01:2025": 5,
+      "A02:2025": 1,
+      "A03:2025": 0,
+      "A04:2025": 0,
+      "A05:2025": 32,
+      "A06:2025": 0,
+      "A07:2025": 0,
+      "A08:2025": 0,
+      "A09:2025": 0,
+      "A10:2025": 0,
+      "API1:2023": 0,
+      "API2:2023": 0,
+      "API3:2023": 0,
+      "API4:2023": 0,
+      "API5:2023": 1,
+      "API6:2023": 0,
+      "API7:2023": 2,
+      "API8:2023": 1,
+      "API9:2023": 0,
+      "API10:2023": 0
+    }
+  },
+  "binary_test_metrics": {
+    "samples": 61,
+    "support": 38,
+    "accuracy": 0.639344262295082,
+    "balanced_accuracy": 0.5217391304347826,
+    "precision": 0.6333333333333333,
+    "recall": 1.0,
+    "f1_score": 0.7755102040816326,
+    "macro_f1": 0.429421768707483,
+    "confusion_matrix": [
+      [
+        1,
+        22
+      ],
+      [
+        0,
+        38
+      ]
+    ],
+    "roc_auc": 0.7276887871853547,
+    "average_precision": 0.7628900905147659
+  },
+  "multilabel_test_metrics": {
+    "hamming_loss": 0.03524590163934426,
+    "micro_f1": 0.5981308411214953,
+    "macro_f1_with_positive_support": 0.35662100456621,
+    "subset_accuracy": 0.4918032786885246
+  },
+  "multilabel_ungated_metrics": {
+    "hamming_loss": 0.03524590163934426,
+    "micro_f1": 0.5981308411214953,
+    "macro_f1_with_positive_support": 0.35662100456621,
+    "subset_accuracy": 0.4918032786885246
+  },
+  "category_metrics": {
+    "A01:2025": {
+      "support": 5,
+      "predicted": 15,
+      "trained": true,
+      "precision": 0.26666666666666666,
+      "recall": 0.8,
+      "f1_score": 0.4,
+      "confusion_matrix": [
+        [
+          45,
+          11
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "A02:2025": {
+      "support": 1,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "A03:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A04:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A05:2025": {
+      "support": 32,
+      "predicted": 41,
+      "trained": true,
+      "precision": 0.6585365853658537,
+      "recall": 0.84375,
+      "f1_score": 0.7397260273972602,
+      "confusion_matrix": [
+        [
+          15,
+          14
+        ],
+        [
+          5,
+          27
+        ]
+      ]
+    },
+    "A06:2025": {
+      "support": 0,
+      "predicted": 4,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          57,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A07:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A08:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A09:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A10:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API1:2023": {
+      "support": 0,
+      "predicted": 4,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          57,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API2:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API3:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API4:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API5:2023": {
+      "support": 1,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "API6:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API7:2023": {
+      "support": 2,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          59,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "API8:2023": {
+      "support": 1,
+      "predicted": 1,
+      "trained": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "API9:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API10:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "by_language": {
+    "javascript": {
+      "samples": 49,
+      "support": 33,
+      "accuracy": 0.673469387755102,
+      "balanced_accuracy": 0.5,
+      "precision": 0.673469387755102,
+      "recall": 1.0,
+      "f1_score": 0.8048780487804879,
+      "macro_f1": 0.4024390243902439,
+      "confusion_matrix": [
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          33
+        ]
+      ],
+      "roc_auc": 0.6865530303030303,
+      "average_precision": 0.7670366787517899
+    },
+    "python": {
+      "samples": 8,
+      "support": 4,
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6666666666666666,
+      "macro_f1": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "roc_auc": 0.75,
+      "average_precision": 0.875
+    },
+    "typescript": {
+      "samples": 3,
+      "support": 0,
+      "accuracy": 0.3333333333333333,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "macro_f1": 0.25,
+      "confusion_matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "yaml": {
+      "samples": 1,
+      "support": 1,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "macro_f1": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "id": "VULN-JS-0061",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7bf2d6b26879f714",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "VULN-JS-0062",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-1075e8895e58d33a",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.79,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-JS-0151",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-65d1a7ac55ca4918",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.66,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "VULN-JS-0152",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.56,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "SAFE-PY-0191",
+      "language": "python",
+      "framework": "",
+      "group": "G-14bd3664a8e506d3",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-PY-0296",
+      "language": "python",
+      "framework": "",
+      "group": "G-150744d781cfd19c",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.58,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-PY-0371",
+      "language": "python",
+      "framework": "",
+      "group": "G-2a13730a1038be6b",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.41,
+      "actual_labels": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "VULN-PY-0372",
+      "language": "python",
+      "framework": "",
+      "group": "G-1afe2d9a50446b01",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "VULN-CFG-0506",
+      "language": "yaml",
+      "framework": "",
+      "group": "G-41b453e765596047",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.61,
+      "actual_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "predicted_labels": [
+        "API8:2023"
+      ]
+    },
+    {
+      "id": "SAFE-PY-0571",
+      "language": "python",
+      "framework": "",
+      "group": "G-46be665b585772c8",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.58,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-JS-0586",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.56,
+      "actual_labels": [
+        "A01:2025",
+        "API5:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "SAFE-JS-0606",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0622",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-eceb6f7e64570210",
+      "actual": 0,
+      "predicted": 0,
+      "score": 0.29,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0623",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-2e8e3d165fc65cc5",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.44,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0666",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-86a9ff33bca4d971",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.68,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-python-4931-before",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-python-4931-after",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.52,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-python-4962-before",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.6,
+      "actual_labels": [
+        "A01:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-33-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.89,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-33-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.85,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-38-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.85,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-41-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.94,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-41-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.96,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-42-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-42-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-45-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-47-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-75-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-8bd278545a139ca4",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.91,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-75-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-8bd278545a139ca4",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.8,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15693-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.88,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15693-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.78,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15695-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15696-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.82,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15696-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15707-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.86,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15711-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.8,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15712-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.57,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-21313-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-ee0f72805bfc29d5",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A01:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-21313-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-ee0f72805bfc29d5",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.4,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-93892-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.78,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93892-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.6,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93896-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.79,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93896-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93898-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93902-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.67,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93910-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.9,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93910-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.49,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93915-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.81,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93920-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.76,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93921-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.72,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93936-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.93,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93936-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-93937-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.72,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93941-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93941-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.64,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105513-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.65,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105513-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.5,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-105514-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.51,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105577-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105577-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.46,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105578-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.64,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    }
+  ],
+  "ablation": {
+    "static_only": {
+      "samples": 61,
+      "support": 38,
+      "accuracy": 0.4918032786885246,
+      "balanced_accuracy": 0.5921052631578947,
+      "precision": 1.0,
+      "recall": 0.18421052631578946,
+      "f1_score": 0.3111111111111111,
+      "macro_f1": 0.45425685425685425,
+      "confusion_matrix": [
+        [
+          23,
+          0
+        ],
+        [
+          31,
+          7
+        ]
+      ]
+    },
+    "supervised_binary": {
+      "samples": 61,
+      "support": 38,
+      "accuracy": 0.639344262295082,
+      "balanced_accuracy": 0.5217391304347826,
+      "precision": 0.6333333333333333,
+      "recall": 1.0,
+      "f1_score": 0.7755102040816326,
+      "macro_f1": 0.429421768707483,
+      "confusion_matrix": [
+        [
+          1,
+          22
+        ],
+        [
+          0,
+          38
+        ]
+      ],
+      "roc_auc": 0.7276887871853547,
+      "average_precision": 0.7628900905147659
+    },
+    "integrated_binary": {
+      "samples": 61,
+      "support": 38,
+      "accuracy": 0.639344262295082,
+      "balanced_accuracy": 0.5217391304347826,
+      "precision": 0.6333333333333333,
+      "recall": 1.0,
+      "f1_score": 0.7755102040816326,
+      "macro_f1": 0.429421768707483,
+      "confusion_matrix": [
+        [
+          1,
+          22
+        ],
+        [
+          0,
+          38
+        ]
+      ],
+      "roc_auc": 0.7276887871853547,
+      "average_precision": 0.7628900905147659
+    }
+  }
+}

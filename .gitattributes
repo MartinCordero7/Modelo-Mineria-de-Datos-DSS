@@ -1,0 +1,2 @@
+# Los hashes de Sample se calculan sobre CSV con terminadores LF.
+data/processed/*.csv text eol=lf

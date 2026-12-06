@@ -1,103 +1,42 @@
-"""
-Motor de evaluación independiente de severidad, recomendaciones y estado de verificación.
-Diferencia explícitamente la probabilidad/confianza del modelo de Machine Learning
-del impacto técnico y criticidad arquitectónica del fallo de seguridad.
-"""
-
-from typing import Tuple
-
-SEVERITY_CRITERIA = {
-    # Impacto Catastrófico / Crítico: Ejecución remota de código, inyección SQL en BD, deserialización arbitraria
-    "CRITICAL": {
-        "categories": {"A05:2025", "A08:2025"},
-        "cwes": {"CWE-89", "CWE-78", "CWE-95", "CWE-502"},
-        "level": "Crítica",
-        "justification": "Permite ejecución remota de código (RCE) o compromiso total de la base de datos sin restricciones de integridad."
-    },
-    # Impacto Alto: Elusión de autorización a nivel de objeto, SSRF hacia red interna, bypass de autenticación
-    "HIGH": {
-        "categories": {"A01:2025", "A07:2025", "API1:2023", "API2:2023", "API7:2023", "API5:2023"},
-        "cwes": {"CWE-639", "CWE-287", "CWE-918", "CWE-22", "CWE-798"},
-        "level": "Alta",
-        "justification": "Permite acceso directo a recursos de otros usuarios (BOLA), suplantación de identidad o pivoteo interno mediante SSRF."
-    },
-    # Impacto Medio: Configuraciones inseguras, criptografía obsoleta, asignación masiva de propiedades
-    "MEDIUM": {
-        "categories": {"A02:2025", "A04:2025", "API3:2023", "API8:2023"},
-        "cwes": {"CWE-16", "CWE-942", "CWE-327", "CWE-328", "CWE-915", "CWE-1004"},
-        "level": "Media",
-        "justification": "Debilita la postura criptográfica o defensiva del servicio o permite manipulación no autorizada de atributos de objetos."
-    },
-    # Impacto Bajo: Divulgación de información técnica en errores/excepciones
-    "LOW": {
-        "categories": {"A10:2025"},
-        "cwes": {"CWE-209", "CWE-703"},
-        "level": "Baja",
-        "justification": "Expone detalles de implementación o trazas de excepción que facilitan el reconocimiento a un atacante."
-    }
-}
+"""Estimación de impacto técnico y recomendaciones de revisión."""
 
 RECOMMENDATIONS = {
-    "A01:2025": "Implemente validaciones de pertenencia de objeto vinculadas al token del usuario autenticado y verifique que las rutas canónicas no permitan escape de directorio (path traversal).",
-    "A02:2025": "Restrinja orígenes permitidos en CORS, desactive el modo de depuración en entornos productivos y restrinja los puertos de bases de datos a localhost (127.0.0.1).",
-    "A04:2025": "Migre algoritmos obsoletos (MD5, DES, SHA1) a primitivas estándar modernas como Argon2id, PBKDF2 con HMAC-SHA256 o AES-256-GCM. No almacene secretos en código fuente.",
-    "A05:2025": "Utilice consultas preparadas y parametrizadas con ORMs seguros. Evite invocar intérpretes del sistema operativo (shell=True, eval, exec) con entradas suministradas por usuarios.",
-    "A07:2025": "Proteja todas las rutas con middleware de validación criptográfica de tokens JWT. Emplee algoritmos asimétricos (RS256/ES256) y gestione secretos mediante variables de entorno en vault.",
-    "A08:2025": "Nunca deserialice flujos de datos no confiables mediante pickle.loads o constructores inseguros. Emplee formatos puramente declarativos como JSON.",
-    "A10:2025": "Capture excepciones de forma genérica para la respuesta HTTP asignando un identificador de incidente correlacionado (UUID), registrando la traza detallada únicamente en los logs internos.",
-    "API1:2023": "Compruebe rigurosamente la autorización a nivel de objeto (BOLA) asegurando que el identificador en la URI pertenezca al usuario actualmente autenticado en la consulta a la base de datos.",
-    "API2:2023": "Exija autenticación obligatoria en todos los endpoints de microservicios expuestos a través del API Gateway y asegure la verificación de expiración y firma de tokens.",
-    "API3:2023": "Defina Data Transfer Objects (DTO) y listas blancas estrictas para deserialización de cargas útiles, evitando la asignación masiva de campos privilegiados (ej. isAdmin, role, balance).",
-    "API5:2023": "Establezca controles de acceso basados en roles (RBAC) o atributos (ABAC) antes de ejecutar funciones administrativas o destructivas en la API.",
-    "API7:2023": "Valide y restrinja mediante lista blanca las URLs de destino para peticiones remotas (SSRF) e impida el acceso a rangos de red privada (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.1).",
-    "API8:2023": "Endurezca la configuración de la API: restrinja CORS a orígenes explícitos, desactive modos de depuración y trazas en respuestas, no exponga puertos internos y deshabilite Swagger/OpenAPI y endpoints de diagnóstico en producción."
+    "A01:2025": "Compruebe la autorización para cada objeto y operación en el servidor.",
+    "A02:2025": "Compare la configuración con la política de producción y reduzca las exposiciones.",
+    "A03:2025": "Verifique inventario, versiones, integridad y procedencia de dependencias.",
+    "A04:2025": "Utilice primitivas criptográficas adecuadas al propósito y revise la gestión de claves.",
+    "A05:2025": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+    "A06:2025": "Revise los límites de confianza y los controles con un modelo de amenazas.",
+    "A07:2025": "Revise la autenticación y traslade las credenciales a un gestor de secretos.",
+    "A08:2025": "Verifique integridad y procedencia antes de procesar datos o artefactos externos.",
+    "A09:2025": "Revise registros y alertas para eventos relevantes y elimine datos sensibles del registro.",
+    "A10:2025": "Devuelva mensajes de error genéricos y registre diagnósticos en un destino protegido.",
+    "API1:2023": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+    "API2:2023": "Revise los requisitos de autenticación y la validación de identidad, firma y expiración.",
+    "API3:2023": "Aplique listas explícitas de propiedades de entrada y salida según el rol.",
+    "API4:2023": "Aplique cuotas, límites de tamaño y tiempos máximos según la operación.",
+    "API5:2023": "Compruebe permisos para cada operación administrativa o sensible.",
+    "API6:2023": "Documente el flujo y aplique restricciones específicas a su uso automatizado.",
+    "API7:2023": "Valide y limite los destinos de las conexiones salientes según la política de red.",
+    "API8:2023": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+    "API9:2023": "Mantenga un inventario de rutas, hosts, entornos y versiones activas.",
+    "API10:2023": "Valide las respuestas externas y aplique límites y tiempos máximos.",
 }
 
-CWE_RECOMMENDATIONS = {
-    "CWE-798": "Elimine credenciales del código y de los Dockerfile; inyéctelas en tiempo de ejecución mediante un gestor de secretos (Vault, Docker secrets) y rote las ya expuestas.",
-    "CWE-942": "Sustituya el comodín '*' de CORS por una lista blanca de orígenes confiables y no combine credentials=true con orígenes abiertos.",
-    "CWE-16": "Corrija la configuración insegura: ejecute el contenedor con un usuario no root (USER), no publique puertos de bases de datos en 0.0.0.0 y desactive el modo depuración.",
+IMPACTS = {
+    "CWE-89": ("Alta", "Una consulta que incorpore datos no confiables podría afectar la confidencialidad o integridad de la base de datos."),
+    "CWE-798": ("Alta", "Si la credencial se usa en producción, su exposición podría permitir acceso no autorizado."),
+    "CWE-489": ("Media", "Activar depuración en producción podría exponer diagnósticos internos."),
+    "CWE-942": ("Media", "El efecto de la política CORS depende de la exposición del recurso y de su autenticación."),
+    "CWE-250": ("Media", "Un contexto privilegiado puede ampliar el impacto de un fallo en el contenedor."),
 }
 
-def calculate_severity_and_status(
-    confidence: float,
-    owasp_web: str = None,
-    owasp_api: str = None,
-    cwe_id: str = None,
-    has_strong_evidence: bool = False
-) -> Tuple[str, str, str, str]:
-    """
-    Determina:
-    (severidad, justificacion_severidad, recomendacion, estado_verificacion)
-    """
-    # 1. Determinar severidad según categorías y CWEs involucrados
-    cats = {owasp_web, owasp_api}
-    severity = "Informativa"
-    justification = "Patrón identificado con bajo impacto directo o valor analítico complementario."
 
-    for level_key in ["CRITICAL", "HIGH", "MEDIUM", "LOW"]:
-        crit = SEVERITY_CRITERIA[level_key]
-        if cats.intersection(crit["categories"]) or (cwe_id and cwe_id in crit["cwes"]):
-            severity = crit["level"]
-            justification = crit["justification"]
-            break
-
-    # 2. Recomendación
-    rec = "Revise el fragmento de código siguiendo las guías de desarrollo seguro de OWASP."
-    if cwe_id and cwe_id in CWE_RECOMMENDATIONS:
-        rec = CWE_RECOMMENDATIONS[cwe_id]
-    elif owasp_api and owasp_api in RECOMMENDATIONS:
-        rec = RECOMMENDATIONS[owasp_api]
-    elif owasp_web and owasp_web in RECOMMENDATIONS:
-        rec = RECOMMENDATIONS[owasp_web]
-
-    # 3. Estado de Verificación
-    # Un modelo no confirma al 100% una vulnerabilidad por sí solo
-    if confidence >= 0.85 and has_strong_evidence:
-        status = "Requiere verificación (Alta probabilidad)"
-    elif confidence >= 0.60:
-        status = "Requiere verificación"
-    else:
-        status = "Pendiente de revisión"
-
-    return severity, justification, rec, status
+def calculate_severity_and_status(owasp_web=None, owasp_api=None, cwe_id=None, has_strong_evidence=False):
+    recommendation = RECOMMENDATIONS.get(owasp_api or owasp_web,
+        "Revise el flujo de datos y la configuración efectiva antes de clasificar el fragmento.")
+    severity, reason = IMPACTS.get(cwe_id, (
+        "Informativa", "La exposición y el impacto requieren revisión del contexto de ejecución.",
+    ))
+    status = "Requiere verificación" if has_strong_evidence else "Pendiente de revisión"
+    return severity, reason, recommendation, status

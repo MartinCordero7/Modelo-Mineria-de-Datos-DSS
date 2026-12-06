@@ -44,8 +44,6 @@ def test_inference_engine():
 
 def test_cross_language_false_positive_mitigation():
     engine = InferenceEngine()
-    assert "typescript" in engine.language_models
-    assert "python" in engine.language_models
 
     safe_ts = CodeFindingUnit(
         service_name="nestjs-api",
@@ -82,3 +80,4 @@ def test_cross_language_false_positive_mitigation():
     assert "product.service.ts" in flagged_files
     ts_finding = [f for f in findings if Path(f.file_path).name == "product.service.ts"][0]
     assert ts_finding.cwe_id == "CWE-89"
+    assert "A05:2025" in ts_finding.owasp_web_categories

@@ -53,3 +53,4 @@ reports/**/*.html
 
 # Models (keep metadata and pipeline, ignore raw heavy weights if any)
 *.log
+data/local/

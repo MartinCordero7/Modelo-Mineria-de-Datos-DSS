@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from vulnminer.analyzers.base import CodeFindingUnit
-from vulnminer.classification.catalog import OwaspCatalog
 from vulnminer.discovery.service_detector import MicroserviceInfo
+from vulnminer.reporting.json_reporter import write_report
 
 
 SEVERITY_ORDER = ("Crítica", "Alta", "Media", "Baja", "Informativa")
@@ -35,9 +35,6 @@ SEVERITY_BADGE_CLASSES = {
 
 class HtmlReporter:
     """Genera reportes HTML autónomos con tablero estadístico SVG y hallazgos filtrables."""
-
-    def __init__(self):
-        self.catalog = OwaspCatalog()
 
     def _build_donut_svg(self, sev_counts: Dict[str, int], total: int) -> str:
         """Construye un gráfico de dona SVG autónomo para la distribución de severidad."""
@@ -207,7 +204,7 @@ class HtmlReporter:
         # Categorías CWE y OWASP combinadas para visualizar el perfil técnico
         cat_labels: List[str] = []
         for f in findings:
-            tags = [t for t in (f.cwe_id, f.owasp_web, f.owasp_api) if t and t != "None"]
+            tags = [tag for tag in [f.cwe_id, *f.owasp_web_categories, *f.owasp_api_categories] if tag]
             cat_labels.append(" · ".join(tags) if tags else "Sin categoría")
         cat_items = self._compute_top_counts(cat_labels, color="#6366f1", limit=6)
         cat_chart = self._build_hbar_chart(
@@ -235,23 +232,27 @@ class HtmlReporter:
         </div>
         """
 
-    def _build_finding_card(self, idx: int, finding: CodeFindingUnit) -> str:
+    def _build_finding_card(self, finding: CodeFindingUnit) -> str:
         """Construye la tarjeta HTML individual de un hallazgo con atributos de filtrado."""
         badge_class = SEVERITY_BADGE_CLASSES.get(finding.severity, "badge-info")
-        file_name = finding.display_path or Path(finding.file_path).name
-        owasp_web = finding.owasp_web or "None"
-        owasp_api = finding.owasp_api or "None"
-        cwe = finding.cwe_id or "N/A"
-        search_blob = f"{finding.service_name} {file_name} {cwe} {owasp_web} {owasp_api} {finding.evidence}".lower()
+        data = finding.to_dict()
+        file_name = data["file"]
+        owasp_web = ", ".join(data["owasp_web_categories"]) or "Sin asignar"
+        owasp_api = ", ".join(data["owasp_api_categories"]) or "Sin asignar"
+        cwe = finding.cwe_id or "Sin determinar"
+        evidence = data["evidence"]
+        search_blob = f"{finding.service_name} {file_name} {cwe} {owasp_web} {owasp_api} {evidence}".lower()
 
         return f"""
         <div class="finding-card {badge_class}-border"
              data-severity="{html.escape(finding.severity, quote=True)}"
              data-service="{html.escape(finding.service_name, quote=True)}"
+             data-status="{html.escape(finding.verification_status, quote=True)}"
+             data-categories="{html.escape(' '.join(finding.category_scores), quote=True)}"
              data-search="{html.escape(search_blob, quote=True)}">
             <div class="finding-header">
                 <div>
-                    <span class="finding-id">HALLAZGO #{idx:03d}</span>
+                    <span class="finding-id">HALLAZGO {html.escape(data['id'])}</span>
                     <span class="finding-service">📦 {html.escape(finding.service_name)}</span>
                     <span class="finding-file">📄 {html.escape(file_name)}:{finding.line_start}</span>
                 </div>
@@ -262,14 +263,15 @@ class HtmlReporter:
                     <div><strong>OWASP Web:</strong> <span class="tag tag-web">{html.escape(owasp_web)}</span></div>
                     <div><strong>OWASP API:</strong> <span class="tag tag-api">{html.escape(owasp_api)}</span></div>
                     <div><strong>CWE:</strong> <span class="tag tag-cwe">{html.escape(cwe)}</span></div>
-                    <div><strong>Confianza ML:</strong> <span class="confidence">{(finding.confidence * 100):.1f}%</span></div>
+                    <div><strong>Puntuación ML:</strong> <span class="confidence">{finding.confidence:.3f}</span></div>
                 </div>
-                <p><strong>Evidencia Técnica:</strong> {html.escape(finding.evidence)}</p>
+                <p>{html.escape(finding.problem_description)}</p>
+                <p><strong>Evidencia técnica:</strong> {html.escape(evidence)}</p>
                 <p><strong>Estado:</strong> <em>{html.escape(finding.verification_status)}</em> | <strong>Justificación de Severidad:</strong> {html.escape(finding.severity_justification)}</p>
 
                 <div class="code-box">
                     <div class="code-title">Fragmento Analizado (Línea {finding.line_start} a {finding.line_end})</div>
-                    <pre><code>{html.escape(finding.snippet)}</code></pre>
+                    <pre><code>{html.escape(data['code_snippet'])}</code></pre>
                 </div>
 
                 <div class="recommendation-box">
@@ -287,14 +289,17 @@ class HtmlReporter:
         total_files: int,
         findings: List[CodeFindingUnit],
         output_file: Path,
+        *,
+        details=None,
     ):
+        details = details or {}
         sev_counts = {sev: 0 for sev in SEVERITY_ORDER}
         for f in findings:
             sev_counts[f.severity] = sev_counts.get(f.severity, 0) + 1
 
         scan_date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         charts_html = self._build_charts_dashboard(services, findings, sev_counts)
-        findings_html = [self._build_finding_card(idx, f) for idx, f in enumerate(findings, 1)]
+        findings_html = [self._build_finding_card(f) for f in findings]
 
         service_options = "".join(
             f'<option value="{html.escape(s.name, quote=True)}">{html.escape(s.name)}</option>'
@@ -313,7 +318,13 @@ class HtmlReporter:
             for s in services
         ]
 
-        unevaluated = self.catalog.get_unevaluated_categories()
+        unevaluated = details.get("unevaluated_categories", [])
+        omitted = details.get("omitted_items", [])
+        errors = details.get("analysis_errors", [])
+        diagnostics = "".join(
+            f"<li>{html.escape(item['file'])} · {html.escape(item['reason'])}</li>"
+            for item in [*errors, *omitted]
+        )
         unevaluated_rows = [
             f"""
             <li>
@@ -326,6 +337,12 @@ class HtmlReporter:
 
         filter_bar_html = ""
         if findings:
+            values = [sorted({value for f in findings for value in f.category_scores}),
+                      sorted({f.verification_status for f in findings})]
+            category_options, status_options = (
+                "".join(f'<option>{html.escape(value)}</option>' for value in group)
+                for group in values
+            )
             filter_bar_html = f"""
             <div class="filter-bar">
                 <input type="text" id="filterSearch" class="filter-input" placeholder="Buscar por archivo, CWE, OWASP o evidencia...">
@@ -340,6 +357,14 @@ class HtmlReporter:
                 <select id="filterService" class="filter-select">
                     <option value="ALL">Todos los microservicios</option>
                     {service_options}
+                </select>
+                <select id="filterCategory" class="filter-select">
+                    <option value="ALL">Todas las categorías</option>
+                    {category_options}
+                </select>
+                <select id="filterStatus" class="filter-select">
+                    <option value="ALL">Todos los estados</option>
+                    {status_options}
                 </select>
                 <span id="filterCounter" class="filter-counter">Mostrando {len(findings)} de {len(findings)}</span>
             </div>
@@ -663,13 +688,14 @@ class HtmlReporter:
     <div class="container">
         <div class="header">
             <h1>VULNMINER &mdash; Informe Ejecutivo de Seguridad</h1>
-            <p>Proyecto analizado: <strong>{html.escape(project_name)}</strong> | Fecha: {scan_date_str} | Motor SEMMA ML v1.0.0</p>
+            <p>Proyecto analizado: <strong>{html.escape(project_name)}</strong> | Fecha: {scan_date_str} | Modelo {html.escape(details.get('model_version', 'Sin versión'))}</p>
+            <p>Estándares: {html.escape(', '.join(details.get('standards', [])))}</p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="label">Microservicios</div>
-                <div class="value">{len(services)}</div>
+                <div class="value">{sum(s.role == 'servicio' for s in services)}</div>
             </div>
             <div class="stat-card">
                 <div class="label">Archivos Analizados</div>
@@ -694,6 +720,16 @@ class HtmlReporter:
         </div>
 
         {charts_html}
+
+        <details>
+            <summary>Alcance y diagnósticos</summary>
+            <p>{details.get('files_skipped', 0)} archivos omitidos · {len(errors)} errores de análisis ·
+                {details.get('duration_seconds', 0):.3f} s</p>
+            <p>Lenguajes sin análisis: {html.escape(', '.join(details.get('languages_not_supported', [])) or 'Ninguno identificado')}</p>
+            <p>{details.get('findings_categorized', 0)} hallazgos con categoría ·
+                {details.get('findings_pending_review', 0)} pendientes de revisión</p>
+            <ul>{diagnostics}</ul>
+        </details>
 
         <div class="section-title">📦 Inventario de Microservicios Identificados</div>
         <table>
@@ -729,6 +765,8 @@ class HtmlReporter:
             const searchInput = document.getElementById('filterSearch');
             const sevSelect = document.getElementById('filterSeverity');
             const svcSelect = document.getElementById('filterService');
+            const categorySelect = document.getElementById('filterCategory');
+            const statusSelect = document.getElementById('filterStatus');
             const counter = document.getElementById('filterCounter');
             const cards = Array.from(document.querySelectorAll('.finding-card'));
             if (!cards.length || !searchInput || !sevSelect || !svcSelect) return;
@@ -743,7 +781,9 @@ class HtmlReporter:
                     const matchSev = (sev === 'ALL') || (card.dataset.severity === sev);
                     const matchSvc = (svc === 'ALL') || (card.dataset.service === svc);
                     const matchText = !term || (card.dataset.search || '').includes(term);
-                    const show = matchSev && matchSvc && matchText;
+                    const matchStatus = statusSelect.value === 'ALL' || card.dataset.status === statusSelect.value;
+                    const matchCategory = categorySelect.value === 'ALL' || card.dataset.categories.split(' ').includes(categorySelect.value);
+                    const show = matchSev && matchSvc && matchText && matchStatus && matchCategory;
                     card.style.display = show ? 'block' : 'none';
                     if (show) visible += 1;
                 }});
@@ -756,12 +796,12 @@ class HtmlReporter:
             searchInput.addEventListener('input', applyFilters);
             sevSelect.addEventListener('change', applyFilters);
             svcSelect.addEventListener('change', applyFilters);
+            categorySelect.addEventListener('change', applyFilters);
+            statusSelect.addEventListener('change', applyFilters);
         }})();
     </script>
 </body>
 </html>
 """
 
-        output_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(output_file, "w", encoding="utf-8") as f:
-            f.write(html_template)
+        write_report(output_file, html_template)

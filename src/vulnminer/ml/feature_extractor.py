@@ -7,6 +7,20 @@ import re
 import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 
+_COMMENTS_AND_STRINGS = re.compile(
+    r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\x60(?:\\.|[^\x60\\])*\x60|'''
+    r"(/\*[\s\S]*?\*/|(?<![\w:])//[^\n]*|(?<!\w)#[^\n]*)"
+)
+_LABELS = re.compile(
+    r"(?i)(?<![A-Z])(?:CWE[-_ ]?\d+|(?:A\d{2}|API\d{1,2}):20\d{2}|OWASP)"
+    r"(?![A-Z])|(?i:(?<![a-z])(?:vulnerable|insecure|secure|safe|unsafe)(?![a-z]))"
+)
+
+
+def strip_annotations(text):
+    clean = _COMMENTS_AND_STRINGS.sub(lambda match: " " if match.group(1) else match[0], str(text))
+    return _LABELS.sub(" ", clean).strip()
+
 
 class CodeNormalizer(BaseEstimator, TransformerMixin):
     """
@@ -15,10 +29,6 @@ class CodeNormalizer(BaseEstimator, TransformerMixin):
     """
     def __init__(self, strip_comments: bool = True):
         self.strip_comments = strip_comments
-        # Comentarios tipo JS/TS (// ...) evitando alterar URLs (http://, https://)
-        self._re_slash_comment = re.compile(r'(^|[\s;{}()])//[^\n]*')
-        # Comentarios Python (# ...) evitando alterar placeholders o interpolaciones dentro de strings
-        self._re_hash_comment = re.compile(r'(^|\s)#[^\n]*')
 
     def fit(self, X, y=None):
         return self
@@ -29,10 +39,8 @@ class CodeNormalizer(BaseEstimator, TransformerMixin):
             if not isinstance(text, str):
                 text = str(text)
 
-            s = text
-            if self.strip_comments:
-                s = self._re_slash_comment.sub(r'\1 ', s)
-                s = self._re_hash_comment.sub(r'\1 ', s)
+            s = strip_annotations(text) if self.strip_comments else text
+            s = re.sub(r"(?<=[a-zA-Z_])\d+\b", "", s)
 
             # Reemplazar cadenas literales largas por token genérico STR_LIT
             s = re.sub(r'("[^"]{3,}"|\'[^\']{3,}\')', ' STR_LIT ', s)
@@ -52,8 +60,9 @@ class SecuritySyntacticFeatureExtractor(BaseEstimator, TransformerMixin):
     def __init__(self):
         # Patrones RegEx compilados para análisis sintáctico-semántico
         self.re_dynamic_sql = re.compile(
-            r'((SELECT|INSERT|UPDATE|DELETE)\s+.*\s+(FROM|INTO|SET)\b.*(\+|\$|\bf\b|%s|\.format|\bconcat\b)|\.query\s*\(\s*`[^`]*\$\{)',
-            re.IGNORECASE | re.DOTALL
+            r"\b(?:SELECT|INSERT|UPDATE|DELETE)\b[^\n]{0,400}(?:\$\{|'[ \t]*\+|\"[ \t]*\+|\.format\()"
+            r"|\bf['\"](?:SELECT|INSERT|UPDATE|DELETE)\b[^\n]{0,400}\{",
+            re.IGNORECASE
         )
         self.re_auth_check = re.compile(
             r'\b(current_user|verify_password|pbkdf2|compare_digest|requireRole|jwt\.verify|get_current_user|AuthGuard|RolesGuard|UseGuards|ParseIntPipe|ParseUUIDPipe|bcrypt)\b',
@@ -76,7 +85,7 @@ class SecuritySyntacticFeatureExtractor(BaseEstimator, TransformerMixin):
             re.IGNORECASE
         )
         self.re_error_leak = re.compile(
-            r'\b(traceback\.format_exc|str\(e\)|DatabaseError|HttpResponseBadRequest|process\.env)\b',
+            r'\b(traceback\.format_exc|HttpResponseBadRequest)\b|\bstr\((?:e|exc)\)',
             re.IGNORECASE
         )
         self.re_safe_error = re.compile(
@@ -100,8 +109,8 @@ class SecuritySyntacticFeatureExtractor(BaseEstimator, TransformerMixin):
             re.IGNORECASE
         )
         self.re_misconfig = re.compile(
-            r'(\bDEBUG\s*=\s*True\b|\bcors:\s*allowed-origins:\s*\'?\*\'?|origin\s*:\s*[\'"]\*[\'"]|0\.0\.0\.0:5432|FROM\s+node:.*(?!USER)|/actuator/env)',
-            re.IGNORECASE | re.DOTALL
+            r'(\bDEBUG\s*[:=]\s*True\b|\b(?:allowed-origins|cors_origin|origin)\s*:\s*[\'"]?\*|0\.0\.0\.0:5432|(?=\AFROM\s+)(?!.*^\s*USER\s+\S)(?s:.*)|/actuator/env)',
+            re.IGNORECASE | re.DOTALL | re.MULTILINE
         )
         self.re_rest_endpoint = re.compile(
             r'(@app\.(get|post|put|delete)|@(Get|Post|Put|Delete|Patch)\(|router\.(get|post|put|delete)|app\.(get|post|put|delete))\b',
@@ -121,8 +130,7 @@ class SecuritySyntacticFeatureExtractor(BaseEstimator, TransformerMixin):
     def transform(self, X):
         feature_matrix = []
         for text in X:
-            if not isinstance(text, str):
-                text = str(text)
+            text = strip_annotations(text)
 
             line_count = max(1, len(text.splitlines()))
             char_count = max(1, len(text))
@@ -151,7 +159,7 @@ class SecuritySyntacticFeatureExtractor(BaseEstimator, TransformerMixin):
             ]
             feature_matrix.append(row)
 
-        return np.array(feature_matrix, dtype=np.float32)
+        return np.asarray(feature_matrix, dtype=np.float32).reshape(-1, 16)
 
     def get_feature_names_out(self, input_features=None):
         return np.array([

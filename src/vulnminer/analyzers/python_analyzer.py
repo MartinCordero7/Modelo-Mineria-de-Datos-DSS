@@ -1,70 +1,42 @@
-"""
-Analizador estático de código Python para VULNMINER.
-Utiliza el árbol de sintaxis abstracta (AST) para extraer funciones, métodos y endpoints sin ejecutar código.
-"""
+"""Extrae funciones Python, decoradores y bloques de módulo sin ejecución."""
 
 import ast
-from pathlib import Path
-from typing import List
-from vulnminer.analyzers.base import BaseAnalyzer, CodeFindingUnit, is_binary_or_huge
+import re
+
+from vulnminer.analyzers.base import AnalysisError, BaseAnalyzer, CodeFindingUnit, line_blocks, read_source
+
+ROUTE = re.compile(r"\.(?:get|post|put|delete|patch|route|api_route)\s*\(", re.IGNORECASE)
+
 
 class PythonAnalyzer(BaseAnalyzer):
-    def analyze(self, file_path: Path, service_name: str) -> List[CodeFindingUnit]:
-        units: List[CodeFindingUnit] = []
-        if is_binary_or_huge(file_path):
-            return units
-        try:
-            with open(file_path, "r", encoding="utf-8", errors="replace") as f:
-                content = f.read()
-                lines = content.splitlines()
-        except Exception as e:
-            return units
-
-        # Intentar parseo seguro con AST
+    def analyze(self, file_path, service_name):
+        content = read_source(file_path)
+        lines = content.splitlines()
         try:
             tree = ast.parse(content, filename=str(file_path))
-            for node in ast.walk(tree):
-                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    start = node.lineno
-                    end = getattr(node, "end_lineno", start + 10)
-                    snippet_lines = lines[start - 1:end]
-                    snippet = "\n".join(snippet_lines)
+        except (SyntaxError, RecursionError, ValueError) as exc:
+            raise AnalysisError("Sintaxis Python inválida o demasiado anidada") from exc
 
-                    # Evidencia técnica preliminar basada en llamadas encontradas en el AST
-                    calls = [
-                        n.func.id if isinstance(n.func, ast.Name)
-                        else n.func.attr if isinstance(n.func, ast.Attribute)
-                        else ""
-                        for n in ast.walk(node) if isinstance(n, ast.Call)
-                    ]
-                    calls = [c for c in calls if c]
-                    evidence = f"Función '{node.name}' con llamadas: {', '.join(calls[:5]) if calls else 'bloque estándar'}"
+        units = []
+        covered = set()
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            start = min([node.lineno] + [item.lineno for item in node.decorator_list])
+            end = node.end_lineno
+            covered.update(range(start, end + 1))
+            snippet = "\n".join(lines[start - 1:end])
+            calls = [n.func.id if isinstance(n.func, ast.Name) else getattr(n.func, "attr", "")
+                     for n in ast.walk(node) if isinstance(n, ast.Call)]
+            evidence = f"Función {node.name}"
+            if names := list(dict.fromkeys(name for name in calls if name))[:5]:
+                evidence += " | Llamadas: " + ", ".join(names)
+            decorator_text = "\n".join(lines[start - 1:node.lineno - 1])
+            units.append(CodeFindingUnit(service_name, file_path, start, end, snippet, "python", evidence,
+                                         api_context=bool(ROUTE.search(decorator_text))))
 
-                    units.append(CodeFindingUnit(
-                        service_name=service_name,
-                        file_path=file_path,
-                        line_start=start,
-                        line_end=end,
-                        snippet=snippet,
-                        language="python",
-                        evidence=evidence,
-                        file_type="source_code"
-                    ))
-        except SyntaxError:
-            # Fallback en caso de sintaxis parcial / archivo dinámico
-            pass
-
-        # Si no se extrajeron funciones o el archivo es un script plano, dividir en bloques lógicos
-        if not units and content.strip():
-            units.append(CodeFindingUnit(
-                service_name=service_name,
-                file_path=file_path,
-                line_start=1,
-                line_end=min(len(lines), 50),
-                snippet="\n".join(lines[:50]),
-                language="python",
-                evidence="Módulo script de nivel superior",
-                file_type="source_code"
-            ))
-
+        for start, end, snippet in line_blocks([line if i not in covered else ""
+                                                for i, line in enumerate(lines, 1)]):
+            units.append(CodeFindingUnit(service_name, file_path, start, end, snippet,
+                                         "python", "Bloque de módulo Python"))
         return units

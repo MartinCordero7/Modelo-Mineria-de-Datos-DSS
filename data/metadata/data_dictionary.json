@@ -1,52 +1,102 @@
 {
-  "dataset_name": "vulnminer_microservices_dataset",
-  "version": "1.0.0",
-  "description": "Dataset etiquetado para minería de datos y clasificación supervisada de vulnerabilidades en arquitecturas de microservicios según OWASP Top 10:2025 y OWASP API Security 2023.",
-  "total_records_target": 550,
+  "schema_version": "2.0",
+  "missing": "En CSV se representa por campo vacío. Los campos de etiqueta se excluyen de X.",
   "fields": {
     "id": {
       "type": "string",
-      "description": "Identificador único del registro (ej. VULN-PY-001, SAFE-JS-015)."
+      "description": "ID único de fila."
     },
     "code_snippet": {
       "type": "string",
-      "description": "Fragmento de código fuente o bloque de configuración a analizar."
+      "description": "Código o configuración para el análisis estático. Única entrada a los pipelines."
     },
     "language": {
       "type": "string",
-      "description": "Lenguaje de programación o formato del archivo (python, javascript, yaml, dockerfile)."
+      "description": "Lenguaje o formato del fragmento."
+    },
+    "framework": {
+      "type": "string",
+      "description": "Framework acreditado. Vacío cuando no se determina."
     },
     "source": {
       "type": "string",
-      "description": "Repositorio, suite o estándar de origen verificable (NIST SARD, OWASP Benchmark, CVE GitHub, Lab ESPE)."
+      "description": "ID de procedencia en sources_registry.json."
+    },
+    "source_ref": {
+      "type": "string",
+      "description": "Ruta y caso del generador, o DOI seguido de nombre de CSV, índice y versión del par."
+    },
+    "historical_source": {
+      "type": "string",
+      "description": "Rótulo previo del generador. Solo trazabilidad de la auditoría."
+    },
+    "origin_project": {
+      "type": "string",
+      "description": "Repositorio real o VULNMINER para los controles."
     },
     "project_id": {
       "type": "string",
-      "description": "Identificador del proyecto o repositorio de procedencia, utilizado para GroupShuffleSplit."
+      "description": "Identificador histórico de plantilla o repositorio de origen."
+    },
+    "external_project": {
+      "type": "string",
+      "description": "URL normalizada del repositorio externo para mantenerlo en una partición."
+    },
+    "source_license": {
+      "type": "string",
+      "description": "Licencia de la compilación de procedencia. Una licencia vacía no es una autorización de redistribución."
+    },
+    "file_path": {
+      "type": "string",
+      "description": "Nombre de archivo upstream si la fuente lo identifica."
+    },
+    "example_type": {
+      "type": "string",
+      "description": "controlled o public_patch_pair."
     },
     "vulnerability_type": {
       "type": "string",
-      "description": "Denominación técnica de la vulnerabilidad o 'Safe Code / Remediated' si es seguro."
+      "description": "Familia del escenario de seguridad o CWE y CVE de referencia."
     },
     "is_vulnerable": {
       "type": "integer",
-      "description": "Etiqueta binaria: 1 = vulnerable / sospechoso, 0 = no vulnerable / benigno."
+      "description": "Entero binario 1 vulnerable o 0 negativo del caso; la corrección externa es relativa al aviso."
     },
     "cwe_id": {
       "type": "string",
-      "description": "Identificador de debilidad Common Weakness Enumeration (ej. CWE-89, CWE-79, None)."
+      "description": "CWE conocido. Vacío para negativos o cuando solo consta una clasificación contextual."
     },
     "owasp_web": {
       "type": "string",
-      "description": "Categoría aplicable de OWASP Top 10:2025 (ej. A05:2025, A01:2025, None)."
+      "description": "Identificadores OWASP 2025 separados por barra vertical."
     },
     "owasp_api": {
       "type": "string",
-      "description": "Categoría aplicable de OWASP API Security Top 10:2023 (ej. API1:2023, API8:2023, None)."
+      "description": "Identificadores OWASP API 2023 separados por barra vertical."
     },
     "file_type": {
       "type": "string",
-      "description": "Clase de archivo analizado (source_code, configuration)."
+      "description": "source_code o configuration."
+    },
+    "pair_id": {
+      "type": "string",
+      "description": "Identificador compartido por antes y después de la corrección."
+    },
+    "advisory_id": {
+      "type": "string",
+      "description": "CVE de referencia cuando consta."
+    },
+    "code_sha256": {
+      "type": "string",
+      "description": "Huella SHA-256 del fragmento con LF."
+    },
+    "structural_sha256": {
+      "type": "string",
+      "description": "Huella SHA-256 de lenguaje y tokens estructurales."
+    },
+    "similarity_group": {
+      "type": "string",
+      "description": "Componente unido al agrupar similitud, pares, proyectos o avisos."
     }
   }
 }

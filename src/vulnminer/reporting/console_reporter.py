@@ -11,6 +11,7 @@ from rich.text import Text
 
 from vulnminer.analyzers.base import CodeFindingUnit
 from vulnminer.discovery.service_detector import MicroserviceInfo
+from vulnminer.utils.sanitizer import mask_sensitive_data
 
 class ConsoleReporter:
     def __init__(self):
@@ -25,8 +26,8 @@ class ConsoleReporter:
     ):
         self.console.print("\n")
         self.console.rule("[bold cyan]VULNMINER - SECURITY SCAN[/bold cyan]", style="cyan")
-        self.console.print(f"[bold]Proyecto:[/bold] {project_name}")
-        self.console.print(f"[bold]Microservicios identificados:[/bold] {len(services)}")
+        self.console.print("Proyecto:", Text(project_name))
+        self.console.print(f"[bold]Microservicios identificados:[/bold] {sum(s.role == 'servicio' for s in services)}")
         self.console.print(f"[bold]Archivos analizados:[/bold] {total_files}")
         self.console.print(f"[bold]Hallazgos potenciales:[/bold] [bold red]{len(findings)}[/bold red]")
         self.console.rule(style="cyan")
@@ -40,9 +41,9 @@ class ConsoleReporter:
 
         for s in services:
             svc_table.add_row(
-                s.name,
+                Text(s.name),
                 s.framework,
-                ", ".join(s.detected_languages),
+                ", ".join(sorted(s.detected_languages)),
                 str(len(s.files))
             )
         self.console.print(svc_table)
@@ -50,7 +51,7 @@ class ConsoleReporter:
 
         # Desglose de Hallazgos Individuales
         if not findings:
-            self.console.print(Panel("[bold green]✓ No se detectaron patrones anómalos o vulnerables en el proyecto.[/bold green]"))
+            self.console.print(Panel("La puntuación del modelo quedó por debajo del umbral en los fragmentos analizados."))
             return
 
         for idx, f in enumerate(findings, 1):
@@ -83,7 +84,7 @@ class ConsoleReporter:
             finding_text.append(f"{f.problem_description}\n\n")
 
             finding_text.append(f"Evidencia:    ", style="bold")
-            finding_text.append(f"{f.evidence}\n")
+            finding_text.append(f"{mask_sensitive_data(f.evidence)}\n")
             finding_text.append(f"Confianza:    ", style="bold")
             finding_text.append(f"{f.confidence:.2f}\n")
             finding_text.append(f"Severidad:    ", style="bold")
@@ -98,7 +99,7 @@ class ConsoleReporter:
                 finding_text,
                 title=f"[bold]HALLAZGO {idx:03d}[/bold]",
                 border_style=sev_color.split()[-1],
-                subtitle=f"[dim]{f.file_path.name}[/dim]"
+                subtitle=Text(f.file_path.name, style="dim")
             )
             self.console.print(panel)
 

@@ -1,42 +1,35 @@
-"""
-Catálogo centralizado de las 20 categorías de OWASP Top 10:2025 y OWASP API Security 2023.
-"""
+"""Catálogo completo de ambos estándares y cobertura del artefacto activo."""
 
-import os
 import json
-from typing import Dict, Any, List
+from pathlib import Path
 
-CATALOG_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "..", "mappings", "owasp_catalog.json")
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "resources/owasp_catalog.json"
+
 
 class OwaspCatalog:
-    def __init__(self, catalog_file: str = None):
-        self.catalog_file = catalog_file or os.path.abspath(CATALOG_PATH)
-        self.data: Dict[str, Any] = self._load()
+    def __init__(self, catalog_file=CATALOG_PATH):
+        self.data = json.loads(Path(catalog_file).read_text(encoding="utf-8"))
+        self.categories = {entry["id"]: entry for entries in self.data["standards"].values() for entry in entries}
+        if len(self.categories) != 20:
+            raise ValueError("El catálogo OWASP debe contener las veinte categorías")
 
-    def _load(self) -> Dict[str, Any]:
-        if os.path.exists(self.catalog_file):
-            with open(self.catalog_file, "r", encoding="utf-8") as f:
-                return json.load(f)
-        return {"standards": {"owasp_top_10_2025": [], "owasp_api_security_top_10_2023": []}}
+    def get_category_info(self, code):
+        return self.categories.get(code, {"id": code, "name": "Categoría indeterminada"})
 
-    def get_category_info(self, code: str) -> Dict[str, Any]:
-        """Busca información oficial de una categoría en ambos estándares."""
-        for std, cats in self.data.get("standards", {}).items():
-            for c in cats:
-                if c["id"] == code:
-                    return c
-        return {
-            "id": code,
-            "name": "Categoría no documentada",
-            "description": "Sin descripción oficial en catálogo",
-            "evaluation_status": "pendiente_revision"
-        }
+    def get_all_categories(self):
+        return list(self.categories.values())
 
-    def get_all_categories(self) -> List[Dict[str, Any]]:
-        cats = []
-        for std, cat_list in self.data.get("standards", {}).items():
-            cats.extend(cat_list)
-        return cats
-
-    def get_unevaluated_categories(self) -> List[Dict[str, Any]]:
-        return [c for c in self.get_all_categories() if c.get("evaluation_status") == "no_evaluada"]
+    def get_unevaluated_categories(self, metadata=None, standards=("owasp2025", "api2023")):
+        metrics = (metadata or {}).get("category_metrics", {})
+        result = []
+        for label, entry in self.categories.items():
+            standard = "api2023" if label.startswith("API") else "owasp2025"
+            if standard not in standards:
+                continue
+            evidence = metrics.get(label, {})
+            if evidence.get("trained") and evidence.get("support"):
+                continue
+            reason = ("La categoría carece de positivos en la prueba reservada." if evidence.get("trained")
+                      else "No se publicó un clasificador validado para esta categoría.")
+            result.append({**entry, "evaluation_status": "no_evaluada", "reason": reason})
+        return result

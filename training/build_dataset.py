@@ -1,22 +1,13 @@
-"""
-Script generador del dataset estructurado de VULNMINER.
-Compila más de 500 registros etiquetados de código fuente (Python, JavaScript)
-y configuraciones (YAML, Dockerfile), con más de 120 ejemplos seguros (no vulnerables),
-procedentes de NIST SARD, OWASP Benchmark/Apps, CVEs públicos y casos controlados ESPE.
-"""
+"""Generador histórico de casos controlados locales para VULNMINER."""
 
-import os
-import re
+import argparse
+from pathlib import Path
 import pandas as pd
-import numpy as np
-from sklearn.model_selection import GroupShuffleSplit
 
-# Directorios de destino
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "processed")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-# Plantillas de patrones vulnerables y seguros con variación de parámetros
-# para representar código real con trazabilidad y proyectos de procedencia.
+if __package__:
+    from .prepare_dataset import OUTPUT, write_dataset
+else:
+    from prepare_dataset import OUTPUT, write_dataset
 
 def generate_records():
     records = []
@@ -873,74 +864,27 @@ def generate_records():
     
     return df
 
-def split_and_save(df):
-    # Guardar dataset completo procesado
-    full_path = os.path.join(OUTPUT_DIR, "dataset_vulnminer.csv")
-    df.to_csv(full_path, index=False, encoding="utf-8")
-    print(f"[+] Dataset completo generado: {full_path} con {len(df)} registros.")
-    print(f"    - Vulnerables: {(df['is_vulnerable'] == 1).sum()}")
-    print(f"    - No vulnerables (seguros): {(df['is_vulnerable'] == 0).sum()}")
+def main():
+    parser = argparse.ArgumentParser(description="Construye y divide el corpus de VULNMINER.")
+    parser.add_argument("--zenodo-dir", type=Path, help="CSV Python y JavaScript de Zenodo 13870382.")
+    parser.add_argument("--output", type=Path, help="Destino de CSV y auditoría.")
+    args = parser.parse_args()
+    rows = generate_records()
+    output = args.output or OUTPUT
+    collection = {}
+    if args.zenodo_dir:
+        from training.import_zenodo import import_pairs
 
-    # Partición estratificada por familia para garantizar presencia en train, val y test
-    # sin data leakage (cada project_id pertenece exclusivamente a una sola partición)
-    train_dfs = []
-    val_dfs = []
-    test_dfs = []
+        external, collection = import_pairs(args.zenodo_dir)
+        rows = pd.concat([rows, pd.DataFrame(external)], ignore_index=True)
+        output = args.output or OUTPUT.parent / "local"
+        if output.resolve() == OUTPUT.resolve():
+            parser.error("Use data/local para el corpus externo y conserve el corpus controlado publicable.")
+    report = write_dataset(rows, output, collection=collection)
+    print(f'Filas conservadas: {report["retained_rows"]}; negativas: {report["retained_safe"]}')
+    if not report["academic_minimum_met"]:
+        print("El corpus limpio aún no alcanza el mínimo académico.")
 
-    # Agrupar por tipo de vulnerabilidad / familia
-    families = df["vulnerability_type"].unique()
-    for fam in families:
-        fam_df = df[df["vulnerability_type"] == fam]
-        projs = fam_df["project_id"].unique()
-        
-        if len(projs) >= 3:
-            # Asignar proyectos: ~70% train, ~15% val, ~15% test
-            n_projs = len(projs)
-            n_test = max(1, int(round(n_projs * 0.15)))
-            n_val = max(1, int(round(n_projs * 0.15)))
-            n_train = max(1, n_projs - n_test - n_val)
-            
-            train_p = projs[:n_train]
-            val_p = projs[n_train:n_train + n_val]
-            test_p = projs[n_train + n_val:]
-            if len(test_p) == 0:
-                test_p = [projs[-1]]
-                if len(train_p) > 1:
-                    train_p = train_p[:-1]
-
-            train_dfs.append(fam_df[fam_df["project_id"].isin(train_p)])
-            val_dfs.append(fam_df[fam_df["project_id"].isin(val_p)])
-            test_dfs.append(fam_df[fam_df["project_id"].isin(test_p)])
-        else:
-            # Fallback
-            train_dfs.append(fam_df)
-
-    train_df = pd.concat(train_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
-    val_df = pd.concat(val_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
-    test_df = pd.concat(test_dfs).drop_duplicates(subset=["id"]).reset_index(drop=True)
-
-    # Guardar particiones
-    train_path = os.path.join(OUTPUT_DIR, "train.csv")
-    val_path = os.path.join(OUTPUT_DIR, "val.csv")
-    test_path = os.path.join(OUTPUT_DIR, "test.csv")
-
-    train_df.to_csv(train_path, index=False, encoding="utf-8")
-    val_df.to_csv(val_path, index=False, encoding="utf-8")
-    test_df.to_csv(test_path, index=False, encoding="utf-8")
-
-    print(f"[+] Partición Train: {len(train_df)} registros ({len(train_df)/len(df)*100:.1f}%) -> {train_path}")
-    print(f"[+] Partición Val:   {len(val_df)} registros ({len(val_df)/len(df)*100:.1f}%) -> {val_path}")
-    print(f"[+] Partición Test:  {len(test_df)} registros ({len(test_df)/len(df)*100:.1f}%) -> {test_path}")
-
-    # Verificar que no hay solapamiento de proyectos entre particiones
-    train_projs = set(train_df["project_id"])
-    test_projs = set(test_df["project_id"])
-    val_projs = set(val_df["project_id"])
-
-    assert len(train_projs.intersection(test_projs)) == 0, "CRÍTICO: Data Leakage entre Train y Test"
-    assert len(train_projs.intersection(val_projs)) == 0, "CRÍTICO: Data Leakage entre Train y Val"
-    print("[+] Validación de integridad superada: Cero solapamiento de proyectos entre particiones.")
 
 if __name__ == "__main__":
-    df = generate_records()
-    split_and_save(df)
+    main()

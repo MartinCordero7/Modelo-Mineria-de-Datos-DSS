@@ -1,67 +1,60 @@
-"""
-Generador de reportes JSON normalizados para VULNMINER.
-Cumple con la estructura requerida por el estándar de evaluación del laboratorio.
-"""
+"""Resumen común y exportación JSON de VULNMINER."""
 
-import os
 import json
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Dict, Any
+from tempfile import NamedTemporaryFile
 
-from vulnminer.analyzers.base import CodeFindingUnit
-from vulnminer.discovery.service_detector import MicroserviceInfo
-from vulnminer.classification.catalog import OwaspCatalog
+
+def write_report(output_file: Path, text: str):
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output_file.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+    try:
+        temporary.write_text(text, encoding="utf-8")
+        temporary.replace(output_file)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def scan_details(discovery, analyzed, standards, findings, engine, seconds):
+    return {
+        "model_version": engine.metadata["version"],
+        "dataset_sha256": engine.metadata["dataset_sha256"],
+        "standards": list(standards),
+        "analyzed_paths": analyzed,
+        "files_skipped": sum(item["kind"] == "archivo" for item in discovery.omitted),
+        "omitted_items": discovery.omitted,
+        "languages_not_supported": sorted(discovery.unsupported_languages),
+        "analysis_errors": discovery.errors,
+        "duration_seconds": round(seconds, 4),
+        "findings_categorized": sum(bool(unit.category_scores) for unit in findings),
+        "findings_pending_review": sum(unit.verification_status == "Pendiente de revisión" for unit in findings),
+        "summary_by_status": dict(Counter(unit.verification_status for unit in findings)),
+        "unevaluated_categories": engine.catalog.get_unevaluated_categories(engine.metadata, standards),
+    }
+
 
 class JsonReporter:
-    def __init__(self):
-        self.catalog = OwaspCatalog()
-
-    def generate_report(
-        self,
-        project_name: str,
-        project_root: Path,
-        services: List[MicroserviceInfo],
-        total_files: int,
-        findings: List[CodeFindingUnit],
-        output_file: Path
-    ) -> Dict[str, Any]:
-        # Resumen de categorías detectadas
-        summary_web: Dict[str, int] = {}
-        summary_api: Dict[str, int] = {}
-        summary_sev: Dict[str, int] = {}
-
-        for f in findings:
-            if f.owasp_web and f.owasp_web != "None":
-                summary_web[f.owasp_web] = summary_web.get(f.owasp_web, 0) + 1
-            if f.owasp_api and f.owasp_api != "None":
-                summary_api[f.owasp_api] = summary_api.get(f.owasp_api, 0) + 1
-            summary_sev[f.severity] = summary_sev.get(f.severity, 0) + 1
-
-        all_langs = set()
-        for s in services:
-            all_langs.update(s.detected_languages)
-
+    def generate_report(self, project_name, project_root, services, total_files, findings, output_file, *, details=None):
         report_data = {
             "project_name": project_name,
             "project_root": str(project_root),
             "scan_date": datetime.now(timezone.utc).isoformat(),
-            "model_version": "1.0.0",
-            "microservices_identified": [s.to_dict() for s in services],
+            "microservices_identified": [service.to_dict() for service in services],
+            "microservice_count": sum(service.role == "servicio" for service in services),
             "files_analyzed": total_files,
-            "languages_detected": sorted(list(all_langs)),
+            "languages_detected": sorted({lang for service in services for lang in service.detected_languages}),
             "total_findings": len(findings),
-            "summary_by_severity": summary_sev,
+            "summary_by_severity": dict(Counter(unit.severity for unit in findings)),
+            "summary_by_service": dict(Counter(unit.service_name for unit in findings)),
             "summary_by_category": {
-                "owasp_top_10_2025": summary_web,
-                "owasp_api_security_top_10_2023": summary_api
+                "owasp_top_10_2025": dict(Counter(label for unit in findings for label in unit.owasp_web_categories)),
+                "owasp_api_security_top_10_2023": dict(Counter(label for unit in findings for label in unit.owasp_api_categories)),
             },
-            "unevaluated_categories": self.catalog.get_unevaluated_categories(),
-            "findings": [f.to_dict() for f in findings]
+            "findings": [unit.to_dict() for unit in findings],
+            **(details or {}),
         }
-
-        output_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(output_file, "w", encoding="utf-8") as f:
-            json.dump(report_data, f, indent=2, ensure_ascii=False)
-
+        write_report(output_file, json.dumps(report_data, indent=2, ensure_ascii=False) + "\n")
         return report_data

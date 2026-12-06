@@ -1,0 +1,43 @@
+{
+  "version": "2023",
+  "reference": "https://api-security.owasp.org/editions/2023/en/",
+  "context_required": true,
+  "mappings": {
+    "CWE-639": [
+      "API1:2023"
+    ],
+    "CWE-287": [
+      "API2:2023"
+    ],
+    "CWE-306": [
+      "API2:2023"
+    ],
+    "CWE-798": [
+      "API2:2023"
+    ],
+    "CWE-915": [
+      "API3:2023"
+    ],
+    "CWE-770": [
+      "API4:2023"
+    ],
+    "CWE-862": [
+      "API5:2023"
+    ],
+    "CWE-799": [
+      "API6:2023"
+    ],
+    "CWE-918": [
+      "API7:2023"
+    ],
+    "CWE-209": [
+      "API8:2023"
+    ],
+    "CWE-489": [
+      "API8:2023"
+    ],
+    "CWE-942": [
+      "API8:2023"
+    ]
+  }
+}

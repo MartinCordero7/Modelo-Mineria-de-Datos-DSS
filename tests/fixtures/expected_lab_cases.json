@@ -1,0 +1,158 @@
+[
+  {
+    "id": "gateway-cors",
+    "file": "api-gateway/src/gateway.js",
+    "start": 6,
+    "end": 9,
+    "line": 7,
+    "vulnerable": true,
+    "labels": [
+      "A02:2025",
+      "API8:2023"
+    ]
+  },
+  {
+    "id": "gateway-health",
+    "file": "api-gateway/src/gateway.js",
+    "start": 19,
+    "end": 21,
+    "line": 20,
+    "vulnerable": false,
+    "labels": []
+  },
+  {
+    "id": "users-credential-literal",
+    "file": "user-service/src/users.controller.js",
+    "start": 5,
+    "end": 7,
+    "line": 6,
+    "vulnerable": true,
+    "labels": [
+      "A07:2025",
+      "API2:2023"
+    ]
+  },
+  {
+    "id": "users-object-authorization",
+    "file": "user-service/src/users.controller.js",
+    "start": 9,
+    "end": 14,
+    "line": 12,
+    "vulnerable": true,
+    "labels": [
+      "A01:2025",
+      "API1:2023"
+    ]
+  },
+  {
+    "id": "users-dynamic-query",
+    "file": "user-service/src/users.controller.js",
+    "start": 17,
+    "end": 22,
+    "line": 20,
+    "vulnerable": true,
+    "labels": [
+      "A05:2025"
+    ]
+  },
+  {
+    "id": "users-parameterized-query",
+    "file": "user-service/src/users.controller.js",
+    "start": 25,
+    "end": 32,
+    "line": 29,
+    "vulnerable": false,
+    "labels": []
+  },
+  {
+    "id": "orders-request-target",
+    "file": "order-service/app/main.py",
+    "start": 9,
+    "end": 13,
+    "line": 12,
+    "vulnerable": true,
+    "labels": [
+      "A01:2025",
+      "API7:2023"
+    ]
+  },
+  {
+    "id": "orders-object-authorization",
+    "file": "order-service/app/main.py",
+    "start": 16,
+    "end": 22,
+    "line": 19,
+    "vulnerable": true,
+    "labels": [
+      "A01:2025",
+      "API1:2023"
+    ]
+  },
+  {
+    "id": "orders-diagnostic-response",
+    "file": "order-service/app/main.py",
+    "start": 25,
+    "end": 35,
+    "line": 32,
+    "vulnerable": true,
+    "labels": [
+      "A10:2025",
+      "API8:2023"
+    ]
+  },
+  {
+    "id": "orders-owner-filter",
+    "file": "order-service/app/main.py",
+    "start": 38,
+    "end": 45,
+    "line": 42,
+    "vulnerable": false,
+    "labels": []
+  },
+  {
+    "id": "orders-weak-hash",
+    "file": "order-service/app/security.py",
+    "start": 8,
+    "end": 9,
+    "line": 9,
+    "vulnerable": true,
+    "labels": [
+      "A04:2025"
+    ]
+  },
+  {
+    "id": "orders-deserialization",
+    "file": "order-service/app/security.py",
+    "start": 12,
+    "end": 16,
+    "line": 15,
+    "vulnerable": true,
+    "labels": [
+      "A08:2025"
+    ]
+  },
+  {
+    "id": "orders-property-assignment",
+    "file": "order-service/app/security.py",
+    "start": 19,
+    "end": 25,
+    "line": 23,
+    "vulnerable": true,
+    "labels": [
+      "A08:2025",
+      "API3:2023"
+    ]
+  },
+  {
+    "id": "products-cors",
+    "file": "product-service/src/application.yml",
+    "start": 10,
+    "end": 10,
+    "line": 10,
+    "vulnerable": true,
+    "labels": [
+      "A02:2025",
+      "API8:2023"
+    ]
+  }
+]

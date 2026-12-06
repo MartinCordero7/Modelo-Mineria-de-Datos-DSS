@@ -1,0 +1,41 @@
+{
+  "project_name": "productos-categorias-espam",
+  "model_version": "2.0",
+  "dataset_sha256": "dc4628d7e72fc7fdbb817536f7f6e8bb456e39ed6c927278edaf6bcdadfa5a73",
+  "standards": [
+    "owasp2025",
+    "api2023"
+  ],
+  "microservice_count": 1,
+  "files_analyzed": 37,
+  "files_skipped": 0,
+  "total_findings": 135,
+  "findings_categorized": 74,
+  "findings_pending_review": 135,
+  "languages_not_supported": [],
+  "analysis_errors": [],
+  "summary_by_category": {
+    "owasp_top_10_2025": {
+      "A07:2025": 11,
+      "A05:2025": 64,
+      "A06:2025": 1,
+      "A01:2025": 1
+    },
+    "owasp_api_security_top_10_2023": {}
+  },
+  "services": [
+    {
+      "name": "productos-categorias-espam",
+      "path": ".",
+      "languages": [
+        "javascript",
+        "json",
+        "typescript"
+      ],
+      "framework": "NestJS, Node.js",
+      "total_files": 37,
+      "role": "servicio"
+    }
+  ],
+  "evaluation": "functional_without_complete_reference"
+}
