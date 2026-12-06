@@ -47,6 +47,8 @@ htmlcov/
 # Reports output
 reports/*.json
 reports/*.html
+reports/**/*.json
+reports/**/*.html
 !reports/.gitkeep
 
 # Models (keep metadata and pipeline, ignore raw heavy weights if any)
