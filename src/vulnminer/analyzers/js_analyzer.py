@@ -16,6 +16,7 @@ try:
 except Exception:
     TS_AVAILABLE = False
 
+
 class JavaScriptAnalyzer(BaseAnalyzer):
     def __init__(self):
         self.ts_parser = None
@@ -28,13 +29,30 @@ class JavaScriptAnalyzer(BaseAnalyzer):
                 self.ts_parser = None
 
         self.route_pattern = re.compile(
-            r'(app|router)\.(get|post|put|delete|patch)\s*\(\s*[\'"][^\'"]+[\'"]\s*,',
+            r'(app|router)\.(get|post|put|delete|patch|use)\s*\(',
             re.IGNORECASE
         )
         self.func_pattern = re.compile(
             r'(async\s+)?function\s+(\w+)\s*\(|(const|let|var)\s+(\w+)\s*=\s*(async\s*)?\([^)]*\)\s*=>',
             re.IGNORECASE
         )
+
+    def _detect_language(self, file_path: Path) -> str:
+        """Distingue TypeScript (.ts) de JavaScript (.js, .mjs) para evitar interferencia léxica."""
+        return "typescript" if file_path.suffix.lower() == ".ts" else "javascript"
+
+    def _build_evidence(self, base_evidence: str, snippet: str) -> str:
+        if "exec(" in snippet or "spawn(" in snippet:
+            return base_evidence + " (Invocación de subprocesos)"
+        if "query(" in snippet or "execute(" in snippet or "SELECT" in snippet:
+            return base_evidence + " (Consulta a base de datos)"
+        if "jwt." in snippet or "AuthGuard" in snippet:
+            return base_evidence + " (Manejo de autenticación/JWT)"
+        if "cors(" in snippet and "*" in snippet:
+            return base_evidence + " (Configuración CORS permisiva)"
+        if "process.env" in snippet:
+            return base_evidence + " (Exposición de variables de entorno)"
+        return base_evidence
 
     def analyze(self, file_path: Path, service_name: str) -> List[CodeFindingUnit]:
         units: List[CodeFindingUnit] = []
@@ -52,40 +70,39 @@ class JavaScriptAnalyzer(BaseAnalyzer):
         if total_lines == 0:
             return units
 
-        # 1. Análisis con Tree-sitter si está disponible
+        language = self._detect_language(file_path)
+        content_bytes = content.encode("utf-8", errors="replace")
+
+        # 1. Análisis con Tree-sitter usando offsets en bytes UTF-8 exactos
         if self.ts_parser is not None:
             try:
-                tree = self.ts_parser.parse(content.encode("utf-8", errors="replace"))
+                tree = self.ts_parser.parse(content_bytes)
                 root = tree.root_node
 
                 def traverse(node):
-                    # Identificar endpoints express y declaraciones de funciones
                     if node.type in ("function_declaration", "method_definition", "call_expression"):
-                        node_text = content[node.start_byte:node.end_byte]
-                        if self.route_pattern.search(node_text) or node.type in ("function_declaration", "method_definition"):
+                        node_text = content_bytes[node.start_byte:node.end_byte].decode("utf-8", errors="replace")
+                        if node.type in ("function_declaration", "method_definition") or self.route_pattern.search(node_text):
+                            # Evitar capturar sub-llamadas triviales como express.json() si no hay lógica riesgosa
+                            if node.type == "call_expression" and "express.json()" in node_text and len(node_text) < 40:
+                                return
                             start_line = node.start_point[0] + 1
                             end_line = node.end_point[0] + 1
                             snippet = "".join(lines[start_line - 1:end_line])
-
-                            evidence = f"Tree-sitter AST [{node.type}] detectado en línea {start_line}"
-                            if "exec(" in snippet or "spawn(" in snippet:
-                                evidence += " (Invocación de subprocesos)"
-                            elif "query(" in snippet or "execute(" in snippet or "SELECT" in snippet:
-                                evidence += " (Consulta a base de datos)"
-                            elif "jwt." in snippet:
-                                evidence += " (Manejo de tokens JWT)"
-
+                            evidence = self._build_evidence(
+                                f"Tree-sitter AST [{node.type}] detectado en línea {start_line}",
+                                snippet
+                            )
                             units.append(CodeFindingUnit(
                                 service_name=service_name,
                                 file_path=file_path,
                                 line_start=start_line,
                                 line_end=end_line,
                                 snippet=snippet,
-                                language="javascript",
+                                language=language,
                                 evidence=evidence,
                                 file_type="source_code"
                             ))
-                            # No recorrer recursivamente hijos de la misma función para evitar duplicados
                             return
 
                     for child in node.children:
@@ -95,29 +112,24 @@ class JavaScriptAnalyzer(BaseAnalyzer):
             except Exception:
                 pass
 
-        # 2. Si Tree-sitter no produjo unidades, usar análisis de patrones por líneas
+        # 2. Fallback por patrones si Tree-sitter no produjo unidades (ej. sintaxis TS avanzada)
         if not units:
             for i, line_str in enumerate(lines):
                 if self.route_pattern.search(line_str) or self.func_pattern.search(line_str):
                     start_line = i + 1
-                    end_line = min(total_lines, i + 20)
+                    end_line = min(total_lines, i + 15)
                     snippet = "".join(lines[i:end_line])
-
-                    evidence = f"Handler / Función identificada en línea {start_line}"
-                    if "exec(" in snippet or "spawn(" in snippet:
-                        evidence += " (Invoca procesos de sistema operativo)"
-                    elif "query(" in snippet or "execute(" in snippet or "SELECT" in snippet:
-                        evidence += " (Realiza consultas a base de datos)"
-                    elif "jwt." in snippet:
-                        evidence += " (Manejo de tokens de seguridad)"
-
+                    evidence = self._build_evidence(
+                        f"Handler / Función identificada en línea {start_line}",
+                        snippet
+                    )
                     units.append(CodeFindingUnit(
                         service_name=service_name,
                         file_path=file_path,
                         line_start=start_line,
                         line_end=end_line,
                         snippet=snippet,
-                        language="javascript",
+                        language=language,
                         evidence=evidence,
                         file_type="source_code"
                     ))
@@ -130,8 +142,8 @@ class JavaScriptAnalyzer(BaseAnalyzer):
                 line_start=1,
                 line_end=min(total_lines, 40),
                 snippet="".join(lines[:40]),
-                language="javascript",
-                evidence="Módulo general de JavaScript",
+                language=language,
+                evidence=f"Módulo general de {language.capitalize()}",
                 file_type="source_code"
             ))
 

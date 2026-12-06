@@ -108,8 +108,10 @@ class ServiceDiscovery:
                         svc.files.append(fp)
                         if ext == ".py":
                             svc.detected_languages.add("python")
-                        elif ext in {".js", ".mjs", ".ts"}:
+                        elif ext in {".js", ".mjs"}:
                             svc.detected_languages.add("javascript")
+                        elif ext == ".ts":
+                            svc.detected_languages.add("typescript")
                         elif ext in {".yml", ".yaml"}:
                             svc.detected_languages.add("yaml")
                         elif file_name == "Dockerfile":
