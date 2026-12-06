@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vulnminer"
-version = "2.0.1"
+version = "2.1.0"
 description = "Herramienta inteligente de minería de datos para la clasificación de vulnerabilidades en arquitecturas de microservicios"
 readme = "README.md"
 requires-python = ">=3.11"

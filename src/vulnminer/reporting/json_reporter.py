@@ -6,6 +6,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from vulnminer.utils.sanitizer import mask_sensitive_data
+
+
+def _sanitize_values(value):
+    if isinstance(value, str):
+        return mask_sensitive_data(value)
+    if isinstance(value, list):
+        return [_sanitize_values(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _sanitize_values(item) for key, item in value.items()}
+    return value
+
 
 def write_report(output_file: Path, text: str):
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +49,10 @@ def scan_details(discovery, analyzed, standards, findings, engine, seconds):
 
 
 class JsonReporter:
+    def generate_ci_report(self, report_data, output_file):
+        sanitized = _sanitize_values(report_data)
+        write_report(output_file, json.dumps(sanitized, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+
     def generate_report(self, project_name, project_root, services, total_files, findings, output_file, *, details=None):
         report_data = {
             "project_name": project_name,

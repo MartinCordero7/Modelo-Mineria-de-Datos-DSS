@@ -129,7 +129,9 @@ class ServiceDiscovery:
             context = build.get("context") if isinstance(build, dict) else build
             if not isinstance(context, str) or "$" in context:
                 continue
-            candidate = manifest.parent / context
+            candidate = Path(os.path.abspath(manifest.parent / context))
+            if not candidate.is_relative_to(self.root_path):
+                continue
             if self._within_root(candidate) and candidate.is_dir():
                 resolved = candidate.resolve()
                 if all(self._within_root(parent) for parent in resolved.parents
