@@ -1,0 +1,2718 @@
+{
+  "frozen_validation_sha256": "a22355f53b0ea7afdbd02242d73909ca2b0ec11f4000ea2ff81e49d4926eddc7",
+  "holdout_sha256": "c4bd73ee6a7ec836515ff79f7be8dca06031991552cac5eaf32742a1ea8da8ad",
+  "rows": 6,
+  "projects": 3,
+  "results": {
+    "active": {
+      "binary_experiment": {
+        "binary": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.3333333333333333,
+          "balanced_accuracy": 0.3333333333333333,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.25,
+          "specificity": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "mcc": -0.4472135954999579,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "distribution": {
+          "0": {
+            "n": 3,
+            "quantiles": [
+              0.3267837390202224,
+              0.3439537607647257,
+              0.361123782509229,
+              0.41829431413185314,
+              0.4754648457544773
+            ]
+          },
+          "1": {
+            "n": 3,
+            "quantiles": [
+              0.3102374387760259,
+              0.33718847214528264,
+              0.3641395055145394,
+              0.41031291738488734,
+              0.4564863292552353
+            ]
+          },
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "pairs": {
+          "pairs": 3,
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "binary_sensitivity_by_reference_category": {
+          "API4:2023": {
+            "support": 3,
+            "binary_recall": 0.0
+          }
+        },
+        "by_origin": {
+          "new_holdout": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.3333333333333333,
+            "balanced_accuracy": 0.3333333333333333,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.25,
+            "specificity": 0.6666666666666666,
+            "false_positive_rate": 0.3333333333333333,
+            "mcc": -0.4472135954999579,
+            "confusion_matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "roc_auc": 0.4444444444444445,
+            "average_precision": 0.5555555555555556
+          }
+        }
+      },
+      "api4_without_gates": null,
+      "integration": {
+        "decisions": [
+          {
+            "id": "REPR-aiohttp-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/cbb774f38330563422ca0c413a71021d7b944145/aiohttp/web_request.py#L706-L808",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 808,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.36146065665272165,
+            "category_score": null,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-aiohttp-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/8a74257b3804c9aac0bf644af93070f68f6c5a6f/aiohttp/web_request.py#L706-L800",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 800,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.36448000636882816,
+            "category_score": null,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/3c319fd9f4b8f6c9db4189520561bf8dd0e70be9/src/graphql/validation/validate.py#L41-L137",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 41,
+            "line_end": 137,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.3267837390202224,
+            "category_score": null,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/f0598fe71727066c35dd2b39fd98671155066e2a/src/graphql/validation/validate.py#L46-L136",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 46,
+            "line_end": 136,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.3102374387760259,
+            "category_score": null,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/25fb70e7f527a91568adaef576570289083f243b/integrations/mcp-server/src/index.ts#L386-L447",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 447,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.4754648457544773,
+            "category_score": null,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/97bae92be72deebcf47220862342ed79be2ed064/integrations/mcp-server/src/index.ts#L386-L431",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 431,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.4564863292552353,
+            "category_score": null,
+            "api4_emitted": false
+          }
+        ],
+        "category_integrated": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "functional_regression": {
+        "project_name": "proyecto-microservicios",
+        "model_version": "2.0.1",
+        "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+        "standards": [
+          "owasp2025",
+          "api2023"
+        ],
+        "microservice_count": 4,
+        "files_analyzed": 11,
+        "files_skipped": 0,
+        "total_findings": 25,
+        "findings_categorized": 23,
+        "findings_pending_review": 23,
+        "languages_not_supported": [
+          "java"
+        ],
+        "analysis_errors": [],
+        "summary_by_category": {
+          "owasp_top_10_2025": {
+            "A06:2025": 3,
+            "A02:2025": 5,
+            "A05:2025": 8,
+            "A10:2025": 1,
+            "A04:2025": 1,
+            "A08:2025": 1,
+            "A01:2025": 4,
+            "A07:2025": 1
+          },
+          "owasp_api_security_top_10_2023": {
+            "API8:2023": 4,
+            "API1:2023": 4,
+            "API2:2023": 1
+          }
+        },
+        "services": [
+          {
+            "name": "api-gateway",
+            "path": "api-gateway",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "order-service",
+            "path": "order-service",
+            "languages": [
+              "python",
+              "requirements"
+            ],
+            "framework": "FastAPI, Python",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "product-service",
+            "path": "product-service",
+            "languages": [
+              "dockerfile",
+              "java",
+              "xml",
+              "yaml"
+            ],
+            "framework": "Docker, Maven",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "user-service",
+            "path": "user-service",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "root-service",
+            "path": ".",
+            "languages": [
+              "yaml"
+            ],
+            "framework": "Docker Compose",
+            "total_files": 1,
+            "role": "orquestación"
+          }
+        ],
+        "evaluation": "manual_scoped_cases",
+        "cases": [
+          {
+            "case": "gateway-cors",
+            "file": "api-gateway/src/gateway.js",
+            "line": 7,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "eed24878c942003bb9dca125"
+            ]
+          },
+          {
+            "case": "gateway-health",
+            "file": "api-gateway/src/gateway.js",
+            "line": 20,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-credential-literal",
+            "file": "user-service/src/users.controller.js",
+            "line": 6,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "observed_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "correct_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "finding_ids": [
+              "9461fa4b8243da8f4e65fefa"
+            ]
+          },
+          {
+            "case": "users-object-authorization",
+            "file": "user-service/src/users.controller.js",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [
+              "API1:2023"
+            ],
+            "correct_labels": [
+              "API1:2023"
+            ],
+            "finding_ids": [
+              "5a701c3fce1857889def53b4"
+            ]
+          },
+          {
+            "case": "users-dynamic-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 20,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A05:2025"
+            ],
+            "observed_labels": [
+              "API1:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "8d470e77fe5b2fcaa381f353"
+            ]
+          },
+          {
+            "case": "users-parameterized-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 29,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-request-target",
+            "file": "order-service/app/main.py",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API7:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-object-authorization",
+            "file": "order-service/app/main.py",
+            "line": 19,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-diagnostic-response",
+            "file": "order-service/app/main.py",
+            "line": 32,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "af9906fb2bf8c28ea44630c3"
+            ]
+          },
+          {
+            "case": "orders-owner-filter",
+            "file": "order-service/app/main.py",
+            "line": 42,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-weak-hash",
+            "file": "order-service/app/security.py",
+            "line": 9,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A04:2025"
+            ],
+            "observed_labels": [
+              "A04:2025"
+            ],
+            "correct_labels": [
+              "A04:2025"
+            ],
+            "finding_ids": [
+              "aae345a65f8240fbcdf8f56c"
+            ]
+          },
+          {
+            "case": "orders-deserialization",
+            "file": "order-service/app/security.py",
+            "line": 15,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A08:2025"
+            ],
+            "observed_labels": [
+              "A08:2025",
+              "API1:2023"
+            ],
+            "correct_labels": [
+              "A08:2025"
+            ],
+            "finding_ids": [
+              "eb9cbced27513ba6479d40b5"
+            ]
+          },
+          {
+            "case": "orders-property-assignment",
+            "file": "order-service/app/security.py",
+            "line": 23,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A08:2025",
+              "API3:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "products-cors",
+            "file": "product-service/src/application.yml",
+            "line": 10,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "190a869b8810851bf4472535"
+            ]
+          }
+        ],
+        "demonstrated_labels": [
+          "A02:2025",
+          "A04:2025",
+          "A07:2025",
+          "A08:2025",
+          "A10:2025",
+          "API1:2023",
+          "API2:2023",
+          "API8:2023"
+        ],
+        "metrics": {
+          "tp": 8,
+          "tn": 3,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7272727272727273,
+          "f1": 0.8421052631578947,
+          "specificity": 1.0
+        },
+        "stages_at_reference_locations": {
+          "gateway-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "gateway-health": {},
+          "users-credential-literal": {
+            "API2:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-dynamic-query": {},
+          "users-parameterized-query": {},
+          "orders-request-target": {
+            "API7:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "orders-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "orders-diagnostic-response": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-owner-filter": {},
+          "orders-weak-hash": {},
+          "orders-deserialization": {},
+          "orders-property-assignment": {
+            "API3:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "products-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          }
+        },
+        "category_only_pending": 0
+      }
+    },
+    "A": {
+      "binary_experiment": {
+        "binary": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "distribution": {
+          "0": {
+            "n": 3,
+            "quantiles": [
+              0.31576546540887696,
+              0.3499286298747626,
+              0.38409179434064816,
+              0.4367041895693876,
+              0.4893165847981271
+            ]
+          },
+          "1": {
+            "n": 3,
+            "quantiles": [
+              0.2786441726373004,
+              0.33289713651773334,
+              0.3871501003981662,
+              0.4304630153430845,
+              0.47377593028800274
+            ]
+          },
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "pairs": {
+          "pairs": 3,
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "binary_sensitivity_by_reference_category": {
+          "API4:2023": {
+            "support": 3,
+            "binary_recall": 0.0
+          }
+        },
+        "by_origin": {
+          "new_holdout": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "roc_auc": 0.4444444444444445,
+            "average_precision": 0.5555555555555556
+          }
+        }
+      },
+      "api4_without_gates": {
+        "metrics": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "roc_auc": 0.33333333333333337,
+          "average_precision": 0.5
+        },
+        "ordered_pairs": {
+          "pairs": 3,
+          "wins": 0,
+          "ties": 0,
+          "losses": 3
+        },
+        "available_scoped_rows": 6
+      },
+      "integration": {
+        "decisions": [
+          {
+            "id": "REPR-aiohttp-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/cbb774f38330563422ca0c413a71021d7b944145/aiohttp/web_request.py#L706-L808",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 808,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.38455376081563647,
+            "category_score": 0.4998044144514445,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-aiohttp-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/8a74257b3804c9aac0bf644af93070f68f6c5a6f/aiohttp/web_request.py#L706-L800",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 800,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.3876167409507142,
+            "category_score": 0.49980221663173857,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/3c319fd9f4b8f6c9db4189520561bf8dd0e70be9/src/graphql/validation/validate.py#L41-L137",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 41,
+            "line_end": 137,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.31576546540887696,
+            "category_score": 0.4998738167823187,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/f0598fe71727066c35dd2b39fd98671155066e2a/src/graphql/validation/validate.py#L46-L136",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 46,
+            "line_end": 136,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.2786441726373004,
+            "category_score": 0.49984941594026683,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/25fb70e7f527a91568adaef576570289083f243b/integrations/mcp-server/src/index.ts#L386-L447",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 447,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.4893165847981271,
+            "category_score": 0.4998193375546329,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/97bae92be72deebcf47220862342ed79be2ed064/integrations/mcp-server/src/index.ts#L386-L431",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 431,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.47377593028800274,
+            "category_score": 0.49980496728840745,
+            "api4_emitted": false
+          }
+        ],
+        "category_integrated": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "functional_regression": {
+        "project_name": "proyecto-microservicios",
+        "model_version": "2.0.1",
+        "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+        "standards": [
+          "owasp2025",
+          "api2023"
+        ],
+        "microservice_count": 4,
+        "files_analyzed": 11,
+        "files_skipped": 0,
+        "total_findings": 20,
+        "findings_categorized": 20,
+        "findings_pending_review": 18,
+        "languages_not_supported": [
+          "java"
+        ],
+        "analysis_errors": [],
+        "summary_by_category": {
+          "owasp_top_10_2025": {
+            "A06:2025": 3,
+            "A02:2025": 5,
+            "A05:2025": 6,
+            "A01:2025": 4,
+            "A10:2025": 1,
+            "A04:2025": 1,
+            "A08:2025": 1,
+            "A07:2025": 1
+          },
+          "owasp_api_security_top_10_2023": {
+            "API8:2023": 4,
+            "API1:2023": 3,
+            "API2:2023": 1
+          }
+        },
+        "services": [
+          {
+            "name": "api-gateway",
+            "path": "api-gateway",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "order-service",
+            "path": "order-service",
+            "languages": [
+              "python",
+              "requirements"
+            ],
+            "framework": "FastAPI, Python",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "product-service",
+            "path": "product-service",
+            "languages": [
+              "dockerfile",
+              "java",
+              "xml",
+              "yaml"
+            ],
+            "framework": "Docker, Maven",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "user-service",
+            "path": "user-service",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "root-service",
+            "path": ".",
+            "languages": [
+              "yaml"
+            ],
+            "framework": "Docker Compose",
+            "total_files": 1,
+            "role": "orquestación"
+          }
+        ],
+        "evaluation": "manual_scoped_cases",
+        "cases": [
+          {
+            "case": "gateway-cors",
+            "file": "api-gateway/src/gateway.js",
+            "line": 7,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "eed24878c942003bb9dca125"
+            ]
+          },
+          {
+            "case": "gateway-health",
+            "file": "api-gateway/src/gateway.js",
+            "line": 20,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-credential-literal",
+            "file": "user-service/src/users.controller.js",
+            "line": 6,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "observed_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "correct_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "finding_ids": [
+              "9461fa4b8243da8f4e65fefa"
+            ]
+          },
+          {
+            "case": "users-object-authorization",
+            "file": "user-service/src/users.controller.js",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-dynamic-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 20,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A05:2025"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-parameterized-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 29,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-request-target",
+            "file": "order-service/app/main.py",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API7:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-object-authorization",
+            "file": "order-service/app/main.py",
+            "line": 19,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "correct_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "finding_ids": [
+              "79bf2dd8d893eb8e667882e3"
+            ]
+          },
+          {
+            "case": "orders-diagnostic-response",
+            "file": "order-service/app/main.py",
+            "line": 32,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "af9906fb2bf8c28ea44630c3"
+            ]
+          },
+          {
+            "case": "orders-owner-filter",
+            "file": "order-service/app/main.py",
+            "line": 42,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-weak-hash",
+            "file": "order-service/app/security.py",
+            "line": 9,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A04:2025"
+            ],
+            "observed_labels": [
+              "A04:2025"
+            ],
+            "correct_labels": [
+              "A04:2025"
+            ],
+            "finding_ids": [
+              "aae345a65f8240fbcdf8f56c"
+            ]
+          },
+          {
+            "case": "orders-deserialization",
+            "file": "order-service/app/security.py",
+            "line": 15,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A08:2025"
+            ],
+            "observed_labels": [
+              "A08:2025",
+              "API1:2023"
+            ],
+            "correct_labels": [
+              "A08:2025"
+            ],
+            "finding_ids": [
+              "eb9cbced27513ba6479d40b5"
+            ]
+          },
+          {
+            "case": "orders-property-assignment",
+            "file": "order-service/app/security.py",
+            "line": 23,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A08:2025",
+              "API3:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "products-cors",
+            "file": "product-service/src/application.yml",
+            "line": 10,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "190a869b8810851bf4472535"
+            ]
+          }
+        ],
+        "demonstrated_labels": [
+          "A01:2025",
+          "A02:2025",
+          "A04:2025",
+          "A07:2025",
+          "A08:2025",
+          "A10:2025",
+          "API1:2023",
+          "API2:2023",
+          "API8:2023"
+        ],
+        "metrics": {
+          "tp": 7,
+          "tn": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6363636363636364,
+          "f1": 0.7777777777777778,
+          "specificity": 1.0
+        },
+        "stages_at_reference_locations": {
+          "gateway-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "gateway-health": {},
+          "users-credential-literal": {
+            "API2:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "users-dynamic-query": {},
+          "users-parameterized-query": {},
+          "orders-request-target": {
+            "API7:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "orders-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-diagnostic-response": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-owner-filter": {},
+          "orders-weak-hash": {},
+          "orders-deserialization": {},
+          "orders-property-assignment": {
+            "API3:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "products-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          }
+        },
+        "category_only_pending": 0
+      }
+    },
+    "B": {
+      "binary_experiment": {
+        "binary": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1_score": 0.4,
+          "macro_f1": 0.4857142857142857,
+          "specificity": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "roc_auc": 0.5555555555555556,
+          "average_precision": 0.7222222222222222
+        },
+        "distribution": {
+          "0": {
+            "n": 3,
+            "quantiles": [
+              0.47423186540968615,
+              0.4783374804455656,
+              0.4824430954814451,
+              0.4985245848603258,
+              0.5146060742392065
+            ]
+          },
+          "1": {
+            "n": 3,
+            "quantiles": [
+              0.47163520453865715,
+              0.47902576229254434,
+              0.4864163200464316,
+              0.508393148456424,
+              0.5303699768664164
+            ]
+          },
+          "roc_auc": 0.5555555555555556,
+          "average_precision": 0.7222222222222222
+        },
+        "pairs": {
+          "pairs": 3,
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "binary_sensitivity_by_reference_category": {
+          "API4:2023": {
+            "support": 3,
+            "binary_recall": 0.3333333333333333
+          }
+        },
+        "by_origin": {
+          "new_holdout": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1_score": 0.4,
+            "macro_f1": 0.4857142857142857,
+            "specificity": 0.6666666666666666,
+            "false_positive_rate": 0.3333333333333333,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "roc_auc": 0.5555555555555556,
+            "average_precision": 0.7222222222222222
+          }
+        }
+      },
+      "api4_without_gates": {
+        "metrics": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1_score": 0.4,
+          "macro_f1": 0.4857142857142857,
+          "specificity": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "roc_auc": 0.5555555555555556,
+          "average_precision": 0.7222222222222222
+        },
+        "ordered_pairs": {
+          "pairs": 3,
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "available_scoped_rows": 6
+      },
+      "integration": {
+        "decisions": [
+          {
+            "id": "REPR-aiohttp-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/cbb774f38330563422ca0c413a71021d7b944145/aiohttp/web_request.py#L706-L808",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 808,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.47990157565247216,
+            "category_score": 0.47990157565247216,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-aiohttp-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/8a74257b3804c9aac0bf644af93070f68f6c5a6f/aiohttp/web_request.py#L706-L800",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 800,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.48385526630241976,
+            "category_score": 0.48385526630241976,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/3c319fd9f4b8f6c9db4189520561bf8dd0e70be9/src/graphql/validation/validate.py#L41-L137",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 41,
+            "line_end": 137,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.47423186540968615,
+            "category_score": 0.47423186540968615,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/f0598fe71727066c35dd2b39fd98671155066e2a/src/graphql/validation/validate.py#L46-L136",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 46,
+            "line_end": 136,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.47163520453865715,
+            "category_score": 0.47163520453865715,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/25fb70e7f527a91568adaef576570289083f243b/integrations/mcp-server/src/index.ts#L386-L447",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 447,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.5146060742392065,
+            "category_score": 0.5146060742392065,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/97bae92be72deebcf47220862342ed79be2ed064/integrations/mcp-server/src/index.ts#L386-L431",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 431,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.5303699768664164,
+            "category_score": 0.5303699768664164,
+            "api4_emitted": false
+          }
+        ],
+        "category_integrated": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "functional_regression": {
+        "project_name": "proyecto-microservicios",
+        "model_version": "2.0.1",
+        "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+        "standards": [
+          "owasp2025",
+          "api2023"
+        ],
+        "microservice_count": 4,
+        "files_analyzed": 11,
+        "files_skipped": 0,
+        "total_findings": 38,
+        "findings_categorized": 33,
+        "findings_pending_review": 36,
+        "languages_not_supported": [
+          "java"
+        ],
+        "analysis_errors": [],
+        "summary_by_category": {
+          "owasp_top_10_2025": {
+            "A06:2025": 4,
+            "A02:2025": 5,
+            "A05:2025": 8,
+            "A01:2025": 10,
+            "A10:2025": 1,
+            "A04:2025": 1,
+            "A08:2025": 1,
+            "A07:2025": 1
+          },
+          "owasp_api_security_top_10_2023": {
+            "API8:2023": 4,
+            "API4:2023": 15,
+            "API1:2023": 8,
+            "API2:2023": 1
+          }
+        },
+        "services": [
+          {
+            "name": "api-gateway",
+            "path": "api-gateway",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "order-service",
+            "path": "order-service",
+            "languages": [
+              "python",
+              "requirements"
+            ],
+            "framework": "FastAPI, Python",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "product-service",
+            "path": "product-service",
+            "languages": [
+              "dockerfile",
+              "java",
+              "xml",
+              "yaml"
+            ],
+            "framework": "Docker, Maven",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "user-service",
+            "path": "user-service",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "root-service",
+            "path": ".",
+            "languages": [
+              "yaml"
+            ],
+            "framework": "Docker Compose",
+            "total_files": 1,
+            "role": "orquestación"
+          }
+        ],
+        "evaluation": "manual_scoped_cases",
+        "cases": [
+          {
+            "case": "gateway-cors",
+            "file": "api-gateway/src/gateway.js",
+            "line": 7,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "eed24878c942003bb9dca125"
+            ]
+          },
+          {
+            "case": "gateway-health",
+            "file": "api-gateway/src/gateway.js",
+            "line": 20,
+            "expected_positive": false,
+            "flagged": true,
+            "expected_labels": [],
+            "observed_labels": [
+              "A01:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "9ec67bda99bd3fb3c50da0b4"
+            ]
+          },
+          {
+            "case": "users-credential-literal",
+            "file": "user-service/src/users.controller.js",
+            "line": 6,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "observed_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "correct_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "finding_ids": [
+              "9461fa4b8243da8f4e65fefa"
+            ]
+          },
+          {
+            "case": "users-object-authorization",
+            "file": "user-service/src/users.controller.js",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [
+              "API1:2023"
+            ],
+            "finding_ids": [
+              "5a701c3fce1857889def53b4"
+            ]
+          },
+          {
+            "case": "users-dynamic-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 20,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A05:2025"
+            ],
+            "observed_labels": [
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "8d470e77fe5b2fcaa381f353"
+            ]
+          },
+          {
+            "case": "users-parameterized-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 29,
+            "expected_positive": false,
+            "flagged": true,
+            "expected_labels": [],
+            "observed_labels": [
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "1c724a21ebfe151b44adabb7"
+            ]
+          },
+          {
+            "case": "orders-request-target",
+            "file": "order-service/app/main.py",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API7:2023"
+            ],
+            "observed_labels": [
+              "A06:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "70a7aec3cf2127cc619d0e75"
+            ]
+          },
+          {
+            "case": "orders-object-authorization",
+            "file": "order-service/app/main.py",
+            "line": 19,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [
+              "A01:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "finding_ids": [
+              "79bf2dd8d893eb8e667882e3"
+            ]
+          },
+          {
+            "case": "orders-diagnostic-response",
+            "file": "order-service/app/main.py",
+            "line": 32,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A10:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "af9906fb2bf8c28ea44630c3"
+            ]
+          },
+          {
+            "case": "orders-owner-filter",
+            "file": "order-service/app/main.py",
+            "line": 42,
+            "expected_positive": false,
+            "flagged": true,
+            "expected_labels": [],
+            "observed_labels": [
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "3ea6ee9353300c7438aeaba3"
+            ]
+          },
+          {
+            "case": "orders-weak-hash",
+            "file": "order-service/app/security.py",
+            "line": 9,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A04:2025"
+            ],
+            "observed_labels": [
+              "A04:2025"
+            ],
+            "correct_labels": [
+              "A04:2025"
+            ],
+            "finding_ids": [
+              "aae345a65f8240fbcdf8f56c"
+            ]
+          },
+          {
+            "case": "orders-deserialization",
+            "file": "order-service/app/security.py",
+            "line": 15,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A08:2025"
+            ],
+            "observed_labels": [
+              "A08:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [
+              "A08:2025"
+            ],
+            "finding_ids": [
+              "eb9cbced27513ba6479d40b5"
+            ]
+          },
+          {
+            "case": "orders-property-assignment",
+            "file": "order-service/app/security.py",
+            "line": 23,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A08:2025",
+              "API3:2023"
+            ],
+            "observed_labels": [
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [],
+            "finding_ids": [
+              "bacc069c9432c0984c9b380a"
+            ]
+          },
+          {
+            "case": "products-cors",
+            "file": "product-service/src/application.yml",
+            "line": 10,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "190a869b8810851bf4472535"
+            ]
+          }
+        ],
+        "demonstrated_labels": [
+          "A01:2025",
+          "A02:2025",
+          "A04:2025",
+          "A07:2025",
+          "A08:2025",
+          "A10:2025",
+          "API1:2023",
+          "API2:2023",
+          "API8:2023"
+        ],
+        "metrics": {
+          "tp": 11,
+          "tn": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.7857142857142857,
+          "recall": 1.0,
+          "f1": 0.88,
+          "specificity": 0.0
+        },
+        "stages_at_reference_locations": {
+          "gateway-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "gateway-health": {},
+          "users-credential-literal": {
+            "API2:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-dynamic-query": {},
+          "users-parameterized-query": {},
+          "orders-request-target": {
+            "API7:2023": {
+              "category_only": false,
+              "binary_only": true,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "orders-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-diagnostic-response": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-owner-filter": {},
+          "orders-weak-hash": {},
+          "orders-deserialization": {},
+          "orders-property-assignment": {
+            "API3:2023": {
+              "category_only": false,
+              "binary_only": true,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "products-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          }
+        },
+        "category_only_pending": 0
+      }
+    },
+    "C": {
+      "binary_experiment": {
+        "binary": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1_score": 0.4,
+          "macro_f1": 0.4857142857142857,
+          "specificity": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "distribution": {
+          "0": {
+            "n": 3,
+            "quantiles": [
+              0.3288879338491392,
+              0.36765885815939925,
+              0.40642978246965933,
+              0.4659981130013592,
+              0.525566443533059
+            ]
+          },
+          "1": {
+            "n": 3,
+            "quantiles": [
+              0.29678342932196905,
+              0.35298447868289917,
+              0.40918552804382935,
+              0.4654083963423654,
+              0.5216312646409015
+            ]
+          },
+          "roc_auc": 0.4444444444444445,
+          "average_precision": 0.5555555555555556
+        },
+        "pairs": {
+          "pairs": 3,
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "binary_sensitivity_by_reference_category": {
+          "API4:2023": {
+            "support": 3,
+            "binary_recall": 0.3333333333333333
+          }
+        },
+        "by_origin": {
+          "new_holdout": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1_score": 0.4,
+            "macro_f1": 0.4857142857142857,
+            "specificity": 0.6666666666666666,
+            "false_positive_rate": 0.3333333333333333,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "roc_auc": 0.4444444444444445,
+            "average_precision": 0.5555555555555556
+          }
+        }
+      },
+      "api4_without_gates": {
+        "metrics": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1_score": 0.4,
+          "macro_f1": 0.4857142857142857,
+          "specificity": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "roc_auc": 0.5555555555555556,
+          "average_precision": 0.7222222222222222
+        },
+        "ordered_pairs": {
+          "pairs": 3,
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "available_scoped_rows": 6
+      },
+      "integration": {
+        "decisions": [
+          {
+            "id": "REPR-aiohttp-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/cbb774f38330563422ca0c413a71021d7b944145/aiohttp/web_request.py#L706-L808",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 808,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.40693438803523674,
+            "category_score": 0.4874220365706648,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-aiohttp-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/aio-libs/aiohttp/blob/8a74257b3804c9aac0bf644af93070f68f6c5a6f/aiohttp/web_request.py#L706-L800",
+            "project": "https://github.com/aio-libs/aiohttp",
+            "line": 706,
+            "line_end": 800,
+            "extracted": true,
+            "same_snippet": false,
+            "api_context": false,
+            "binary_score": 0.4096948084393651,
+            "category_score": 0.49037828192201804,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/3c319fd9f4b8f6c9db4189520561bf8dd0e70be9/src/graphql/validation/validate.py#L41-L137",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 41,
+            "line_end": 137,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.3288879338491392,
+            "category_score": 0.48572995733211993,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-graphql-core-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/graphql-python/graphql-core/blob/f0598fe71727066c35dd2b39fd98671155066e2a/src/graphql/validation/validate.py#L46-L136",
+            "project": "https://github.com/graphql-python/graphql-core",
+            "line": 46,
+            "line_end": 136,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.29678342932196905,
+            "category_score": 0.4831862464820006,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-after",
+            "expected": 0,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/25fb70e7f527a91568adaef576570289083f243b/integrations/mcp-server/src/index.ts#L386-L447",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 447,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.525566443533059,
+            "category_score": 0.518048906661256,
+            "api4_emitted": false
+          },
+          {
+            "id": "REPR-tsparticles-1-before",
+            "expected": 1,
+            "source_ref": "https://github.com/tsparticles/tsparticles/blob/97bae92be72deebcf47220862342ed79be2ed064/integrations/mcp-server/src/index.ts#L386-L431",
+            "project": "https://github.com/tsparticles/tsparticles",
+            "line": 386,
+            "line_end": 431,
+            "extracted": true,
+            "same_snippet": true,
+            "api_context": false,
+            "binary_score": 0.5216312646409015,
+            "category_score": 0.5280500013831251,
+            "api4_emitted": false
+          }
+        ],
+        "category_integrated": {
+          "samples": 6,
+          "support": 3,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "functional_regression": {
+        "project_name": "proyecto-microservicios",
+        "model_version": "2.0.1",
+        "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+        "standards": [
+          "owasp2025",
+          "api2023"
+        ],
+        "microservice_count": 4,
+        "files_analyzed": 11,
+        "files_skipped": 0,
+        "total_findings": 20,
+        "findings_categorized": 20,
+        "findings_pending_review": 18,
+        "languages_not_supported": [
+          "java"
+        ],
+        "analysis_errors": [],
+        "summary_by_category": {
+          "owasp_top_10_2025": {
+            "A06:2025": 3,
+            "A02:2025": 5,
+            "A05:2025": 6,
+            "A01:2025": 4,
+            "A10:2025": 1,
+            "A04:2025": 1,
+            "A08:2025": 1,
+            "A07:2025": 1
+          },
+          "owasp_api_security_top_10_2023": {
+            "API8:2023": 4,
+            "API4:2023": 7,
+            "API1:2023": 3,
+            "API2:2023": 1
+          }
+        },
+        "services": [
+          {
+            "name": "api-gateway",
+            "path": "api-gateway",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "order-service",
+            "path": "order-service",
+            "languages": [
+              "python",
+              "requirements"
+            ],
+            "framework": "FastAPI, Python",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "product-service",
+            "path": "product-service",
+            "languages": [
+              "dockerfile",
+              "java",
+              "xml",
+              "yaml"
+            ],
+            "framework": "Docker, Maven",
+            "total_files": 3,
+            "role": "servicio"
+          },
+          {
+            "name": "user-service",
+            "path": "user-service",
+            "languages": [
+              "javascript",
+              "json"
+            ],
+            "framework": "Express, Node.js",
+            "total_files": 2,
+            "role": "servicio"
+          },
+          {
+            "name": "root-service",
+            "path": ".",
+            "languages": [
+              "yaml"
+            ],
+            "framework": "Docker Compose",
+            "total_files": 1,
+            "role": "orquestación"
+          }
+        ],
+        "evaluation": "manual_scoped_cases",
+        "cases": [
+          {
+            "case": "gateway-cors",
+            "file": "api-gateway/src/gateway.js",
+            "line": 7,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "eed24878c942003bb9dca125"
+            ]
+          },
+          {
+            "case": "gateway-health",
+            "file": "api-gateway/src/gateway.js",
+            "line": 20,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-credential-literal",
+            "file": "user-service/src/users.controller.js",
+            "line": 6,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "observed_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "correct_labels": [
+              "A07:2025",
+              "API2:2023"
+            ],
+            "finding_ids": [
+              "9461fa4b8243da8f4e65fefa"
+            ]
+          },
+          {
+            "case": "users-object-authorization",
+            "file": "user-service/src/users.controller.js",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-dynamic-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 20,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A05:2025"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "users-parameterized-query",
+            "file": "user-service/src/users.controller.js",
+            "line": 29,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-request-target",
+            "file": "order-service/app/main.py",
+            "line": 12,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A01:2025",
+              "API7:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-object-authorization",
+            "file": "order-service/app/main.py",
+            "line": 19,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "observed_labels": [
+              "A01:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [
+              "A01:2025",
+              "API1:2023"
+            ],
+            "finding_ids": [
+              "79bf2dd8d893eb8e667882e3"
+            ]
+          },
+          {
+            "case": "orders-diagnostic-response",
+            "file": "order-service/app/main.py",
+            "line": 32,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A10:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A10:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "af9906fb2bf8c28ea44630c3"
+            ]
+          },
+          {
+            "case": "orders-owner-filter",
+            "file": "order-service/app/main.py",
+            "line": 42,
+            "expected_positive": false,
+            "flagged": false,
+            "expected_labels": [],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "orders-weak-hash",
+            "file": "order-service/app/security.py",
+            "line": 9,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A04:2025"
+            ],
+            "observed_labels": [
+              "A04:2025"
+            ],
+            "correct_labels": [
+              "A04:2025"
+            ],
+            "finding_ids": [
+              "aae345a65f8240fbcdf8f56c"
+            ]
+          },
+          {
+            "case": "orders-deserialization",
+            "file": "order-service/app/security.py",
+            "line": 15,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A08:2025"
+            ],
+            "observed_labels": [
+              "A08:2025",
+              "API1:2023",
+              "API4:2023"
+            ],
+            "correct_labels": [
+              "A08:2025"
+            ],
+            "finding_ids": [
+              "eb9cbced27513ba6479d40b5"
+            ]
+          },
+          {
+            "case": "orders-property-assignment",
+            "file": "order-service/app/security.py",
+            "line": 23,
+            "expected_positive": true,
+            "flagged": false,
+            "expected_labels": [
+              "A08:2025",
+              "API3:2023"
+            ],
+            "observed_labels": [],
+            "correct_labels": [],
+            "finding_ids": []
+          },
+          {
+            "case": "products-cors",
+            "file": "product-service/src/application.yml",
+            "line": 10,
+            "expected_positive": true,
+            "flagged": true,
+            "expected_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "observed_labels": [
+              "A02:2025",
+              "API4:2023",
+              "API8:2023"
+            ],
+            "correct_labels": [
+              "A02:2025",
+              "API8:2023"
+            ],
+            "finding_ids": [
+              "190a869b8810851bf4472535"
+            ]
+          }
+        ],
+        "demonstrated_labels": [
+          "A01:2025",
+          "A02:2025",
+          "A04:2025",
+          "A07:2025",
+          "A08:2025",
+          "A10:2025",
+          "API1:2023",
+          "API2:2023",
+          "API8:2023"
+        ],
+        "metrics": {
+          "tp": 7,
+          "tn": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6363636363636364,
+          "f1": 0.7777777777777778,
+          "specificity": 1.0
+        },
+        "stages_at_reference_locations": {
+          "gateway-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "gateway-health": {},
+          "users-credential-literal": {
+            "API2:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "users-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "users-dynamic-query": {},
+          "users-parameterized-query": {},
+          "orders-request-target": {
+            "API7:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "orders-object-authorization": {
+            "API1:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-diagnostic-response": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          },
+          "orders-owner-filter": {},
+          "orders-weak-hash": {},
+          "orders-deserialization": {},
+          "orders-property-assignment": {
+            "API3:2023": {
+              "category_only": false,
+              "binary_only": false,
+              "after_binary": false,
+              "api_context": true
+            }
+          },
+          "products-cors": {
+            "API8:2023": {
+              "category_only": true,
+              "binary_only": true,
+              "after_binary": true,
+              "api_context": true
+            }
+          }
+        },
+        "category_only_pending": 0
+      }
+    }
+  },
+  "dummy_historical_majority": {
+    "samples": 6,
+    "support": 3,
+    "accuracy": 0.5,
+    "balanced_accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1_score": 0.6666666666666666,
+    "macro_f1": 0.3333333333333333,
+    "specificity": 0.0,
+    "false_positive_rate": 1.0,
+    "mcc": 0.0,
+    "confusion_matrix": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "roc_auc": 0.5,
+    "average_precision": 0.5
+  },
+  "final_checks": {
+    "better_final_discrimination": false,
+    "better_final_balance": false,
+    "retains_previous_categories": true,
+    "api4_independent_correct_pair": false,
+    "functional_regression": false
+  },
+  "status": "experimental"
+}

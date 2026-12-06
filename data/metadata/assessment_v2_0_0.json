@@ -1,0 +1,1405 @@
+{
+  "version": "2.0",
+  "dataset_sha256": "dc4628d7e72fc7fdbb817536f7f6e8bb456e39ed6c927278edaf6bcdadfa5a73",
+  "partition_sha256": {
+    "train": "26d69ed2821c7a2580afa466403b37d6a8afee6a81703ca2bd3042809602c831",
+    "val": "a40fa80b8e121ba15930a0a738173d03fdedda9d14834be0abfadbf1f7dad276",
+    "test": "0f07ddc34927f99dc535e9b8f68a41bb296ed741cf9e19d78a5cad3073f26232"
+  },
+  "selected_binary": {
+    "algorithm": "random_forest",
+    "parameters": {
+      "max_depth": null
+    },
+    "threshold": 0.4,
+    "inference_ms": 30.011,
+    "samples": 53,
+    "support": 30,
+    "accuracy": 0.6415094339622641,
+    "balanced_accuracy": 0.5920289855072464,
+    "precision": 0.6170212765957447,
+    "recall": 0.9666666666666667,
+    "f1_score": 0.7532467532467533,
+    "macro_f1": 0.5490371697268249,
+    "confusion_matrix": [
+      [
+        5,
+        18
+      ],
+      [
+        1,
+        29
+      ]
+    ],
+    "roc_auc": 0.4376811594202899,
+    "average_precision": 0.5147276306854784
+  },
+  "selected_multilabel": {
+    "algorithm": "svm",
+    "parameters": {
+      "C": 0.25
+    },
+    "thresholds": {
+      "A01:2025": 0.4,
+      "A04:2025": 0.5,
+      "A05:2025": 0.4,
+      "A06:2025": 0.4,
+      "A07:2025": 0.55,
+      "A10:2025": 0.5,
+      "API1:2023": 0.5,
+      "API2:2023": 0.55,
+      "API8:2023": 0.5
+    },
+    "inference_ms": 22.713,
+    "hamming_loss": 0.08176100628930817,
+    "micro_f1": 0.5806451612903226,
+    "macro_f1_with_positive_support": 0.6943473193473193,
+    "subset_accuracy": 0.4716981132075472
+  },
+  "binary_test_metrics": {
+    "samples": 61,
+    "support": 38,
+    "accuracy": 0.639344262295082,
+    "balanced_accuracy": 0.5217391304347826,
+    "precision": 0.6333333333333333,
+    "recall": 1.0,
+    "f1_score": 0.7755102040816326,
+    "macro_f1": 0.429421768707483,
+    "confusion_matrix": [
+      [
+        1,
+        22
+      ],
+      [
+        0,
+        38
+      ]
+    ],
+    "roc_auc": 0.7276887871853547,
+    "average_precision": 0.7628900905147659
+  },
+  "multilabel_test_metrics": {
+    "hamming_loss": 0.03524590163934426,
+    "micro_f1": 0.5981308411214953,
+    "macro_f1_with_positive_support": 0.35662100456621,
+    "subset_accuracy": 0.4918032786885246
+  },
+  "label_support": {
+    "train": {
+      "A01:2025": 22,
+      "A02:2025": 3,
+      "A03:2025": 0,
+      "A04:2025": 2,
+      "A05:2025": 253,
+      "A06:2025": 8,
+      "A07:2025": 4,
+      "A08:2025": 3,
+      "A09:2025": 0,
+      "A10:2025": 1,
+      "API1:2023": 1,
+      "API2:2023": 3,
+      "API3:2023": 0,
+      "API4:2023": 0,
+      "API5:2023": 0,
+      "API6:2023": 0,
+      "API7:2023": 2,
+      "API8:2023": 3,
+      "API9:2023": 0,
+      "API10:2023": 0
+    },
+    "val": {
+      "A01:2025": 5,
+      "A02:2025": 0,
+      "A03:2025": 0,
+      "A04:2025": 1,
+      "A05:2025": 20,
+      "A06:2025": 1,
+      "A07:2025": 1,
+      "A08:2025": 0,
+      "A09:2025": 0,
+      "A10:2025": 1,
+      "API1:2023": 1,
+      "API2:2023": 1,
+      "API3:2023": 1,
+      "API4:2023": 0,
+      "API5:2023": 0,
+      "API6:2023": 0,
+      "API7:2023": 0,
+      "API8:2023": 1,
+      "API9:2023": 0,
+      "API10:2023": 0
+    },
+    "test": {
+      "A01:2025": 5,
+      "A02:2025": 1,
+      "A03:2025": 0,
+      "A04:2025": 0,
+      "A05:2025": 32,
+      "A06:2025": 0,
+      "A07:2025": 0,
+      "A08:2025": 0,
+      "A09:2025": 0,
+      "A10:2025": 0,
+      "API1:2023": 0,
+      "API2:2023": 0,
+      "API3:2023": 0,
+      "API4:2023": 0,
+      "API5:2023": 1,
+      "API6:2023": 0,
+      "API7:2023": 2,
+      "API8:2023": 1,
+      "API9:2023": 0,
+      "API10:2023": 0
+    }
+  },
+  "category_metrics": {
+    "A01:2025": {
+      "support": 5,
+      "predicted": 15,
+      "trained": true,
+      "precision": 0.26666666666666666,
+      "recall": 0.8,
+      "f1_score": 0.4,
+      "confusion_matrix": [
+        [
+          45,
+          11
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "A02:2025": {
+      "support": 1,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "A03:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A04:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A05:2025": {
+      "support": 32,
+      "predicted": 41,
+      "trained": true,
+      "precision": 0.6585365853658537,
+      "recall": 0.84375,
+      "f1_score": 0.7397260273972602,
+      "confusion_matrix": [
+        [
+          15,
+          14
+        ],
+        [
+          5,
+          27
+        ]
+      ]
+    },
+    "A06:2025": {
+      "support": 0,
+      "predicted": 4,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          57,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A07:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A08:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A09:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "A10:2025": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API1:2023": {
+      "support": 0,
+      "predicted": 4,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          57,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API2:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": true,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API3:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API4:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API5:2023": {
+      "support": 1,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "API6:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API7:2023": {
+      "support": 2,
+      "predicted": 0,
+      "trained": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": [
+        [
+          59,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "API8:2023": {
+      "support": 1,
+      "predicted": 1,
+      "trained": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "API9:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "API10:2023": {
+      "support": 0,
+      "predicted": 0,
+      "trained": false,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "id": "VULN-JS-0061",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7bf2d6b26879f714",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "VULN-JS-0062",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-1075e8895e58d33a",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.79,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-JS-0151",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-65d1a7ac55ca4918",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.66,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "VULN-JS-0152",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.56,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "SAFE-PY-0191",
+      "language": "python",
+      "framework": "",
+      "group": "G-14bd3664a8e506d3",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-PY-0296",
+      "language": "python",
+      "framework": "",
+      "group": "G-150744d781cfd19c",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.58,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-PY-0371",
+      "language": "python",
+      "framework": "",
+      "group": "G-2a13730a1038be6b",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.41,
+      "actual_labels": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "VULN-PY-0372",
+      "language": "python",
+      "framework": "",
+      "group": "G-1afe2d9a50446b01",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "VULN-CFG-0506",
+      "language": "yaml",
+      "framework": "",
+      "group": "G-41b453e765596047",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.61,
+      "actual_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "predicted_labels": [
+        "API8:2023"
+      ]
+    },
+    {
+      "id": "SAFE-PY-0571",
+      "language": "python",
+      "framework": "",
+      "group": "G-46be665b585772c8",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.58,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "VULN-JS-0586",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.56,
+      "actual_labels": [
+        "A01:2025",
+        "API5:2023"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "API1:2023"
+      ]
+    },
+    {
+      "id": "SAFE-JS-0606",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-f65e16e646f61102",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0622",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-eceb6f7e64570210",
+      "actual": 0,
+      "predicted": 0,
+      "score": 0.29,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0623",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-2e8e3d165fc65cc5",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.44,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "SAFE-TS-0666",
+      "language": "typescript",
+      "framework": "NestJS",
+      "group": "G-86a9ff33bca4d971",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.68,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-python-4931-before",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-python-4931-after",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.52,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-python-4962-before",
+      "language": "python",
+      "framework": "",
+      "group": "G-894941349df4e298",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.6,
+      "actual_labels": [
+        "A01:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-33-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.89,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-33-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.85,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-38-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.85,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-41-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.94,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-41-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.96,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-42-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-42-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-45-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-47-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-d943d3e71e569d96",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.84,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-75-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-8bd278545a139ca4",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.91,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-75-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-8bd278545a139ca4",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.8,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15693-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.88,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15693-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.78,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15695-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15696-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.82,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15696-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15707-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.86,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15711-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.8,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-15712-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-507d6dc482e21737",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.57,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-21313-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-ee0f72805bfc29d5",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A01:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-21313-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-ee0f72805bfc29d5",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.4,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-93892-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.78,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93892-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.6,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93896-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.79,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93896-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93898-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.63,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93902-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.67,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93910-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.9,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93910-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.49,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93915-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.81,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93920-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.76,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93921-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.72,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93936-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.93,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93936-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.59,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-93937-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.72,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93941-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.77,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-93941-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.64,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105513-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.65,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025",
+        "A06:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105513-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.5,
+      "actual_labels": [],
+      "predicted_labels": []
+    },
+    {
+      "id": "ZEN-javascript-105514-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.51,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A01:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105577-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.83,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105577-after",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 0,
+      "predicted": 1,
+      "score": 0.46,
+      "actual_labels": [],
+      "predicted_labels": [
+        "A05:2025"
+      ]
+    },
+    {
+      "id": "ZEN-javascript-105578-before",
+      "language": "javascript",
+      "framework": "",
+      "group": "G-7e2079e6040e1a88",
+      "actual": 1,
+      "predicted": 1,
+      "score": 0.64,
+      "actual_labels": [
+        "A05:2025"
+      ],
+      "predicted_labels": [
+        "A05:2025",
+        "A06:2025"
+      ]
+    }
+  ],
+  "artifact_sha256": {
+    "binary_classifier.joblib": "fb201f11aa3c011e66cd242c09a0df5bfb8073ad7d90b0bbd870b25018c70268",
+    "multilabel_classifier.joblib": "5a7f140ce34c50b909754d5d6cfd6b34c4547a8196012dbc26db6a4b706be42e"
+  },
+  "published_commit": "4827a74",
+  "records": 522,
+  "negatives": 158,
+  "external_projects": 72,
+  "largest_group": 353,
+  "group_count": 75,
+  "grouping_diagnostic": {
+    "exact_structural_and_metadata_largest": 156,
+    "ordered_confirmation_largest": 353
+  },
+  "old_external": {
+    "nestjs_files": 37,
+    "nestjs_findings": 135,
+    "nestjs_categorized": 74,
+    "nestjs_pending": 135
+  }
+}

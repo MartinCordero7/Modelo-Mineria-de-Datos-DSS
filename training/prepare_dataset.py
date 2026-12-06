@@ -17,6 +17,8 @@ SHINGLE_SIMILARITY = 0.80
 PROPORTIONS = (0.70, 0.15, 0.15)
 NAMES = ("train", "val", "test")
 LABEL_FIELDS = ["is_vulnerable", "cwe_id", "owasp_web", "owasp_api"]
+PARTITION_KEYS = ("id", "code_sha256", "structural_sha256", "similarity_group",
+                  "pair_id", "external_project", "advisory_id")
 OUTPUT = Path(__file__).resolve().parents[1] / "data/processed"
 TOKEN = re.compile(
     r'''\#[^\n]*|//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|'''
@@ -47,6 +49,12 @@ def structural_tokens(text):
     return tuple(result)
 
 
+def partition_values(rows, field):
+    if field == "advisory_id":
+        return {alias for value in rows[field] for alias in value.split("|") if alias}
+    return set(rows[field]) - {""}
+
+
 def similarity_groups(rows):
     """Componentes conexos por similitud, con los cambios transitivos agrupados."""
     if rows.empty:
@@ -62,7 +70,7 @@ def similarity_groups(rows):
     signatures = [structural_tokens(text) for text in rows.code_snippet]
     shingles = [set(zip(tokens, tokens[1:], tokens[2:])) for tokens in signatures]
     positions = pd.Series(range(len(rows)), index=rows.index)
-    related = ["code_sha256", "structural_sha256", "pair_id", "external_project", "advisory_id"]
+    related = ["code_sha256", "structural_sha256", "pair_id", "external_project", "previous_group"]
     for field in related:
         if field not in rows:
             continue
@@ -70,6 +78,15 @@ def similarity_groups(rows):
             if not key:
                 continue
             members = positions.loc[items.index].tolist()
+            for member in members[1:]:
+                components[root(member)] = root(members[0])
+    if "advisory_id" in rows:
+        by_advisory = {}
+        for index, aliases in zip(positions, rows.advisory_id):
+            for alias in aliases.split("|"):
+                if alias:
+                    by_advisory.setdefault(alias, []).append(index)
+        for members in by_advisory.values():
             for member in members[1:]:
                 components[root(member)] = root(members[0])
 
@@ -188,16 +205,27 @@ def split(rows):
 def write_dataset(raw, output=OUTPUT, *, collection=None):
     clean, report = prepare(raw)
     partitions = split(clean)
+    return write_partitions(clean, partitions, report, output, collection=collection)
+
+
+def write_partitions(clean, partitions, report, output, *, collection=None, dataset_version="2.0"):
+    intersections = {}
+    for left, right in combinations(partitions, 2):
+        overlap = {key: len(partition_values(partitions[left], key) & partition_values(partitions[right], key))
+                   for key in PARTITION_KEYS}
+        if any(overlap.values()):
+            raise ValueError(f"Contaminación entre {left} y {right}: {overlap}")
+        intersections[f"{left}/{right}"] = overlap
     output.mkdir(parents=True, exist_ok=True)
     dataset_path = output / "dataset_vulnminer.csv"
     clean.to_csv(dataset_path, index=False, lineterminator="\n")
     report.update(
-        dataset_version="2.0",
+        dataset_version=dataset_version,
         dataset_sha256=hashlib.sha256(dataset_path.read_bytes()).hexdigest(),
         seed=SEED,
-        target_proportions=dict(zip(NAMES, PROPORTIONS)),
+        target_proportions=report.get("target_proportions", dict(zip(NAMES, PROPORTIONS))),
         partitions={},
-        intersections={},
+        intersections=intersections,
         collection=collection or {},
         academic_minimum_met=len(clean) >= 500 and report["retained_safe"] >= 100,
     )
@@ -209,17 +237,6 @@ def write_dataset(raw, output=OUTPUT, *, collection=None):
             "groups": int(part.similarity_group.nunique()),
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         }
-    for left, right in combinations(partitions, 2):
-        overlap = {
-            key: len(set(partitions[left][key]) & set(partitions[right][key]))
-            for key in ("id", "code_sha256", "structural_sha256", "similarity_group",
-                        "pair_id", "external_project", "advisory_id")
-        }
-        for key in ("pair_id", "external_project", "advisory_id"):
-            overlap[key] -= int("" in set(partitions[left][key]) and "" in set(partitions[right][key]))
-        if any(overlap.values()):
-            raise ValueError(f"Contaminación entre {left} y {right}: {overlap}")
-        report["intersections"][f"{left}/{right}"] = overlap
     report_path = output / "sample_audit.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report

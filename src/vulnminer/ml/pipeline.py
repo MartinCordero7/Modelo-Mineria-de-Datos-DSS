@@ -43,13 +43,16 @@ def build_feature_union_pipeline():
 
 
 def _estimator(model_type, random_state, parameters):
+    options = dict(parameters)
     if model_type == "logistic_regression":
-        return LogisticRegression(class_weight="balanced", max_iter=2000, random_state=random_state, **parameters)
+        options.setdefault("class_weight", "balanced")
+        return LogisticRegression(max_iter=2000, random_state=random_state, **options)
     if model_type == "random_forest":
-        return RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample",
-                                      random_state=random_state, n_jobs=1, **parameters)
+        options.setdefault("class_weight", "balanced_subsample")
+        return RandomForestClassifier(n_estimators=100, random_state=random_state, n_jobs=1, **options)
     if model_type == "svm":
-        return LinearSVC(class_weight="balanced", random_state=random_state, max_iter=5000, **parameters)
+        options.setdefault("class_weight", "balanced")
+        return LinearSVC(random_state=random_state, max_iter=5000, **options)
     raise ValueError(f"Tipo de modelo no soportado: {model_type}")
 
 

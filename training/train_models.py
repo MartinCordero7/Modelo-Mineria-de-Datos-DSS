@@ -2,6 +2,7 @@
 
 import hashlib
 import argparse
+import io
 import json
 import platform
 from datetime import datetime, timezone
@@ -15,9 +16,11 @@ import pandas as pd
 from scipy import sparse
 from sklearn.metrics import (
     accuracy_score, average_precision_score, balanced_accuracy_score,
-    confusion_matrix, f1_score, hamming_loss, precision_score, recall_score, roc_auc_score,
+    confusion_matrix, f1_score, hamming_loss, matthews_corrcoef, precision_score,
+    recall_score, roc_auc_score,
 )
 from sklearn.base import clone
+from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import StratifiedGroupKFold
 
 from vulnminer.ml.feature_extractor import SecuritySyntacticFeatureExtractor
@@ -25,6 +28,10 @@ from vulnminer.ml.pipeline import (
     ALL_MULTILABEL_COLUMNS, binary_scores, build_binary_classifier, build_multilabel_classifier,
     feature_order, multilabel_scores, prepare_multilabel_targets,
 )
+if __package__:
+    from .prepare_dataset import PARTITION_KEYS, partition_values
+else:
+    from prepare_dataset import PARTITION_KEYS, partition_values
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/processed"
@@ -42,17 +49,23 @@ def sha256(path):
 
 
 def binary_metrics(y, pred, scores=None):
+    matrix = confusion_matrix(y, pred, labels=[0, 1])
+    tn, fp, fn, tp = matrix.ravel()
+    both_classes = bool((tn + fp) and (tp + fn))
     result = {
         "samples": len(y), "support": int(np.sum(y)),
         "accuracy": accuracy_score(y, pred), "balanced_accuracy": balanced_accuracy_score(y, pred)
-        if len(np.unique(y)) == 2 else None,
+        if both_classes else None,
         "precision": precision_score(y, pred, zero_division=0),
         "recall": recall_score(y, pred, zero_division=0),
         "f1_score": f1_score(y, pred, zero_division=0),
         "macro_f1": f1_score(y, pred, labels=[0, 1], average="macro", zero_division=0),
-        "confusion_matrix": confusion_matrix(y, pred, labels=[0, 1]).tolist(),
+        "specificity": float(tn / (tn + fp)) if tn + fp else None,
+        "false_positive_rate": float(fp / (tn + fp)) if tn + fp else None,
+        "mcc": matthews_corrcoef(y, pred) if both_classes else None,
+        "confusion_matrix": matrix.tolist(),
     }
-    if scores is not None and len(np.unique(y)) == 2:
+    if scores is not None and both_classes:
         result.update(roc_auc=roc_auc_score(y, scores), average_precision=average_precision_score(y, scores))
     return result
 
@@ -78,25 +91,64 @@ def threshold_for(truth, scores, gate):
     return max(THRESHOLDS, key=rank)
 
 
+def binary_rank(metrics):
+    return (
+        (metrics["macro_f1"] + metrics["balanced_accuracy"]) / 2,
+        metrics["mcc"], min(metrics["recall"], metrics["specificity"]),
+        metrics["precision"], -abs(metrics["threshold"] - 0.5),
+    )
+
+
+def binary_threshold_for(truth, scores):
+    distinct = np.unique(scores)
+    midpoints = (distinct[:-1] + distinct[1:]) / 2
+    choices = np.unique(np.r_[0.0, midpoints, 0.5, 1.0])
+    return float(max(choices, key=lambda cutoff: binary_rank(
+        {"threshold": cutoff, **binary_metrics(truth, scores >= cutoff)}
+    )))
+
+
+def training_weights(rows, use_group_weights):
+    if not use_group_weights:
+        return {}
+    sizes = rows.groupby("similarity_group").id.transform("size")
+    weights = 1 / np.sqrt(sizes.to_numpy())
+    return {"classifier__sample_weight": weights / weights.mean()}
+
+
+def dummy_metrics(train, val):
+    baseline = DummyClassifier(strategy="most_frequent")
+    baseline.fit(np.zeros((len(train), 1)), train.is_vulnerable)
+    constant_features = np.zeros((len(val), 1))
+    scores = baseline.predict_proba(constant_features)[:, list(baseline.classes_).index(1)]
+    return binary_metrics(val.is_vulnerable, baseline.predict(constant_features), scores)
+
+
 def select_binary(train, val, seed):
     experiments = []
     fitted = []
+    weighting = {choice: training_weights(train, choice) for choice in (False, True)}
     for algorithm, variants in GRID.items():
-        for parameters in variants:
-            model = build_binary_classifier(algorithm, seed, **parameters)
-            model.fit(train.code_snippet, train.is_vulnerable)
-            start = perf_counter()
-            scores = binary_scores(model, val.code_snippet)
-            elapsed = perf_counter() - start
-            cutoff = threshold_for(val.is_vulnerable, scores, np.ones(len(val), dtype=bool))
-            entry = dict(algorithm=algorithm, parameters=parameters, threshold=cutoff,
-                         inference_ms=round(elapsed * 1000, 3),
-                         **binary_metrics(val.is_vulnerable, scores >= cutoff, scores))
-            experiments.append(entry)
-            fitted.append(model)
-    index = max(range(len(experiments)), key=lambda i: (
-        experiments[i]["f1_score"], experiments[i]["macro_f1"], experiments[i]["precision"],
-    ))
+        balanced = "balanced_subsample" if algorithm == "random_forest" else "balanced"
+        for variant in variants:
+            for class_weight in (None, balanced):
+                parameters = {**variant, "class_weight": class_weight}
+                for use_group_weights, weights in weighting.items():
+                    model = build_binary_classifier(algorithm, seed, **parameters)
+                    model.fit(train.code_snippet, train.is_vulnerable, **weights)
+                    start = perf_counter()
+                    scores = binary_scores(model, val.code_snippet)
+                    elapsed = perf_counter() - start
+                    cutoff = binary_threshold_for(val.is_vulnerable, scores)
+                    entry = dict(algorithm=algorithm, parameters=parameters, threshold=cutoff,
+                                 group_weighted=use_group_weights,
+                                 inference_ms=round(elapsed * 1000, 3),
+                                 **binary_metrics(val.is_vulnerable, scores >= cutoff, scores))
+                    experiments.append(entry)
+                    fitted.append(model)
+    index = max(range(len(experiments)), key=lambda i: binary_rank(experiments[i]))
+    experiments.append(dict(algorithm="dummy", parameters={"strategy": "most_frequent"},
+                            threshold=None, **dummy_metrics(train, val)))
     return fitted[index], experiments[index], experiments
 
 
@@ -161,6 +213,7 @@ def assess(test, binary, multi, trained_labels, binary_threshold, label_threshol
     for i, row in enumerate(test.itertuples(index=False)):
         decisions.append({
             "id": row.id, "language": row.language, "framework": row.framework, "group": row.similarity_group,
+            "source": row.source,
             "actual": int(row.is_vulnerable), "predicted": int(approved[i]), "score": float(scores[i]),
             "actual_labels": [ALL_MULTILABEL_COLUMNS[k] for k in np.flatnonzero(truth[i])],
             "predicted_labels": [ALL_MULTILABEL_COLUMNS[k] for k in np.flatnonzero(predictions[i])],
@@ -170,7 +223,16 @@ def assess(test, binary, multi, trained_labels, binary_threshold, label_threshol
         mask = test.language.eq(language).to_numpy()
         by_language[language] = binary_metrics(test.is_vulnerable[mask], approved[mask], scores[mask])
     extractor = SecuritySyntacticFeatureExtractor()
+    syntax = extractor.transform(test.code_snippet)
     static_only = [extractor.has_risk_signal(snippet) for snippet in test.code_snippet]
+    negative = test.is_vulnerable.eq(0).to_numpy()
+    error_features = {}
+    for key, mask in (("false_positive", negative & approved), ("true_negative", negative & ~approved)):
+        if mask.any():
+            error_features[key] = {
+                "count": int(mask.sum()),
+                "mean": dict(zip(extractor.get_feature_names_out(), syntax[mask].mean(axis=0).astype(float).tolist())),
+            }
     return {
         "binary_test_metrics": binary_result,
         "multilabel_test_metrics": multilabel_metrics(truth, predictions, active),
@@ -178,6 +240,7 @@ def assess(test, binary, multi, trained_labels, binary_threshold, label_threshol
         "category_metrics": categories,
         "by_language": by_language,
         "decisions": decisions,
+        "negative_feature_profiles": error_features,
         "ablation": {"static_only": binary_metrics(test.is_vulnerable, static_only),
                      "supervised_binary": binary_result, "integrated_binary": binary_result},
     }
@@ -189,14 +252,13 @@ def load_partition(name, sample, earlier=(), *, data_dir=DATA):
         raise ValueError(f"Partición {name} no coincide con sample_audit.json")
     frame = pd.read_csv(path, keep_default_na=False)
     for previous in earlier:
-        for field in ("id", "code_sha256", "structural_sha256", "similarity_group",
-                      "pair_id", "external_project", "advisory_id"):
-            if (set(frame[field]) & set(previous[field])) - {""}:
+        for field in PARTITION_KEYS:
+            if partition_values(frame, field) & partition_values(previous, field):
                 raise ValueError(f"Particiones contaminadas en {field}")
     return frame
 
 
-def grouped_cv(model, train, threshold, seed):
+def grouped_cv(model, train, threshold, seed, *, use_group_weights=False):
     by_class = train.groupby("is_vulnerable").similarity_group.nunique()
     if len(by_class) != 2 or by_class.min() < 3:
         return []
@@ -206,7 +268,7 @@ def grouped_cv(model, train, threshold, seed):
         fit, evaluation = train.iloc[left], train.iloc[right]
         if fit.is_vulnerable.nunique() < 2:
             continue
-        trained = clone(model).fit(fit.code_snippet, fit.is_vulnerable)
+        trained = clone(model).fit(fit.code_snippet, fit.is_vulnerable, **training_weights(fit, use_group_weights))
         scores = binary_scores(trained, evaluation.code_snippet)
         result.append(binary_metrics(evaluation.is_vulnerable, scores >= threshold, scores))
     return result
@@ -216,6 +278,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA)
     parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--reference-binary", type=Path, help="Artefacto publicado de 2.0.0 para contraste al final.")
     args = parser.parse_args()
     sample = json.loads((args.data_dir / "sample_audit.json").read_text(encoding="utf-8"))
     if sha256(args.data_dir / "dataset_vulnminer.csv") != sample["dataset_sha256"]:
@@ -226,11 +289,25 @@ def main():
     binary, best_bin, binary_results = select_binary(train, validation, seed)
     gate = binary_scores(binary, validation.code_snippet) >= best_bin["threshold"]
     labels, multi, best_multi, multi_results = select_multilabel(train, validation, gate, seed)
-    cv_result = grouped_cv(binary, train, best_bin["threshold"], seed)
+    cv_result = grouped_cv(binary, train, best_bin["threshold"], seed,
+                           use_group_weights=best_bin["group_weighted"])
 
     # Las decisiones anteriores quedan fijas antes de abrir prueba.
     test = load_partition("test", sample, (train, validation), data_dir=args.data_dir)
     assessment = assess(test, binary, multi, labels, best_bin["threshold"], best_multi["thresholds"])
+    assessment["ablation"]["dummy_most_frequent"] = dummy_metrics(train, test)
+    if args.reference_binary:
+        historical = json.loads((ROOT / "data/metadata/assessment_v2_0_0.json").read_text(encoding="utf-8"))
+        contents = args.reference_binary.read_bytes()
+        if hashlib.sha256(contents).hexdigest() != historical["artifact_sha256"]["binary_classifier.joblib"]:
+            raise ValueError("El binario de referencia no coincide con el publicado en 2.0.0")
+        reference = joblib.load(io.BytesIO(contents))
+        reference_scores = binary_scores(reference, test.code_snippet)
+        reference_cutoff = historical["selected_binary"]["threshold"]
+        assessment["reference_2_0_0_on_new_test"] = {
+            "threshold": reference_cutoff,
+            **binary_metrics(test.is_vulnerable, reference_scores >= reference_cutoff, reference_scores),
+        }
     supports = {
         name: dict(zip(ALL_MULTILABEL_COLUMNS, prepare_multilabel_targets(frame).sum(axis=0).tolist()))
         for name, frame in {"train": train, "val": validation, "test": test}.items()
@@ -245,8 +322,10 @@ def main():
         tmp.replace(out)
         hashes[name] = sha256(out)
     metadata = {
-        "version": "2.0",
+        "version": sample["dataset_version"],
         "dataset_version": sample["dataset_version"], "dataset_sha256": sample["dataset_sha256"],
+        "data_directory": Path(args.data_dir).resolve().relative_to(ROOT).as_posix()
+        if Path(args.data_dir).resolve().is_relative_to(ROOT) else None,
         "partition_sha256": {name: split["sha256"] for name, split in sample["partitions"].items()},
         "seed": seed, "trained_at_utc": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(), "dependencies": versions, "artifact_sha256": hashes,

@@ -1,0 +1,352 @@
+{
+  "project_name": "proyecto-microservicios",
+  "model_version": "2.0.1",
+  "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+  "standards": [
+    "owasp2025",
+    "api2023"
+  ],
+  "microservice_count": 4,
+  "files_analyzed": 11,
+  "files_skipped": 0,
+  "total_findings": 25,
+  "findings_categorized": 23,
+  "findings_pending_review": 23,
+  "languages_not_supported": [
+    "java"
+  ],
+  "analysis_errors": [],
+  "summary_by_category": {
+    "owasp_top_10_2025": {
+      "A06:2025": 3,
+      "A02:2025": 5,
+      "A05:2025": 8,
+      "A10:2025": 1,
+      "A04:2025": 1,
+      "A08:2025": 1,
+      "A01:2025": 4,
+      "A07:2025": 1
+    },
+    "owasp_api_security_top_10_2023": {
+      "API8:2023": 4,
+      "API1:2023": 4
+    }
+  },
+  "services": [
+    {
+      "name": "api-gateway",
+      "path": "api-gateway",
+      "languages": [
+        "javascript",
+        "json"
+      ],
+      "framework": "Express, Node.js",
+      "total_files": 2,
+      "role": "servicio"
+    },
+    {
+      "name": "order-service",
+      "path": "order-service",
+      "languages": [
+        "python",
+        "requirements"
+      ],
+      "framework": "FastAPI, Python",
+      "total_files": 3,
+      "role": "servicio"
+    },
+    {
+      "name": "product-service",
+      "path": "product-service",
+      "languages": [
+        "dockerfile",
+        "java",
+        "xml",
+        "yaml"
+      ],
+      "framework": "Docker, Maven",
+      "total_files": 3,
+      "role": "servicio"
+    },
+    {
+      "name": "user-service",
+      "path": "user-service",
+      "languages": [
+        "javascript",
+        "json"
+      ],
+      "framework": "Express, Node.js",
+      "total_files": 2,
+      "role": "servicio"
+    },
+    {
+      "name": "root-service",
+      "path": ".",
+      "languages": [
+        "yaml"
+      ],
+      "framework": "Docker Compose",
+      "total_files": 1,
+      "role": "orquestación"
+    }
+  ],
+  "evaluation": "manual_scoped_cases",
+  "cases": [
+    {
+      "case": "gateway-cors",
+      "file": "api-gateway/src/gateway.js",
+      "line": 7,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "observed_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "correct_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "finding_ids": [
+        "eed24878c942003bb9dca125"
+      ]
+    },
+    {
+      "case": "gateway-health",
+      "file": "api-gateway/src/gateway.js",
+      "line": 20,
+      "expected_positive": false,
+      "flagged": false,
+      "expected_labels": [],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "users-credential-literal",
+      "file": "user-service/src/users.controller.js",
+      "line": 6,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A07:2025",
+        "API2:2023"
+      ],
+      "observed_labels": [
+        "A07:2025"
+      ],
+      "correct_labels": [
+        "A07:2025"
+      ],
+      "finding_ids": [
+        "9461fa4b8243da8f4e65fefa"
+      ]
+    },
+    {
+      "case": "users-object-authorization",
+      "file": "user-service/src/users.controller.js",
+      "line": 12,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A01:2025",
+        "API1:2023"
+      ],
+      "observed_labels": [
+        "API1:2023"
+      ],
+      "correct_labels": [
+        "API1:2023"
+      ],
+      "finding_ids": [
+        "5a701c3fce1857889def53b4"
+      ]
+    },
+    {
+      "case": "users-dynamic-query",
+      "file": "user-service/src/users.controller.js",
+      "line": 20,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A05:2025"
+      ],
+      "observed_labels": [
+        "API1:2023"
+      ],
+      "correct_labels": [],
+      "finding_ids": [
+        "8d470e77fe5b2fcaa381f353"
+      ]
+    },
+    {
+      "case": "users-parameterized-query",
+      "file": "user-service/src/users.controller.js",
+      "line": 29,
+      "expected_positive": false,
+      "flagged": false,
+      "expected_labels": [],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "orders-request-target",
+      "file": "order-service/app/main.py",
+      "line": 12,
+      "expected_positive": true,
+      "flagged": false,
+      "expected_labels": [
+        "A01:2025",
+        "API7:2023"
+      ],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "orders-object-authorization",
+      "file": "order-service/app/main.py",
+      "line": 19,
+      "expected_positive": true,
+      "flagged": false,
+      "expected_labels": [
+        "A01:2025",
+        "API1:2023"
+      ],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "orders-diagnostic-response",
+      "file": "order-service/app/main.py",
+      "line": 32,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A10:2025",
+        "API8:2023"
+      ],
+      "observed_labels": [
+        "A10:2025",
+        "API8:2023"
+      ],
+      "correct_labels": [
+        "A10:2025",
+        "API8:2023"
+      ],
+      "finding_ids": [
+        "af9906fb2bf8c28ea44630c3"
+      ]
+    },
+    {
+      "case": "orders-owner-filter",
+      "file": "order-service/app/main.py",
+      "line": 42,
+      "expected_positive": false,
+      "flagged": false,
+      "expected_labels": [],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "orders-weak-hash",
+      "file": "order-service/app/security.py",
+      "line": 9,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A04:2025"
+      ],
+      "observed_labels": [
+        "A04:2025"
+      ],
+      "correct_labels": [
+        "A04:2025"
+      ],
+      "finding_ids": [
+        "aae345a65f8240fbcdf8f56c"
+      ]
+    },
+    {
+      "case": "orders-deserialization",
+      "file": "order-service/app/security.py",
+      "line": 15,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A08:2025"
+      ],
+      "observed_labels": [
+        "A08:2025",
+        "API1:2023"
+      ],
+      "correct_labels": [
+        "A08:2025"
+      ],
+      "finding_ids": [
+        "eb9cbced27513ba6479d40b5"
+      ]
+    },
+    {
+      "case": "orders-property-assignment",
+      "file": "order-service/app/security.py",
+      "line": 23,
+      "expected_positive": true,
+      "flagged": false,
+      "expected_labels": [
+        "A08:2025",
+        "API3:2023"
+      ],
+      "observed_labels": [],
+      "correct_labels": [],
+      "finding_ids": []
+    },
+    {
+      "case": "products-cors",
+      "file": "product-service/src/application.yml",
+      "line": 10,
+      "expected_positive": true,
+      "flagged": true,
+      "expected_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "observed_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "correct_labels": [
+        "A02:2025",
+        "API8:2023"
+      ],
+      "finding_ids": [
+        "190a869b8810851bf4472535"
+      ]
+    }
+  ],
+  "demonstrated_labels": [
+    "A02:2025",
+    "A04:2025",
+    "A07:2025",
+    "A08:2025",
+    "A10:2025",
+    "API1:2023",
+    "API8:2023"
+  ],
+  "metrics": {
+    "tp": 8,
+    "tn": 3,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.7272727272727273,
+    "f1": 0.8421052631578947,
+    "specificity": 1.0
+  }
+}

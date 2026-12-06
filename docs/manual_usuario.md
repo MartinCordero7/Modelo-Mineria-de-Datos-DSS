@@ -6,7 +6,7 @@ Desde el repositorio, cree un entorno con CPython 3.13 y ejecute `python -m pip 
 
 ```bash
 python -m pip wheel --no-deps --wheel-dir dist .
-python -m pip install dist/vulnminer-2.0.0-py3-none-any.whl
+python -m pip install dist/vulnminer-2.0.1-py3-none-any.whl
 vulnminer version
 ```
 
@@ -14,9 +14,9 @@ La instalación incluye el catálogo OWASP y los artefactos de inferencia. El di
 
 ## Secuencia para la demostración
 
-1. Muestre la versión instalada y el [dataset](DATASET.md). Cite 522 filas, 158 negativos y la huella del corpus.
+1. Muestre la versión instalada y el [dataset](DATASET.md). Cite 706 filas, 265 negativos y la huella del corpus.
 2. Presente los cinco [cuadernos SEMMA](../notebooks/) en orden. En Sample, muestre la tabla de intersecciones. En Explore, explique el predominio de JavaScript e Inyección. En Modify, verifique la matriz y la correspondencia con el pipeline serializado.
-3. Compare los tres algoritmos en Model. Justifique Random Forest binario y Linear SVM multietiqueta con las tablas de validación.
+3. Compare los tres algoritmos y el Dummy en Model. Justifique la selección de Linear SVM en los dos niveles con la validación.
 4. En Assess, muestre la matriz de confusión, los soportes por categoría y los falsos positivos. [Evaluación](MODEL_EVALUATION.md).
 5. Abra una terminal en la raíz del proyecto que se evaluará. Si se usa el proyecto del docente, conserve el wheel y los umbrales ya preparados.
 6. Ejecute la instrucción de escaneo.

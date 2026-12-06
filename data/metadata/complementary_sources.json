@@ -1,0 +1,629 @@
+{
+  "partition_policy": "Reserva fijada por proyecto antes del ajuste: aiohttp, GraphQL-core y tsParticles. El desarrollo excluye cualquier componente vinculado a los corpus anteriores o a esa reserva. Sólo se incluyen pares completos.",
+  "selection": "Pares de código mantenido con avisos que documentan consumo de recursos en servidores, middleware o procesamiento de una API. La versión corregida se etiqueta únicamente respecto del aviso.",
+  "excluded_sources": {
+    "python-multipart": "Unidad completa superior al límite de análisis.",
+    "parse-server": "La corrección se distribuye entre opciones y rutas. Los extractos revisados carecen de contexto completo o requieren Flow.",
+    "nestjs/nest": "El repositorio ya está presente en el corpus histórico. Vendure aporta un proyecto NestJS diferente."
+  },
+  "sources": [
+    {
+      "id": "aiohttp",
+      "project": "aio-libs/aiohttp",
+      "partition": "holdout",
+      "framework": "aiohttp",
+      "family": "limite de memoria por campo",
+      "aliases": [
+        "CVE-2026-34517",
+        "GHSA-3wq7-rqq7-wx6j"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-3wq7-rqq7-wx6j",
+      "scope": "La comprobación de tamaño debe hacerse mientras se lee un campo multipart.",
+      "revisions": {
+        "before": "8a74257b3804c9aac0bf644af93070f68f6c5a6f",
+        "after": "cbb774f38330563422ca0c413a71021d7b944145"
+      },
+      "license": {
+        "path": "LICENSE.txt",
+        "sha256": "9f80d0db7d755a941db4572172c270ecbd8f082ba215ddd095985942ed94a9eb",
+        "spdx": "Apache-2.0"
+      },
+      "units": [
+        {
+          "path": "aiohttp/web_request.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "7d16e56ce1897bef5641a8e115e8cda67fa31dd3a028c6b47ccb9cd44d5c297a",
+            "name": "post",
+            "line": 706
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "c4d0abb14412a9307ae06d7ff50882f717d099d82427062419f3c1c277c8610a",
+            "name": "post",
+            "line": 706
+          }
+        }
+      ]
+    },
+    {
+      "id": "apollo",
+      "project": "apollographql/federation",
+      "partition": "development",
+      "framework": "Apollo Federation",
+      "family": "complejidad de planificación GraphQL",
+      "aliases": [
+        "CVE-2024-43414",
+        "GHSA-fmj9-77q8-g6c4"
+      ],
+      "cwe": [
+        "CWE-674"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-fmj9-77q8-g6c4",
+      "scope": "El conteo de planes se corrige para preservar la reducción de combinaciones.",
+      "revisions": {
+        "before": "6b52c60d4ee9c77fee832d119d9ef752f51e16e6",
+        "after": "926cbb7949200e12b81100a07fa3438b5ae9efd0"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "06f7bf4749bd6371441099120cb981408b81bba29871f3f254107a345a143c3f",
+        "spdx": "Elastic-2.0"
+      },
+      "units": [
+        {
+          "path": "query-planner-js/src/buildPlan.ts",
+          "language": "typescript",
+          "before": {
+            "cache": "0-before.ts",
+            "sha256": "1acebb31baa46a34675f7aa4d5c0830649c0e46fbee07bb8cf657c48258bde0b",
+            "name": "possiblePlans",
+            "line": 3599
+          },
+          "after": {
+            "cache": "0-after.ts",
+            "sha256": "89bc068dd71cd14e096f24d2b0cf0e53573f216adcd45123418ca53fff65ef0d",
+            "name": "possiblePlans",
+            "line": 3599
+          }
+        }
+      ]
+    },
+    {
+      "id": "body-parser",
+      "project": "expressjs/body-parser",
+      "partition": "development",
+      "framework": "Express body-parser",
+      "family": "complejidad de campos URL-encoded",
+      "aliases": [
+        "CVE-2024-45590",
+        "GHSA-qwcr-r2fm-qrc7"
+      ],
+      "cwe": [
+        "CWE-405"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-qwcr-r2fm-qrc7",
+      "scope": "El middleware controla la profundidad de campos en el parser de peticiones.",
+      "revisions": {
+        "before": "ade0f3f82f91086d6cd2ed2cb4b0aff448fbc2e5",
+        "after": "b2695c4450f06ba3b0ccf48d872a229bb41c9bce"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "lib/types/urlencoded.js",
+          "language": "javascript",
+          "before": {
+            "cache": "0-before.js",
+            "sha256": "752717d87aad57451638af2073b04eba964f348910c0bcf0070c43e732de5eb2",
+            "name": "extendedparser",
+            "line": 132
+          },
+          "after": {
+            "cache": "0-after.js",
+            "sha256": "0e6b3e5456c502811116be128ebc097e4efafe0f4a0bed7826796b36bafaca59",
+            "name": "extendedparser",
+            "line": 136
+          }
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "project": "django/django",
+      "partition": "development",
+      "framework": "Django",
+      "family": "limite de cantidad de partes",
+      "aliases": [
+        "CVE-2023-24580"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://www.djangoproject.com/weblog/2023/feb/14/security-releases/",
+      "scope": "El análisis multipart limita las partes de archivo. En la corrección el cuerpo original se mueve a _parse.",
+      "revisions": {
+        "before": "e5aecded4de78b8ce2048490fc9b12258e8b7623",
+        "after": "83f1ea83e4553e211c1c5a0dfc197b66d4e50432"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+        "spdx": "BSD-3-Clause"
+      },
+      "units": [
+        {
+          "path": "django/http/multipartparser.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "9709f2ff51a7363cb378a94d76ebc8c4c60b4e4b4e807d2ef29703ff5e71ff3a",
+            "name": "parse",
+            "line": 111
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "694dcb19bda2e218780ede6bb6d6cbe3fdc1377ce8cdeaa811011cd88bed796f",
+            "name": "_parse",
+            "line": 129
+          }
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "project": "fastapi/fastapi",
+      "partition": "development",
+      "framework": "FastAPI",
+      "family": "coste de extracción de parámetros",
+      "aliases": [
+        "GHSA-f56c-v883-vx8r"
+      ],
+      "cwe": [
+        "CWE-400"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-f56c-v883-vx8r",
+      "scope": "La corrección evita trabajo cuadrático al extraer parámetros del modelo. Se conserva el helper junto a la función.",
+      "revisions": {
+        "before": "a1b3be01aadc61c67edc09eed4f6cc1fcc3d3b8f",
+        "after": "2d64371a2b1a57dc70bcb52b720a313de900b243"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "fastapi/dependencies/utils.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "3ad83531c961b795d403a4ca5fded070ed17ceb361f43120a013f781a44680b3",
+            "name": "_request_param_model_to_args",
+            "line": 884
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "66cbee20e5684d435e7251e0afe7fb054d05ee5f07b3444548c2ebf20262d2b5",
+            "name": "_get_multidict_extras",
+            "line": 884,
+            "through": "_request_param_model_to_args"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphql-core",
+      "project": "graphql-python/graphql-core",
+      "partition": "holdout",
+      "framework": "GraphQL-core",
+      "family": "liberación de memoria en validación",
+      "aliases": [
+        "CVE-2026-119286",
+        "GHSA-mpqx-q82w-9x46"
+      ],
+      "cwe": [
+        "CWE-401"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-mpqx-q82w-9x46",
+      "scope": "La validación abortada deja de retener el contexto de errores entre solicitudes.",
+      "revisions": {
+        "before": "f0598fe71727066c35dd2b39fd98671155066e2a",
+        "after": "3c319fd9f4b8f6c9db4189520561bf8dd0e70be9"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "c8d669d56efbd9b9229555c35ad619f6bea49742591442d2e36c79088115cd74",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "src/graphql/validation/validate.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "8ded5b184187df53dbcbb647b20a2d3d68efa2456ab5910aa4d8b0940b89dbf1",
+            "name": "validate",
+            "line": 46
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "c545825cd7ff7b7e3b4486d38dcdedecfa18f90ef47e086a9f8a84016f69cdd5",
+            "name": "validate",
+            "line": 41
+          }
+        }
+      ]
+    },
+    {
+      "id": "mcp-py",
+      "project": "modelcontextprotocol/python-sdk",
+      "partition": "development",
+      "framework": "MCP Python",
+      "family": "limite de sesiones HTTP",
+      "aliases": [
+        "CVE-2026-59951",
+        "GHSA-84m7-p3x7-pcfv"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-84m7-p3x7-pcfv",
+      "scope": "El manejo de sesiones HTTP incluye la nueva política de admisión. El bloque corregido incluye las funciones delegadas.",
+      "revisions": {
+        "before": "5ebdfed4060d8e5b11b8e2348f86bad4d1fb8836",
+        "after": "92120b4b0f50385af096592d7cee932fc1d994e7"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "src/mcp/server/streamable_http_manager.py",
+          "language": "python",
+          "before": {
+            "cache": "2-before.py",
+            "sha256": "0eccf529026e08600c48c1053a5348b7f8508affe43942a590cd95fee53c5bd3",
+            "name": "_handle_stateful_request",
+            "line": 238
+          },
+          "after": {
+            "cache": "2-after.py",
+            "sha256": "d602d0b8e8c57138170e14f3c9901fc3feef5aa34457fd4a6ee3a114e6096f88",
+            "name": "_handle_stateful_request",
+            "line": 257,
+            "through": "_serve_opening_request"
+          }
+        }
+      ],
+      "lineage": "mcp-sdk"
+    },
+    {
+      "id": "mcp-ts-second",
+      "project": "modelcontextprotocol/typescript-sdk",
+      "partition": "development",
+      "framework": "MCP TypeScript",
+      "family": "limite de elementos de entrada",
+      "aliases": [
+        "CVE-2026-111768",
+        "GHSA-46jr-4wx8-v453"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+      "scope": "La validación admite un límite configurable de elementos. La etiqueta negativa cubre la corrección bajo configuración apropiada.",
+      "revisions": {
+        "before": "727075b5bbeb77fbea22041b36b72a73042160fa",
+        "after": "fd26801b3b387742fe24a90ed4b275dd6072209f"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "src/server/mcp.ts",
+          "language": "typescript",
+          "before": {
+            "cache": "0-before.ts",
+            "sha256": "fd45800351bf52b440b0c0ecbad26b4f50dbd91ac9d8412dfbcef3f5472b6e97",
+            "name": "validateToolInput",
+            "line": 258
+          },
+          "after": {
+            "cache": "0-after.ts",
+            "sha256": "93015d6e62d5ebe0eb622039f64f87432c6e3b268f1d7e83240f558f0faa4981",
+            "name": "validateToolInput",
+            "line": 305
+          }
+        }
+      ],
+      "lineage": "mcp-sdk"
+    },
+    {
+      "id": "multer",
+      "project": "expressjs/multer",
+      "partition": "development",
+      "framework": "Express Multer",
+      "family": "liberación de recursos al abortar",
+      "aliases": [
+        "CVE-2026-2359",
+        "GHSA-v52c-386h-88mc"
+      ],
+      "cwe": [
+        "CWE-772"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-v52c-386h-88mc",
+      "scope": "El middleware libera recursos de carga cuando la conexión se interrumpe.",
+      "revisions": {
+        "before": "2c8cd23ac30bf8ab915eeb5f8d18a4381ed53708",
+        "after": "cccf0fe0e64150c4f42ccf6654165c0d66b9adab"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "cc8f87aafbf72a74bafed2a8f6925d8895e1c716b36bd3df7ee0c46be54e87bb",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "lib/make-middleware.js",
+          "language": "javascript",
+          "before": {
+            "cache": "0-before.js",
+            "sha256": "39b90e49575f5644c9aec73d045151bc2222e38af33d413891e69b6552b85543",
+            "name": "multerMiddleware",
+            "line": 17
+          },
+          "after": {
+            "cache": "0-after.js",
+            "sha256": "c1ac71ddad7a8821e1d8cef1564a79c54157bbf49ee81f0506715a9ad26622f6",
+            "name": "multerMiddleware",
+            "line": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "starlette",
+      "project": "kludex/starlette",
+      "partition": "development",
+      "framework": "Starlette / FastAPI",
+      "family": "limite de memoria por campo",
+      "aliases": [
+        "CVE-2024-47874",
+        "GHSA-f96h-pmfr-66vw"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-f96h-pmfr-66vw",
+      "scope": "Se comprueba el límite antes de acumular el contenido de un campo de formulario.",
+      "revisions": {
+        "before": "e11684013fe5ca084f5bd4e54830512a4dff9618",
+        "after": "fd038f3070c302bff17ef7d173dbb0b007617733"
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+        "spdx": "BSD-3-Clause"
+      },
+      "units": [
+        {
+          "path": "starlette/formparsers.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "87b16c8b3c664772a5fedaa8d311346b0bc42fa0dbae42ca1346a0c1d20d1838",
+            "name": "on_part_data",
+            "line": 149
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "dc667d0464292897921c4a6f20620127281a1e7110ebff52c3c821034ad41304",
+            "name": "on_part_data",
+            "line": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "tornado",
+      "project": "tornadoweb/tornado",
+      "partition": "development",
+      "framework": "Tornado",
+      "family": "coste de lectura por fragmentos HTTP",
+      "aliases": [
+        "CVE-2026-115927",
+        "GHSA-r4j5-9xpp-3985"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-r4j5-9xpp-3985",
+      "scope": "El servidor entrega los fragmentos con límites de trabajo para reducir el bloqueo del bucle.",
+      "revisions": {
+        "before": "d283047127c72466f98dcb3714470f26fb99699f",
+        "after": "ceab33581489751a66fba8566ad6d5960d4b01c8"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "spdx": "Apache-2.0"
+      },
+      "units": [
+        {
+          "path": "tornado/http1connection.py",
+          "language": "python",
+          "before": {
+            "cache": "0-before.py",
+            "sha256": "1759bd21535786ea2e08515db863c0e200eba058c8f70fbc10412c9da053d805",
+            "name": "_read_chunked_body",
+            "line": 696
+          },
+          "after": {
+            "cache": "0-after.py",
+            "sha256": "9e0ec283f29553b175c8a0e6f1d91b8f49ca31c2587b42a8777b7ec5cf3f0867",
+            "name": "_read_chunked_body",
+            "line": 722
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsparticles",
+      "project": "tsparticles/tsparticles",
+      "partition": "holdout",
+      "framework": "Node.js HTTP / MCP",
+      "family": "limite de acumulación del cuerpo HTTP",
+      "aliases": [
+        "CVE-2026-63655",
+        "GHSA-447x-qqwf-m7xq"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-447x-qqwf-m7xq",
+      "scope": "El inicio del servidor incluye el handler HTTP completo y el límite del búfer de peticiones.",
+      "revisions": {
+        "before": "97bae92be72deebcf47220862342ed79be2ed064",
+        "after": "25fb70e7f527a91568adaef576570289083f243b"
+      },
+      "license": {
+        "path": "LICENSE",
+        "sha256": "c5c18dbc27f490f2ef90e0b574b8c40f534e495d2cb8a6f1c4bb1183a9c381a4",
+        "spdx": "MIT"
+      },
+      "units": [
+        {
+          "path": "integrations/mcp-server/src/index.ts",
+          "language": "typescript",
+          "before": {
+            "cache": "0-before.ts",
+            "sha256": "60689e7b93c35503010b776348db95fcd504932979977c62149f77ca500ce361",
+            "name": "startHttp",
+            "line": 386
+          },
+          "after": {
+            "cache": "0-after.ts",
+            "sha256": "0b9c4ad717da44c90dec92220e37bfd3a950966325e30642347f2746b902d5d3",
+            "name": "startHttp",
+            "line": 386
+          }
+        }
+      ]
+    },
+    {
+      "id": "vendure",
+      "project": "vendurehq/vendure",
+      "partition": "development",
+      "framework": "NestJS / Vendure",
+      "family": "complejidad del filtro GraphQL",
+      "aliases": [
+        "CVE-2026-63460",
+        "GHSA-jgm3-qmp2-c4p7"
+      ],
+      "cwe": [
+        "CWE-1333"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-jgm3-qmp2-c4p7",
+      "scope": "Se acota el uso del filtro de expresión regular asociado al caso SQLite del aviso.",
+      "revisions": {
+        "before": "3f81a7cf4275293cf2bf91de9d581f8405b354eb",
+        "after": "f74cbbb0b9a50b5b0131822835fe7ee9b71b42c9"
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "b78a9d11922dff7b00efee72d40381bc3765e220fd31c575e2d39ffd42883013",
+        "spdx": "GPL-3.0-or-later"
+      },
+      "units": [
+        {
+          "path": "packages/core/src/service/helpers/list-query-builder/parse-filter-params.ts",
+          "language": "typescript",
+          "before": {
+            "cache": "0-before.ts",
+            "sha256": "766ec675ab7f9979279c4d35ad13f6ba8c7b396e38a9037145530486203b6a60",
+            "name": "buildWhereCondition",
+            "line": 256
+          },
+          "after": {
+            "cache": "0-after.ts",
+            "sha256": "edb4bdf2a73f43bf504700130dd15cad7736f04f118ba2b4111e2d8bbbf1f3d7",
+            "name": "buildWhereCondition",
+            "line": 257
+          }
+        }
+      ]
+    },
+    {
+      "id": "werkzeug",
+      "project": "pallets/werkzeug",
+      "partition": "development",
+      "framework": "Werkzeug / Flask",
+      "family": "limite de cantidad de partes",
+      "aliases": [
+        "CVE-2023-25577",
+        "GHSA-xg9f-g7g7-2323"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "category": "API4:2023",
+      "reference": "https://github.com/advisories/GHSA-xg9f-g7g7-2323",
+      "scope": "El parser de formularios limita las partes multipart antes de procesar el exceso.",
+      "revisions": {
+        "before": "cf275f42acad1b5950c50ffe8ef58fe62cdce028",
+        "after": "517cac5a804e8c4dc4ed038bb20dacd038e7a9f1"
+      },
+      "license": {
+        "path": "LICENSE.rst",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "spdx": "BSD-3-Clause"
+      },
+      "units": [
+        {
+          "path": "src/werkzeug/sansio/multipart.py",
+          "language": "python",
+          "before": {
+            "cache": "1-before.py",
+            "sha256": "532ae0d94eacda87edf0b5cecae4ef1425932ce12bec83555bccc54d737067b0",
+            "name": "next_event",
+            "line": 145
+          },
+          "after": {
+            "cache": "1-after.py",
+            "sha256": "bcc67ce5cbcb0f9e5c9544dc4e29f60ed06fd864111a1d3f7c4c649675ca1e82",
+            "name": "next_event",
+            "line": 149
+          }
+        }
+      ]
+    }
+  ]
+}

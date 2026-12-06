@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 
+from vulnminer.analyzers.base import CodeFindingUnit
 from vulnminer.classification.catalog import OwaspCatalog
 from vulnminer.classification.cwe_mapper import CweMapper
 from vulnminer.ml.feature_extractor import CodeNormalizer, SecuritySyntacticFeatureExtractor
@@ -40,6 +43,26 @@ def test_owasp_catalog_and_cwe_context():
     assert mapper.categories_for("CWE-918") == (("A01:2025",), ())
     assert mapper.categories_for("CWE-918", api_context=True) == (("A01:2025",), ("API7:2023",))
     assert mapper.categories_for("CWE-16", api_context=True) == ((), ())
+
+
+def test_reviewed_api_cases_match_the_packaged_model_assessment():
+    engine = InferenceEngine()
+    root = Path(__file__).resolve().parents[1]
+    path = root / engine.metadata["data_directory"] / "test.csv"
+    if not path.is_file():
+        pytest.skip("Corpus local reconstruible mediante docs/DATASET.md")
+    test = pd.read_csv(path, keep_default_na=False)
+    cases = test.loc[test.review_ref.ne("")]
+    assert {"API2:2023", "API3:2023"} <= set(cases.owasp_api)
+    units = [CodeFindingUnit("referencia", Path(row.id), 1, 1, row.code_snippet,
+                             row.language, "Contexto API documentado en la fuente",
+                             api_context=True)
+             for row in cases.itertuples()]
+    predicted = {unit.file_path.name: set(unit.owasp_api_categories)
+                 for unit in engine.predict_units(units)}
+    expected = {row["id"]: {label for label in row["predicted_labels"] if label.startswith("API")}
+                for row in engine.metadata["decisions"]}
+    assert all(predicted.get(identifier, set()) == expected[identifier] for identifier in cases.id)
 
 
 def test_invalid_model_hash_is_rejected_before_deserialization(tmp_path, monkeypatch):

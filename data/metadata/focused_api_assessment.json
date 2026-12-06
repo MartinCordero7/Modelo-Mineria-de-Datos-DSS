@@ -1,0 +1,5552 @@
+{
+  "data_sha256": "bb0cd459896151ea776e6d0b9215a2257d227224db27b9708f387087b6ba66ba",
+  "counts": {
+    "1": 4,
+    "0": 4
+  },
+  "isolation": {
+    "original": {
+      "id": 0,
+      "code_sha256": 0,
+      "structural_sha256": 0,
+      "similarity_group": 0,
+      "pair_id": 0,
+      "external_project": 0,
+      "advisory_id": 0
+    },
+    "active": {
+      "id": 0,
+      "code_sha256": 0,
+      "structural_sha256": 0,
+      "similarity_group": 0,
+      "pair_id": 0,
+      "external_project": 0,
+      "advisory_id": 0
+    },
+    "first_202": {
+      "id": 0,
+      "code_sha256": 0,
+      "structural_sha256": 0,
+      "similarity_group": 0,
+      "pair_id": 0,
+      "external_project": 0,
+      "advisory_id": 0
+    },
+    "additional_202": {
+      "id": 0,
+      "code_sha256": 0,
+      "structural_sha256": 0,
+      "similarity_group": 0,
+      "pair_id": 0,
+      "external_project": 0,
+      "advisory_id": 0
+    }
+  },
+  "audit": {
+    "eligible_before_group_checks": 8,
+    "discarded_seen_group": 0,
+    "discarded_incomplete_pair": 0,
+    "deduplication": {
+      "raw_rows": 8,
+      "invalid_rows": 0,
+      "conflicting_exact_rows": 0,
+      "exact_duplicates_removed": 0,
+      "structural_duplicates_removed": 0,
+      "retained_rows": 8,
+      "retained_safe": 4,
+      "similarity_groups": 4,
+      "similarity_threshold": 0.85,
+      "shingle_similarity_threshold": 0.8,
+      "removed_ids": []
+    }
+  },
+  "skipped": {},
+  "projects": 4,
+  "cases": [
+    {
+      "id": "JSV-2932bb2eec49895beee1",
+      "truth": 1,
+      "label": "API3:2023",
+      "pair": "JSV-2932bb2eec49895beee1",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-46561",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-2c8b60d24cce2c3809d4",
+      "truth": 1,
+      "label": "API2:2023",
+      "pair": "JSV-2c8b60d24cce2c3809d4",
+      "reference": "https://github.com/advisories/GHSA-m974-647v-whv7",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-9caaa04916f0bd3839ff",
+      "truth": 0,
+      "label": "",
+      "pair": "JSV-f6033cfb224c0a958cb3",
+      "reference": "https://github.com/advisories/GHSA-9wwp-q7wq-jx35",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-a5e5813639fc8ec2af3b",
+      "truth": 1,
+      "label": "API2:2023",
+      "pair": "JSV-a5e5813639fc8ec2af3b",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-41317",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-cb77d80517e453181984",
+      "truth": 0,
+      "label": "",
+      "pair": "JSV-2c8b60d24cce2c3809d4",
+      "reference": "https://github.com/advisories/GHSA-m974-647v-whv7",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-df267a41e4ecaa7c048f",
+      "truth": 0,
+      "label": "",
+      "pair": "JSV-a5e5813639fc8ec2af3b",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-41317",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-e1ba2405b73dd459ee2f",
+      "truth": 0,
+      "label": "",
+      "pair": "JSV-2932bb2eec49895beee1",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-46561",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    },
+    {
+      "id": "JSV-f6033cfb224c0a958cb3",
+      "truth": 1,
+      "label": "API2:2023",
+      "pair": "JSV-f6033cfb224c0a958cb3",
+      "reference": "https://github.com/advisories/GHSA-9wwp-q7wq-jx35",
+      "parsed": true,
+      "http_context": false,
+      "jwt_context": false
+    }
+  ],
+  "legacy_demo": {
+    "project_name": "proyecto-microservicios",
+    "model_version": "2.0.1",
+    "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+    "standards": [
+      "owasp2025",
+      "api2023"
+    ],
+    "microservice_count": 4,
+    "files_analyzed": 11,
+    "files_skipped": 0,
+    "total_findings": 25,
+    "findings_categorized": 23,
+    "findings_pending_review": 23,
+    "languages_not_supported": [
+      "java"
+    ],
+    "analysis_errors": [],
+    "summary_by_category": {
+      "owasp_top_10_2025": {
+        "A06:2025": 3,
+        "A02:2025": 5,
+        "A05:2025": 8,
+        "A10:2025": 1,
+        "A04:2025": 1,
+        "A08:2025": 1,
+        "A01:2025": 4,
+        "A07:2025": 1
+      },
+      "owasp_api_security_top_10_2023": {
+        "API8:2023": 4,
+        "API1:2023": 4
+      }
+    },
+    "services": [
+      {
+        "name": "api-gateway",
+        "path": "api-gateway",
+        "languages": [
+          "javascript",
+          "json"
+        ],
+        "framework": "Express, Node.js",
+        "total_files": 2,
+        "role": "servicio"
+      },
+      {
+        "name": "order-service",
+        "path": "order-service",
+        "languages": [
+          "python",
+          "requirements"
+        ],
+        "framework": "FastAPI, Python",
+        "total_files": 3,
+        "role": "servicio"
+      },
+      {
+        "name": "product-service",
+        "path": "product-service",
+        "languages": [
+          "dockerfile",
+          "java",
+          "xml",
+          "yaml"
+        ],
+        "framework": "Docker, Maven",
+        "total_files": 3,
+        "role": "servicio"
+      },
+      {
+        "name": "user-service",
+        "path": "user-service",
+        "languages": [
+          "javascript",
+          "json"
+        ],
+        "framework": "Express, Node.js",
+        "total_files": 2,
+        "role": "servicio"
+      },
+      {
+        "name": "root-service",
+        "path": ".",
+        "languages": [
+          "yaml"
+        ],
+        "framework": "Docker Compose",
+        "total_files": 1,
+        "role": "orquestación"
+      }
+    ],
+    "evaluation": "manual_scoped_cases",
+    "cases": [
+      {
+        "case": "gateway-cors",
+        "file": "api-gateway/src/gateway.js",
+        "line": 7,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "observed_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "correct_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "finding_ids": [
+          "eed24878c942003bb9dca125"
+        ]
+      },
+      {
+        "case": "gateway-health",
+        "file": "api-gateway/src/gateway.js",
+        "line": 20,
+        "expected_positive": false,
+        "flagged": false,
+        "expected_labels": [],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "users-credential-literal",
+        "file": "user-service/src/users.controller.js",
+        "line": 6,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A07:2025",
+          "API2:2023"
+        ],
+        "observed_labels": [
+          "A07:2025"
+        ],
+        "correct_labels": [
+          "A07:2025"
+        ],
+        "finding_ids": [
+          "9461fa4b8243da8f4e65fefa"
+        ]
+      },
+      {
+        "case": "users-object-authorization",
+        "file": "user-service/src/users.controller.js",
+        "line": 12,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A01:2025",
+          "API1:2023"
+        ],
+        "observed_labels": [
+          "API1:2023"
+        ],
+        "correct_labels": [
+          "API1:2023"
+        ],
+        "finding_ids": [
+          "5a701c3fce1857889def53b4"
+        ]
+      },
+      {
+        "case": "users-dynamic-query",
+        "file": "user-service/src/users.controller.js",
+        "line": 20,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A05:2025"
+        ],
+        "observed_labels": [
+          "API1:2023"
+        ],
+        "correct_labels": [],
+        "finding_ids": [
+          "8d470e77fe5b2fcaa381f353"
+        ]
+      },
+      {
+        "case": "users-parameterized-query",
+        "file": "user-service/src/users.controller.js",
+        "line": 29,
+        "expected_positive": false,
+        "flagged": false,
+        "expected_labels": [],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "orders-request-target",
+        "file": "order-service/app/main.py",
+        "line": 12,
+        "expected_positive": true,
+        "flagged": false,
+        "expected_labels": [
+          "A01:2025",
+          "API7:2023"
+        ],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "orders-object-authorization",
+        "file": "order-service/app/main.py",
+        "line": 19,
+        "expected_positive": true,
+        "flagged": false,
+        "expected_labels": [
+          "A01:2025",
+          "API1:2023"
+        ],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "orders-diagnostic-response",
+        "file": "order-service/app/main.py",
+        "line": 32,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A10:2025",
+          "API8:2023"
+        ],
+        "observed_labels": [
+          "A10:2025",
+          "API8:2023"
+        ],
+        "correct_labels": [
+          "A10:2025",
+          "API8:2023"
+        ],
+        "finding_ids": [
+          "af9906fb2bf8c28ea44630c3"
+        ]
+      },
+      {
+        "case": "orders-owner-filter",
+        "file": "order-service/app/main.py",
+        "line": 42,
+        "expected_positive": false,
+        "flagged": false,
+        "expected_labels": [],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "orders-weak-hash",
+        "file": "order-service/app/security.py",
+        "line": 9,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A04:2025"
+        ],
+        "observed_labels": [
+          "A04:2025"
+        ],
+        "correct_labels": [
+          "A04:2025"
+        ],
+        "finding_ids": [
+          "aae345a65f8240fbcdf8f56c"
+        ]
+      },
+      {
+        "case": "orders-deserialization",
+        "file": "order-service/app/security.py",
+        "line": 15,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A08:2025"
+        ],
+        "observed_labels": [
+          "A08:2025",
+          "API1:2023"
+        ],
+        "correct_labels": [
+          "A08:2025"
+        ],
+        "finding_ids": [
+          "eb9cbced27513ba6479d40b5"
+        ]
+      },
+      {
+        "case": "orders-property-assignment",
+        "file": "order-service/app/security.py",
+        "line": 23,
+        "expected_positive": true,
+        "flagged": false,
+        "expected_labels": [
+          "A08:2025",
+          "API3:2023"
+        ],
+        "observed_labels": [],
+        "correct_labels": [],
+        "finding_ids": []
+      },
+      {
+        "case": "products-cors",
+        "file": "product-service/src/application.yml",
+        "line": 10,
+        "expected_positive": true,
+        "flagged": true,
+        "expected_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "observed_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "correct_labels": [
+          "A02:2025",
+          "API8:2023"
+        ],
+        "finding_ids": [
+          "190a869b8810851bf4472535"
+        ]
+      }
+    ],
+    "demonstrated_labels": [
+      "A02:2025",
+      "A04:2025",
+      "A07:2025",
+      "A08:2025",
+      "A10:2025",
+      "API1:2023",
+      "API8:2023"
+    ],
+    "metrics": {
+      "tp": 8,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.7272727272727273,
+      "f1": 0.8421052631578947,
+      "specificity": 1.0
+    },
+    "stages_at_reference_locations": {
+      "gateway-cors": {
+        "API8:2023": {
+          "category_only": true,
+          "binary_only": true,
+          "after_binary": true,
+          "api_context": true
+        }
+      },
+      "gateway-health": {},
+      "users-credential-literal": {
+        "API2:2023": {
+          "category_only": true,
+          "binary_only": true,
+          "after_binary": true,
+          "api_context": false
+        }
+      },
+      "users-object-authorization": {
+        "API1:2023": {
+          "category_only": true,
+          "binary_only": true,
+          "after_binary": true,
+          "api_context": true
+        }
+      },
+      "users-dynamic-query": {},
+      "users-parameterized-query": {},
+      "orders-request-target": {
+        "API7:2023": {
+          "category_only": false,
+          "binary_only": false,
+          "after_binary": false,
+          "api_context": true
+        }
+      },
+      "orders-object-authorization": {
+        "API1:2023": {
+          "category_only": true,
+          "binary_only": false,
+          "after_binary": false,
+          "api_context": true
+        }
+      },
+      "orders-diagnostic-response": {
+        "API8:2023": {
+          "category_only": true,
+          "binary_only": true,
+          "after_binary": true,
+          "api_context": true
+        }
+      },
+      "orders-owner-filter": {},
+      "orders-weak-hash": {},
+      "orders-deserialization": {},
+      "orders-property-assignment": {
+        "API3:2023": {
+          "category_only": false,
+          "binary_only": false,
+          "after_binary": false,
+          "api_context": true
+        }
+      },
+      "products-cors": {
+        "API8:2023": {
+          "category_only": true,
+          "binary_only": true,
+          "after_binary": true,
+          "api_context": true
+        }
+      }
+    },
+    "category_only_pending": 0
+  },
+  "heads": {
+    "active": {
+      "held": {
+        "gated": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "verified_category_matches": [],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 0,
+          "category_only_pending": 0,
+          "recovered_ids": [],
+          "api_predictions": {}
+        },
+        "parallel": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1_score": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 0.0,
+            "false_positive_rate": 1.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "verified_category_matches": [
+            "A01:2025",
+            "A04:2025",
+            "A07:2025"
+          ],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.125,
+              "balanced_accuracy": 0.5,
+              "precision": 0.125,
+              "recall": 1.0,
+              "f1_score": 0.2222222222222222,
+              "macro_f1": 0.1111111111111111,
+              "specificity": 0.0,
+              "false_positive_rate": 1.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.9285714285714286,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1_score": 0.6666666666666666,
+              "macro_f1": 0.7948717948717949,
+              "specificity": 0.8571428571428571,
+              "false_positive_rate": 0.14285714285714285,
+              "mcc": 0.6546536707079772,
+              "confusion_matrix": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.9285714285714286,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1_score": 0.6666666666666666,
+              "macro_f1": 0.7948717948717949,
+              "specificity": 0.8571428571428571,
+              "false_positive_rate": 0.14285714285714285,
+              "mcc": 0.6546536707079772,
+              "confusion_matrix": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 8,
+          "category_only_pending": 8,
+          "recovered_ids": [
+            "JSV-2932bb2eec49895beee1",
+            "JSV-2c8b60d24cce2c3809d4",
+            "JSV-9caaa04916f0bd3839ff",
+            "JSV-a5e5813639fc8ec2af3b",
+            "JSV-cb77d80517e453181984",
+            "JSV-df267a41e4ecaa7c048f",
+            "JSV-e1ba2405b73dd459ee2f",
+            "JSV-f6033cfb224c0a958cb3"
+          ],
+          "api_predictions": {}
+        },
+        "controlled": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "verified_category_matches": [],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 0,
+          "category_only_pending": 0,
+          "recovered_ids": [],
+          "api_predictions": {}
+        }
+      },
+      "category_only_without_filters": {
+        "API2:2023": {
+          "threshold": 0.5,
+          "metrics": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1_score": 0.4,
+            "macro_f1": 0.4857142857142857,
+            "specificity": 0.6666666666666666,
+            "false_positive_rate": 0.3333333333333333,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "roc_auc": 0.4444444444444445,
+            "average_precision": 0.5555555555555556
+          }
+        },
+        "API3:2023": {
+          "threshold": 0.5,
+          "metrics": {
+            "samples": 2,
+            "support": 1,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "roc_auc": 1.0,
+            "average_precision": 1.0
+          }
+        }
+      },
+      "held_legacy_context": {
+        "binary": {
+          "samples": 8,
+          "support": 4,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "specificity": 1.0,
+          "false_positive_rate": 0.0,
+          "mcc": 0.0,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        "verified_category_matches": [],
+        "categories": {
+          "A01:2025": {
+            "samples": 8,
+            "support": 1,
+            "accuracy": 0.875,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.4666666666666667,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "A02:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A03:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A04:2025": {
+            "samples": 8,
+            "support": 1,
+            "accuracy": 0.875,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.4666666666666667,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "A05:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A06:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A07:2025": {
+            "samples": 8,
+            "support": 1,
+            "accuracy": 0.875,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.4666666666666667,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "A08:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A09:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "A10:2025": {
+            "samples": 8,
+            "support": 0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.5,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": null,
+            "confusion_matrix": [
+              [
+                8,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "API2:2023": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          },
+          "API3:2023": {
+            "samples": 2,
+            "support": 1,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "pending": 0,
+        "category_only_pending": 0,
+        "recovered_ids": [],
+        "api_predictions": {}
+      },
+      "demo": {
+        "gated": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.1",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 25,
+          "findings_categorized": 23,
+          "findings_pending_review": 23,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 3,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A01:2025": 4,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API1:2023": 4,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 8,
+            "tn": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.7272727272727273,
+            "f1": 0.8421052631578947,
+            "specificity": 1.0
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 0
+        },
+        "parallel": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.1",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 33,
+          "findings_categorized": 31,
+          "findings_pending_review": 31,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 4,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A01:2025": 10,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API1:2023": 8,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": true,
+              "expected_labels": [],
+              "observed_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "9ec67bda99bd3fb3c50da0b4"
+              ]
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [
+                "A06:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "70a7aec3cf2127cc619d0e75"
+              ]
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "79bf2dd8d893eb8e667882e3"
+              ]
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "bacc069c9432c0984c9b380a"
+              ]
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A01:2025",
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 11,
+            "tn": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9166666666666666,
+            "recall": 1.0,
+            "f1": 0.9565217391304348,
+            "specificity": 0.6666666666666666
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 8
+        },
+        "controlled": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.1",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 25,
+          "findings_categorized": 23,
+          "findings_pending_review": 23,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 3,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A01:2025": 4,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API1:2023": 4,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 8,
+            "tn": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.7272727272727273,
+            "f1": 0.8421052631578947,
+            "specificity": 1.0
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 0
+        }
+      }
+    },
+    "scoped_api3": {
+      "held": {
+        "gated": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "verified_category_matches": [],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 0,
+          "category_only_pending": 0,
+          "recovered_ids": [],
+          "api_predictions": {}
+        },
+        "parallel": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1_score": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 0.0,
+            "false_positive_rate": 1.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "verified_category_matches": [
+            "A01:2025",
+            "A04:2025",
+            "A07:2025"
+          ],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.125,
+              "balanced_accuracy": 0.5,
+              "precision": 0.125,
+              "recall": 1.0,
+              "f1_score": 0.2222222222222222,
+              "macro_f1": 0.1111111111111111,
+              "specificity": 0.0,
+              "false_positive_rate": 1.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.9285714285714286,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1_score": 0.6666666666666666,
+              "macro_f1": 0.7948717948717949,
+              "specificity": 0.8571428571428571,
+              "false_positive_rate": 0.14285714285714285,
+              "mcc": 0.6546536707079772,
+              "confusion_matrix": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.9285714285714286,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1_score": 0.6666666666666666,
+              "macro_f1": 0.7948717948717949,
+              "specificity": 0.8571428571428571,
+              "false_positive_rate": 0.14285714285714285,
+              "mcc": 0.6546536707079772,
+              "confusion_matrix": [
+                [
+                  6,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 8,
+          "category_only_pending": 8,
+          "recovered_ids": [
+            "JSV-2932bb2eec49895beee1",
+            "JSV-2c8b60d24cce2c3809d4",
+            "JSV-9caaa04916f0bd3839ff",
+            "JSV-a5e5813639fc8ec2af3b",
+            "JSV-cb77d80517e453181984",
+            "JSV-df267a41e4ecaa7c048f",
+            "JSV-e1ba2405b73dd459ee2f",
+            "JSV-f6033cfb224c0a958cb3"
+          ],
+          "api_predictions": {}
+        },
+        "controlled": {
+          "binary": {
+            "samples": 8,
+            "support": 4,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          },
+          "verified_category_matches": [],
+          "categories": {
+            "A01:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A02:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A03:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A04:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A05:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A06:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A07:2025": {
+              "samples": 8,
+              "support": 1,
+              "accuracy": 0.875,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.4666666666666667,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  7,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            },
+            "A08:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A09:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "A10:2025": {
+              "samples": 8,
+              "support": 0,
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.5,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": null,
+              "confusion_matrix": [
+                [
+                  8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "API2:2023": {
+              "samples": 6,
+              "support": 3,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            },
+            "API3:2023": {
+              "samples": 2,
+              "support": 1,
+              "accuracy": 0.5,
+              "balanced_accuracy": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "macro_f1": 0.3333333333333333,
+              "specificity": 1.0,
+              "false_positive_rate": 0.0,
+              "mcc": 0.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          },
+          "pending": 0,
+          "category_only_pending": 0,
+          "recovered_ids": [],
+          "api_predictions": {}
+        }
+      },
+      "category_only_without_filters": {
+        "API2:2023": {
+          "threshold": 0.5,
+          "metrics": {
+            "samples": 6,
+            "support": 3,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1_score": 0.4,
+            "macro_f1": 0.4857142857142857,
+            "specificity": 0.6666666666666666,
+            "false_positive_rate": 0.3333333333333333,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "roc_auc": 0.4444444444444445,
+            "average_precision": 0.5555555555555556
+          }
+        },
+        "API3:2023": {
+          "threshold": 0.13109324747868562,
+          "metrics": {
+            "samples": 2,
+            "support": 1,
+            "accuracy": 0.5,
+            "balanced_accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1_score": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "specificity": 0.0,
+            "false_positive_rate": 1.0,
+            "mcc": 0.0,
+            "confusion_matrix": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "roc_auc": 0.0,
+            "average_precision": 0.5
+          }
+        }
+      },
+      "held_legacy_context": null,
+      "demo": {
+        "gated": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.2-experimental",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 25,
+          "findings_categorized": 23,
+          "findings_pending_review": 23,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 3,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A01:2025": 4,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API3:2023": 9,
+              "API1:2023": 4,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": false,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 8,
+            "tn": 3,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.7272727272727273,
+            "f1": 0.8421052631578947,
+            "specificity": 1.0
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 0
+        },
+        "parallel": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.2-experimental",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 33,
+          "findings_categorized": 31,
+          "findings_pending_review": 31,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 4,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A01:2025": 10,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API3:2023": 13,
+              "API1:2023": 8,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": true,
+              "expected_labels": [],
+              "observed_labels": [
+                "A01:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "9ec67bda99bd3fb3c50da0b4"
+              ]
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [
+                "A06:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "70a7aec3cf2127cc619d0e75"
+              ]
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "A01:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "79bf2dd8d893eb8e667882e3"
+              ]
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "API3:2023"
+              ],
+              "finding_ids": [
+                "bacc069c9432c0984c9b380a"
+              ]
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A01:2025",
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API3:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 11,
+            "tn": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9166666666666666,
+            "recall": 1.0,
+            "f1": 0.9565217391304348,
+            "specificity": 0.6666666666666666
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 8
+        },
+        "controlled": {
+          "project_name": "proyecto-microservicios",
+          "model_version": "2.0.2-experimental",
+          "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+          "standards": [
+            "owasp2025",
+            "api2023"
+          ],
+          "microservice_count": 4,
+          "files_analyzed": 11,
+          "files_skipped": 0,
+          "total_findings": 29,
+          "findings_categorized": 27,
+          "findings_pending_review": 27,
+          "languages_not_supported": [
+            "java"
+          ],
+          "analysis_errors": [],
+          "summary_by_category": {
+            "owasp_top_10_2025": {
+              "A06:2025": 3,
+              "A02:2025": 5,
+              "A05:2025": 8,
+              "A10:2025": 1,
+              "A04:2025": 1,
+              "A08:2025": 1,
+              "A01:2025": 4,
+              "A07:2025": 1
+            },
+            "owasp_api_security_top_10_2023": {
+              "API8:2023": 4,
+              "API3:2023": 13,
+              "API1:2023": 4,
+              "API2:2023": 1
+            }
+          },
+          "services": [
+            {
+              "name": "api-gateway",
+              "path": "api-gateway",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "order-service",
+              "path": "order-service",
+              "languages": [
+                "python",
+                "requirements"
+              ],
+              "framework": "FastAPI, Python",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "product-service",
+              "path": "product-service",
+              "languages": [
+                "dockerfile",
+                "java",
+                "xml",
+                "yaml"
+              ],
+              "framework": "Docker, Maven",
+              "total_files": 3,
+              "role": "servicio"
+            },
+            {
+              "name": "user-service",
+              "path": "user-service",
+              "languages": [
+                "javascript",
+                "json"
+              ],
+              "framework": "Express, Node.js",
+              "total_files": 2,
+              "role": "servicio"
+            },
+            {
+              "name": "root-service",
+              "path": ".",
+              "languages": [
+                "yaml"
+              ],
+              "framework": "Docker Compose",
+              "total_files": 1,
+              "role": "orquestación"
+            }
+          ],
+          "evaluation": "manual_scoped_cases",
+          "cases": [
+            {
+              "case": "gateway-cors",
+              "file": "api-gateway/src/gateway.js",
+              "line": 7,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "eed24878c942003bb9dca125"
+              ]
+            },
+            {
+              "case": "gateway-health",
+              "file": "api-gateway/src/gateway.js",
+              "line": 20,
+              "expected_positive": false,
+              "flagged": true,
+              "expected_labels": [],
+              "observed_labels": [
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "9ec67bda99bd3fb3c50da0b4"
+              ]
+            },
+            {
+              "case": "users-credential-literal",
+              "file": "user-service/src/users.controller.js",
+              "line": 6,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "observed_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "correct_labels": [
+                "A07:2025",
+                "API2:2023"
+              ],
+              "finding_ids": [
+                "9461fa4b8243da8f4e65fefa"
+              ]
+            },
+            {
+              "case": "users-object-authorization",
+              "file": "user-service/src/users.controller.js",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "API1:2023"
+              ],
+              "finding_ids": [
+                "5a701c3fce1857889def53b4"
+              ]
+            },
+            {
+              "case": "users-dynamic-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 20,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A05:2025"
+              ],
+              "observed_labels": [
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "8d470e77fe5b2fcaa381f353"
+              ]
+            },
+            {
+              "case": "users-parameterized-query",
+              "file": "user-service/src/users.controller.js",
+              "line": 29,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-request-target",
+              "file": "order-service/app/main.py",
+              "line": 12,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API7:2023"
+              ],
+              "observed_labels": [
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "70a7aec3cf2127cc619d0e75"
+              ]
+            },
+            {
+              "case": "orders-object-authorization",
+              "file": "order-service/app/main.py",
+              "line": 19,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A01:2025",
+                "API1:2023"
+              ],
+              "observed_labels": [
+                "API3:2023"
+              ],
+              "correct_labels": [],
+              "finding_ids": [
+                "79bf2dd8d893eb8e667882e3"
+              ]
+            },
+            {
+              "case": "orders-diagnostic-response",
+              "file": "order-service/app/main.py",
+              "line": 32,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A10:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A10:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "af9906fb2bf8c28ea44630c3"
+              ]
+            },
+            {
+              "case": "orders-owner-filter",
+              "file": "order-service/app/main.py",
+              "line": 42,
+              "expected_positive": false,
+              "flagged": false,
+              "expected_labels": [],
+              "observed_labels": [],
+              "correct_labels": [],
+              "finding_ids": []
+            },
+            {
+              "case": "orders-weak-hash",
+              "file": "order-service/app/security.py",
+              "line": 9,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A04:2025"
+              ],
+              "observed_labels": [
+                "A04:2025"
+              ],
+              "correct_labels": [
+                "A04:2025"
+              ],
+              "finding_ids": [
+                "aae345a65f8240fbcdf8f56c"
+              ]
+            },
+            {
+              "case": "orders-deserialization",
+              "file": "order-service/app/security.py",
+              "line": 15,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025"
+              ],
+              "observed_labels": [
+                "A08:2025",
+                "API1:2023",
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "A08:2025"
+              ],
+              "finding_ids": [
+                "eb9cbced27513ba6479d40b5"
+              ]
+            },
+            {
+              "case": "orders-property-assignment",
+              "file": "order-service/app/security.py",
+              "line": 23,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A08:2025",
+                "API3:2023"
+              ],
+              "observed_labels": [
+                "API3:2023"
+              ],
+              "correct_labels": [
+                "API3:2023"
+              ],
+              "finding_ids": [
+                "bacc069c9432c0984c9b380a"
+              ]
+            },
+            {
+              "case": "products-cors",
+              "file": "product-service/src/application.yml",
+              "line": 10,
+              "expected_positive": true,
+              "flagged": true,
+              "expected_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "observed_labels": [
+                "A02:2025",
+                "API3:2023",
+                "API8:2023"
+              ],
+              "correct_labels": [
+                "A02:2025",
+                "API8:2023"
+              ],
+              "finding_ids": [
+                "190a869b8810851bf4472535"
+              ]
+            }
+          ],
+          "demonstrated_labels": [
+            "A02:2025",
+            "A04:2025",
+            "A07:2025",
+            "A08:2025",
+            "A10:2025",
+            "API1:2023",
+            "API2:2023",
+            "API3:2023",
+            "API8:2023"
+          ],
+          "metrics": {
+            "tp": 11,
+            "tn": 2,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9166666666666666,
+            "recall": 1.0,
+            "f1": 0.9565217391304348,
+            "specificity": 0.6666666666666666
+          },
+          "stages_at_reference_locations": {
+            "gateway-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "gateway-health": {},
+            "users-credential-literal": {
+              "API2:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "users-dynamic-query": {},
+            "users-parameterized-query": {},
+            "orders-request-target": {
+              "API7:2023": {
+                "category_only": false,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-object-authorization": {
+              "API1:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "orders-diagnostic-response": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            },
+            "orders-owner-filter": {},
+            "orders-weak-hash": {},
+            "orders-deserialization": {},
+            "orders-property-assignment": {
+              "API3:2023": {
+                "category_only": true,
+                "binary_only": false,
+                "after_binary": false,
+                "api_context": true
+              }
+            },
+            "products-cors": {
+              "API8:2023": {
+                "category_only": true,
+                "binary_only": true,
+                "after_binary": true,
+                "api_context": true
+              }
+            }
+          },
+          "category_only_pending": 4
+        }
+      }
+    }
+  }
+}

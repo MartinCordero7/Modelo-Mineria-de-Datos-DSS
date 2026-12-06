@@ -1,0 +1,298 @@
+{
+  "jsvul": {
+    "file": "js_vul_pairs_only.zip",
+    "sha256": "f83b2416978c64e648077b721003503ed10e63514a1d28c4f62bbeb77ff37d08",
+    "url": "https://zenodo.org/records/18195839/files/js_vul_pairs_only.zip?download=1",
+    "license": "CC BY 4.0 (compilación JsVul)"
+  },
+  "control_sources": {
+    "fastapi": {
+      "file": "fastapi-template.zip",
+      "sha256": "de51eb46c61171cfdfefe991a166b0565b174b674fb05beda6bfd697250f7e96",
+      "url": "https://codeload.github.com/fastapi/full-stack-fastapi-template/zip/a79cf1cd4c4b3884b24a9361844726736ae423fb",
+      "project": "fastapi/full-stack-fastapi-template",
+      "commit": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+      "framework": "FastAPI",
+      "language": "python",
+      "license": "MIT"
+    },
+    "nestjs": {
+      "file": "nestjs.zip",
+      "sha256": "87f65f06e132a642dfebdcdc4e936951b1b46b12054719f2ae65b50132781770",
+      "url": "https://codeload.github.com/nestjs/nest/zip/83d65dc57a82d81e640626e235bec280e2c791aa",
+      "project": "nestjs/nest",
+      "commit": "83d65dc57a82d81e640626e235bec280e2c791aa",
+      "framework": "NestJS",
+      "language": "typescript",
+      "license": "MIT"
+    }
+  },
+  "api_reviews": [
+    {
+      "cve": "CVE-2024-29194",
+      "project": "oneuptime/oneuptime",
+      "function_name": "checkReadPermission",
+      "category": "API1:2023",
+      "scope": "Permisos de lectura a nivel de modelo en la capa REST.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-29194"
+    },
+    {
+      "cve": "CVE-2024-56143",
+      "project": "strapi/strapi",
+      "function_name": "createContentTypeRepository",
+      "category": "API1:2023",
+      "scope": "Alcance de autorización por recurso en el servicio de documentos.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-56143"
+    },
+    {
+      "cve": "CVE-2024-0879",
+      "project": "mintplex-labs/vector-admin",
+      "function_name": "authenticationEndpoints",
+      "category": "API2:2023",
+      "scope": "El aviso documenta una falla de comprobación de identidad en el registro.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-0879"
+    },
+    {
+      "cve": "CVE-2023-38691",
+      "project": "matrix-org/matrix-appservice-bridge",
+      "function_name": "postExchangeOpenId",
+      "category": "API2:2023",
+      "scope": "El parche limita el intercambio de una identidad OpenID en una operación de aprovisionamiento.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-38691"
+    },
+    {
+      "cve": "CVE-2025-4144",
+      "project": "cloudflare/workers-oauth-provider",
+      "function_name": "handleAuthorizationCodeGrant",
+      "category": "API2:2023",
+      "scope": "El parche valida las condiciones de autenticación del flujo OAuth.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-4144"
+    },
+    {
+      "cve": "CVE-2025-54888",
+      "project": "fedify-dev/fedify",
+      "function_name": "handleInboxInternal",
+      "category": "API2:2023",
+      "scope": "El manejador de ActivityPub verifica la identidad asociada a la firma antes de procesarla.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-54888"
+    },
+    {
+      "cve": "CVE-2025-64717",
+      "project": "zitadel/zitadel",
+      "function_name": "processIDPCallback",
+      "category": "API2:2023",
+      "scope": "El aviso describe validación insuficiente del proveedor de identidad durante la autenticación federada.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-64717"
+    },
+    {
+      "cve": "CVE-2024-0404",
+      "project": "mintplex-labs/anything-llm",
+      "function_name": "inviteEndpoints",
+      "category": "API3:2023",
+      "scope": "El parche impide modificar una propiedad privilegiada durante la aceptación de invitaciones.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-0404"
+    },
+    {
+      "cve": "CVE-2024-10359",
+      "project": "danny-avila/librechat",
+      "function_name": "savePreset",
+      "category": "API3:2023",
+      "scope": "El aviso de asignación masiva identifica la propiedad de titularidad del objeto.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-10359"
+    },
+    {
+      "cve": "CVE-2025-64748",
+      "project": "directus/directus",
+      "function_name": "applySearch",
+      "category": "API3:2023",
+      "scope": "El aviso trata el acceso a propiedades ocultas a través de la búsqueda en la API.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-64748"
+    },
+    {
+      "cve": "CVE-2023-25576",
+      "project": "fastify/fastify-multipart",
+      "function_name": "fastifyMultipart",
+      "category": "API4:2023",
+      "scope": "El caso está limitado al consumo de recursos de solicitudes multipart.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-25576"
+    },
+    {
+      "cve": "CVE-2024-5208",
+      "project": "mintplex-labs/anything-llm",
+      "function_name": "workspaceEndpoints",
+      "category": "API4:2023",
+      "scope": "El aviso identifica consumo de recursos al procesar una carga de archivos del API.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-5208"
+    },
+    {
+      "cve": "CVE-2025-24033",
+      "project": "fastify/fastify-multipart",
+      "function_name": "fastifyMultipart",
+      "category": "API4:2023",
+      "scope": "El aviso identifica consumo de memoria en la carga multipart.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-24033"
+    },
+    {
+      "cve": "CVE-2025-59139",
+      "project": "honojs/hono",
+      "function_name": "bodyLimit",
+      "category": "API4:2023",
+      "scope": "El componente aplica límites al tamaño del cuerpo de las solicitudes.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-59139"
+    },
+    {
+      "cve": "CVE-2025-7106",
+      "project": "danny-avila/librechat",
+      "function_name": "checkAccess",
+      "category": "API5:2023",
+      "scope": "El aviso describe autorización incompleta para ejecutar la operación de creación.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-7106"
+    },
+    {
+      "cve": "CVE-2024-32964",
+      "project": "lobehub/lobe-chat",
+      "function_name": "POST",
+      "category": "API7:2023",
+      "scope": "El aviso documenta solicitudes salientes de una ruta proxy.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-32964"
+    },
+    {
+      "cve": "CVE-2024-41813",
+      "project": "tempoworks/txtdot",
+      "function_name": "proxyRoute",
+      "category": "API7:2023",
+      "scope": "El contexto corresponde a una operación de proxy HTTP identificada en el caso.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-41813"
+    },
+    {
+      "cve": "CVE-2025-57818",
+      "project": "firecrawl/firecrawl",
+      "function_name": "callWebhook",
+      "category": "API7:2023",
+      "scope": "El aviso documenta el alcance de destinos salientes del webhook API.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2025-57818"
+    }
+  ],
+  "controls": [
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/deps.py",
+      "selector": [
+        52,
+        57
+      ],
+      "scope": "API5:2023",
+      "reason": "Comprobación explícita del rol antes de la operación privilegiada."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/items.py",
+      "selector": "read_item",
+      "scope": "API1:2023",
+      "reason": "Consulta de objeto con comprobación de titularidad."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/items.py",
+      "selector": "read_items",
+      "scope": "API1:2023",
+      "reason": "Filtrado de colección por el usuario autenticado."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/items.py",
+      "selector": "create_item",
+      "scope": "API3:2023",
+      "reason": "El titular se fija desde el usuario autenticado en vez de tomarlo del objeto recibido."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/items.py",
+      "selector": "update_item",
+      "scope": "API1:2023",
+      "reason": "La ruta comprueba la titularidad antes de modificar el objeto."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/items.py",
+      "selector": "delete_item",
+      "scope": "API1:2023",
+      "reason": "La operación se limita al titular o superusuario."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/users.py",
+      "selector": "update_user_me",
+      "scope": "API3:2023",
+      "reason": "La ruta de edición propia está tipada mediante un DTO con propiedades delimitadas."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/api/routes/users.py",
+      "selector": "read_user_me",
+      "scope": "API3:2023",
+      "reason": "El modelo de respuesta pública delimita las propiedades serializadas."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/models.py",
+      "selector": "UserUpdateMe",
+      "scope": "API3:2023",
+      "reason": "El DTO de autocambios permite un conjunto explícito de campos."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/core/security.py",
+      "selector": "create_access_token",
+      "scope": "API2:2023",
+      "reason": "El token firmado incorpora un vencimiento."
+    },
+    {
+      "source": "fastapi",
+      "file": "backend/app/core/security.py",
+      "selector": "verify_password",
+      "scope": "API2:2023",
+      "reason": "Verificación basada en el hash almacenado."
+    },
+    {
+      "source": "nestjs",
+      "file": "sample/19-auth-jwt/src/auth/auth.guard.ts",
+      "selector": [
+        20,
+        46
+      ],
+      "scope": "API2:2023",
+      "reason": "El guard exige y verifica el token. La procedencia de la clave del ejemplo queda fuera de este alcance."
+    },
+    {
+      "source": "nestjs",
+      "file": "sample/01-cats-app/src/common/guards/roles.guard.ts",
+      "selector": [
+        9,
+        20
+      ],
+      "scope": "API5:2023",
+      "reason": "El guard contrasta los roles declarados con los del usuario."
+    },
+    {
+      "source": "nestjs",
+      "file": "sample/01-cats-app/src/common/pipes/validation.pipe.ts",
+      "selector": [
+        13,
+        24
+      ],
+      "scope": "API3:2023",
+      "reason": "El pipe valida la forma declarada. Esta unidad no acredita una política de autorización de propiedades."
+    },
+    {
+      "source": "nestjs",
+      "file": "sample/01-cats-app/src/cats/dto/create-cat.dto.ts",
+      "selector": [
+        3,
+        12
+      ],
+      "scope": "API3:2023",
+      "reason": "El DTO declara campos y tipos esperados. La aplicación de una política de autorización queda fuera del alcance."
+    }
+  ]
+}

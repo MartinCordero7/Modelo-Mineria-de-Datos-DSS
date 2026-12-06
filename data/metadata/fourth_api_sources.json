@@ -1,0 +1,60 @@
+{
+  "category": "API7:2023",
+  "development_annotations": [
+    {
+      "id": "JSV-19bfbfd702e0b2fd16e5",
+      "reference": "https://github.com/getsentry/sentry-javascript/security/advisories/GHSA-2rmr-xw8m-22q9",
+      "scope": "Restricción del destino en la generación de las rutas del túnel del SDK."
+    },
+    {
+      "id": "JSV-dcc9ce2f11a880e78110",
+      "reference": "https://github.com/ChatGPTNextWeb/NextChat/security/advisories/GHSA-gph5-rx77-3pjg",
+      "scope": "Validación del destino solicitado al proxy WebDAV."
+    }
+  ],
+  "development_control": {
+    "id": "SAFE-PY-0416",
+    "scope": "Control de protocolo y lista de dominios en el destino inicial. La anotación se limita a este alcance."
+  },
+  "pairs": {
+    "development": {
+      "project": "advplyr/audiobookshelf",
+      "path": "server/Auth.js",
+      "function_name": "initAuthRoutes",
+      "cve": "CVE-2023-51665",
+      "ghsa": "GHSA-gjgj-98v3-47pg",
+      "reference": "https://github.com/advplyr/audiobookshelf/security/advisories/GHSA-gjgj-98v3-47pg",
+      "scope": "Control del destino de las solicitudes en las rutas de autenticación.",
+      "before": {
+        "file": "audiobookshelf-before.js",
+        "revision": "43367142481598abc37a3f0492fedc872c215b04",
+        "sha256": "5745fcb3ca983b577460041a5cc5a5135092b5c3dd0605e31eca4b256900760b"
+      },
+      "after": {
+        "file": "audiobookshelf-after.js",
+        "revision": "728496010cbfcee5b7b54001c9f79e02ede30d82",
+        "sha256": "ba6076fbc8089665586b3db6e77e04c3d03eb094e99998b0e4c863f27d287876"
+      }
+    },
+    "holdout": {
+      "project": "gitroomhq/postiz-app",
+      "path": "apps/frontend/src/middleware.ts",
+      "function_name": "middleware",
+      "cve": "CVE-2025-53641",
+      "ghsa": "GHSA-48c8-25jq-m55f",
+      "reference": "https://github.com/gitroomhq/postiz-app/security/advisories/GHSA-48c8-25jq-m55f",
+      "scope": "El aviso describe solicitudes salientes no autorizadas del servidor a partir del procesamiento de cabeceras en el middleware.",
+      "expected_labels_by_revision": {"before": ["API7:2023"], "after": []},
+      "before": {
+        "file": "postiz-before.ts",
+        "revision": "c9b2359085487c793c74f0a150b20845b2cb36af",
+        "sha256": "46ea7cb278c0fac7d878f593cbfe84a73b1b5ac655d244ec0447d0bbeff01f8f"
+      },
+      "after": {
+        "file": "postiz-after.ts",
+        "revision": "65eca0e2f22155b43c78724ca43617ee52e42753",
+        "sha256": "b29689a3d4a17c2c391395d8b30f4445ba31128d423292ed1d2f85c2647cc029"
+      }
+    }
+  }
+}

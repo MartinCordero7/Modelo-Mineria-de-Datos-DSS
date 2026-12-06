@@ -1,5 +1,33 @@
 # Informe final de mejoras de VULNMINER
 
+## Representatividad del entrenamiento
+
+La ampliación incorporó 28 fragmentos de 14 proyectos revisados y 13 grupos. Once pares se destinaron a desarrollo y tres a una reserva fijada por proyecto. La combinación redujo del 57,68 % al 55,68 % el peso descriptivo del grupo dominante en desarrollo. La AUC media aumentó de 0,573 a 0,577 y la AUC del subconjunto nuevo bajó de 0,570 a 0,529. En la reserva, la combinación obtuvo exactitud balanceada 0,500 y quedó experimental. API4 tampoco se corroboró en el análisis integrado. El sistema activo conserva su corpus, cinco categorías web y tres API. [Datos](DATASET.md#ampliación-experimental-de-representatividad) · [Comparación](MODEL_EVALUATION.md#representatividad-del-corpus).
+
+## Cuarta categoría API
+
+Se comparó la viabilidad de API3, API4, API5, API7 y API10. El experimento eligió API7 y ajustó una sola salida supervisada con validación agrupada. Se añadió un par de Audiobookshelf al ajuste experimental y se reconoció el contexto HTTP de middleware Next.js con evidencia de archivo, import y export. La evaluación independiente sobre Postiz produjo un verdadero negativo y un falso negativo tanto para el modelo activo como para el candidato. El candidato se conserva localmente como experimental. Se mantiene la cobertura activa de cinco categorías web y tres API y RF05 queda parcialmente cumplido. [Selección y métricas](MODEL_EVALUATION.md#cuarta-categoría-api-experimento-api7) · [Evidencia OWASP](OWASP_COVERAGE.md).
+
+## Diagnóstico y experimento 2.0.2
+
+Se verificó el solapamiento de las puntuaciones, se compararon representaciones mediante ablación y se incorporó un ajuste experimental con contraste de pares. Una revisión por alcance incorporó dos anotaciones OWASP sobre ejemplos ya presentes en entrenamiento. La separación de las etapas de inferencia identificó el filtro de contexto en el caso demo API2 y la puerta binaria en el caso demo API3 del candidato.
+
+La validación de 97 fragmentos y la reserva complementaria de 154 fragmentos favorecieron al modelo activo en exactitud balanceada. El candidato conserva cinco categorías web en la regresión anotada y acredita una API. Sigue experimental. 2.0.1 continúa activo con cinco categorías web y dos API demostradas. El corpus 706 / 265 se conserva.
+
+Se añadieron los experimentos `training/diagnose_model.py`, `training/experiment_model.py` y `training/assess_candidate.py`, el extractor AST experimental, registros de evidencia, seis pruebas y salidas actualizadas de Modify, Model y Assess. Se verificaron **43 pruebas y 93 % de cobertura**. [Métricas y reproducción](MODEL_EVALUATION.md) · [Cobertura OWASP](OWASP_COVERAGE.md).
+
+## Actualización incremental 2.0.1
+
+**Corpus y aislamiento.** El corpus pasó de **522 a 706 filas**, de **158 a 265 negativos**, de 72 a 155 repositorios externos y de 75 a 145 grupos. Se apartó la prueba histórica de 61 filas y se reservaron 94 fragmentos de proyectos y grupos nuevos. Se preservó el componente de 353 filas con el diagnóstico de que el cierre transitivo persiste al exigir similitud ordenada. [Corpus](DATASET.md) · [Independencia](DATA_LEAKAGE_ANALYSIS.md).
+
+**Modelo.** Se compararon Dummy, Logistic Regression, Random Forest y Linear SVM. El candidato activo usa SVM binario con umbral **0,465148** y SVM multietiqueta. En los mismos 94 casos redujo la tasa de falsos positivos del 100 % al 12,77 % respecto de 2.0.0 congelado, a costa de reducir el recall de 100 % a 6,38 %. La exactitud balanceada pasó de 0,500 a 0,468 y MCC de 0,000 a −0,108. La corrección **no alcanzó el equilibrio ni la discriminación orientativos**. La prueba permaneció fuera de la selección y el umbral se conservó tras medirla. [Comparación completa](MODEL_EVALUATION.md).
+
+**CLI, cobertura y artefactos.** Se ejecutó el wheel 2.0.1 desde dos raíces externas. NestJS produjo 61 candidatos frente a 135 y se corrigió la extracción redundante de decoradores de relación. La fixture anotada corrobora cinco categorías web y dos API. Se incorporaron casos de API2 y API3 y se entrenaron sus salidas, con fallos en los positivos reservados. La meta de cuatro categorías API sigue pendiente. Se ejecutaron los cinco notebooks actualizados y pasaron 37 pruebas con 93 % de cobertura sobre el paquete. [Validación externa](EXTERNAL_VALIDATION.md) · [Cobertura OWASP](OWASP_COVERAGE.md).
+
+**Archivos centrales.** Se modificaron `training/train_models.py`, `training/prepare_dataset.py`, `src/vulnminer/ml/pipeline.py` y `src/vulnminer/analyzers/js_analyzer.py`. Se añadieron `training/revise_dataset.py`, el registro de nuevas fuentes, la evaluación histórica separada y pruebas focalizadas. Se actualizaron los modelos empaquetados, notebooks, hashes, documentación y reportes locales. El dataset completo y las fuentes de terceros quedan disponibles bajo `data/local/` con instrucciones para reconstruirlos.
+
+## Informe histórico 2.0.0
+
 ## Resumen ejecutivo
 
 VULNMINER quedó instalado y probado desde un wheel en dos raíces externas. El corpus ampliado contiene **522 registros válidos**, incluidos **158 negativos de referencia**, separados por grupos estructurales, pares, repositorios externos y avisos. Los cinco cuadernos SEMMA se ejecutaron con los resultados del corpus y los artefactos actuales. Random Forest binario y Linear SVM multietiqueta operan como núcleo del análisis.

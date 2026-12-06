@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.0.1",
   "missing": "En CSV se representa por campo vacío. Los campos de etiqueta se excluyen de X.",
   "fields": {
     "id": {
@@ -84,7 +84,7 @@
     },
     "advisory_id": {
       "type": "string",
-      "description": "CVE de referencia cuando consta."
+      "description": "Avisos CVE y GHSA conocidos separados por barra vertical. Los alias compartidos se mantienen en el mismo grupo."
     },
     "code_sha256": {
       "type": "string",
@@ -97,6 +97,30 @@
     "similarity_group": {
       "type": "string",
       "description": "Componente unido al agrupar similitud, pares, proyectos o avisos."
+    },
+    "source_record": {
+      "type": "string",
+      "description": "Identificador nativo del registro JsVul en el JSONL."
+    },
+    "source_partition": {
+      "type": "string",
+      "description": "Partición original del benchmark, o legacy para las filas de 2.0.0."
+    },
+    "previous_group": {
+      "type": "string",
+      "description": "Componente congelado de 2.0.0 para conservar sus restricciones."
+    },
+    "negative_scope": {
+      "type": "string",
+      "description": "Control comprobado en el fragmento o aviso específico corregido."
+    },
+    "review_scope": {
+      "type": "string",
+      "description": "Descripción contextual del caso API revisado."
+    },
+    "review_ref": {
+      "type": "string",
+      "description": "Referencias de los avisos revisados, separadas con barra vertical."
     }
   }
 }

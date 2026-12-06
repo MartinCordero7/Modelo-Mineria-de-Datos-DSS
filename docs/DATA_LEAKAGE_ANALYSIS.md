@@ -1,5 +1,29 @@
 # Independencia de las particiones
 
+## Reservas del candidato 2.0.2
+
+El ajuste usa las 515 filas de entrenamiento 2.0.1 y cuatro pliegues agrupados. Cada preprocesador se ajusta dentro de su pliegue y el contraste usa solo pares completos del ajuste. La validación de 97 filas sirve como comprobación de desarrollo. Las pruebas históricas de 61 y 94 filas se utilizaron únicamente como exclusiones de aislamiento.
+
+La primera reserva contiene dos pares JavaScript de `val` de JsVul que la regla de idioma de 2.0.1 había omitido. Al constatar su tamaño se amplió la evaluación mediante un lote adicional de 77 pares de `train` de JsVul igualmente omitidos. Se aplicó el mismo candidato congelado. El registro complementario conserva el vínculo al mismo hash y la decisión de promoción.
+
+Ambas reservas excluyen componentes conectados por similitud, ID, hash exacto, firma estructural, grupo, par, proyecto y alias de avisos respecto de los corpus históricos. La reserva complementaria aplica esos mismos controles frente a la primera. Todas las intersecciones reportadas fueron cero. El corpus de 706 filas y el grupo de 353 permanecen intactos. [Primera reserva](../data/metadata/model_assessment_v2_0_2.json) · [Reserva complementaria](../data/metadata/model_supplemental_v2_0_2.json).
+
+## Verificación incremental 2.0.1
+
+Se reprodujo el componente máximo de 353 registros del corpus base. Los enlaces exactos, las firmas estructurales, los repositorios, los pares y los avisos por sí solos dan un componente máximo de 156. Al incorporar las aristas de similitud aproximada, el máximo llega a 353. Exigir además coincidencia ordenada de tokens en las aristas largas mantuvo el máximo de 353 y los 75 grupos. Ese diagnóstico confirma el efecto del cierre transitivo. Se conservó el grupo y se añadió ponderación por grupo solo como alternativa de entrenamiento.
+
+La nueva preparación conserva los grupos anteriores y agrupa también los alias CVE y GHSA compartidos. Las 61 filas de la prueba 2.0.0 se apartaron. La prueba 2.0.1 solo incluye pares de la partición cronológica de prueba de JsVul cuyos proyectos y grupos quedaron fuera de desarrollo. Las variantes y los umbrales se eligieron con entrenamiento y validación. El modelo 2.0.0 congelado se aplicó después a la misma prueba nueva para comparar sin cambiar la población evaluada.
+
+| Partición | Filas | Negativos | Grupos |
+| --- | ---: | ---: | ---: |
+| train | 515 | 172 | 76 |
+| val | 97 | 46 | 38 |
+| test | 94 | 47 | 31 |
+
+Se verificó intersección cero por ID, código, firma estructural, grupo, par, repositorio y aviso. El corpus retiene 145 grupos. La proporción de validación se buscó solo en desarrollo. La cantidad de prueba resulta de los pares elegibles del corte cronológico y de los controles de aislamiento. [Auditoría activa](../data/metadata/sample_extended_audit.json) · [Prueba histórica](../data/metadata/assessment_v2_0_0.json).
+
+## Protocolo base 2.0.0
+
 En la línea base, 72 de las 205 filas de prueba coincidían exactamente con entrenamiento y 197 compartían su firma estructural según el método de auditoría. El F1 histórico de 1,00 no es directamente comparable con el nuevo experimento. [Auditoría inicial](AUDITORIA_INICIAL.md).
 
 ## Limpieza y agrupamiento

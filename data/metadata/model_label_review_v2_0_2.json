@@ -1,0 +1,37 @@
+{
+  "scope": "Revisión de anotaciones y de la unidad de análisis. Los CSV y las etiquetas binarias de 2.0.1 se conservan.",
+  "selection": "Dos observaciones por fuente, clase y pertenencia al grupo dominante, ordenadas por el hash del fragmento. Revisión dirigida de los controles API y de la atribución API1 discutida en 2.0.1.",
+  "stratified_ids": [
+    "ZEN-javascript-17434-before", "JSV-c3475114e80d584040d4", "ZEN-javascript-17383-before",
+    "JSV-c98ec903f366dd6578d2", "ZEN-javascript-6917-after", "JSV-2fa7e51b206b33b97bbb",
+    "ZEN-javascript-6987-after", "VULN-PY-0001", "JSV-85c0c215ea27e1e1b0d8",
+    "ZEN-python-4901-before", "ZEN-python-5747-after", "ZEN-python-1308-before",
+    "VULN-TS-0691", "SAFE-CFG-0532", "ZEN-javascript-1675-after",
+    "CONTROL-fastapi-04", "CONTROL-fastapi-09", "SAFE-TS-0621"
+  ],
+  "observations": [
+    {"scope": "Pares de parches públicos", "finding": "La referencia negativa corresponde al aviso indicado. Compartir proyecto y aviso no equivale a ser una revisión general de seguridad. Los ejemplos del grupo dominante tienen gran asociación de fuente y familia."},
+    {"scope": "Controles FastAPI y NestJS", "finding": "Las comprobaciones de identidad, titularidad o selección explícita de propiedades constituyen evidencia con alcance. La declaración de un DTO o la validación del tipo por sí sola no acreditan autorización por propiedad."},
+    {"scope": "Etiquetas OWASP API ausentes", "finding": "En el aprendizaje supervisado experimental por categoría, una etiqueta ausente permanece desconocida salvo si existe un parche enlazado y revisado o un control con alcance explícito."},
+    {"scope": "OneUptime", "finding": "La ficha describe elevación de rol. Se excluye la anotación API1 del experimento con etiquetas revisadas. El binario y los resultados históricos permanecen intactos.", "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-29194"},
+    {"scope": "Strapi", "finding": "El mantenedor describe acceso a campos privados. Esa evidencia corresponde a propiedades del objeto. La corrección conceptual se registra sin reutilizar un caso histórico para ajuste o selección.", "reference": "https://strapi.io/blog/security-disclosure-of-vulnerabilities-cve-october-2025"}
+  ],
+  "omit_from_scoped_api": [
+    "JSV-c4ca380de8ca31f1ded6", "CONTROL-fastapi-09", "CONTROL-nestjs-14", "CONTROL-nestjs-15"
+  ],
+  "development_api_annotations": [
+    {
+      "id": "JSV-094384945c3779dd9a29",
+      "label": "API3:2023",
+      "reference": "https://github.com/advisories/GHSA-6mhr-52mv-6v6f",
+      "scope": "El aviso de Keystone afecta el control de acceso de una propiedad multiselect en GraphQL."
+    },
+    {
+      "id": "JSV-28875153a4e6ad0424e8",
+      "label": "API2:2023",
+      "reference": "https://github.com/advisories/GHSA-xv97-c62v-4587",
+      "scope": "El aviso de NextAuth afecta la verificación de la identidad por correo en el flujo de autenticación."
+    }
+  ],
+  "redistribution": "Se registran identificadores y observaciones, sin redistribuir fragmentos de terceros."
+}

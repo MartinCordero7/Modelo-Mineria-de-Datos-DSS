@@ -80,6 +80,8 @@ class CodeFindingUnit:
         self.file_type = file_type
         self.cwe_hint = cwe_hint
         self.api_context = api_context
+        self.authentication_route_lines: tuple[int, ...] = ()
+        self.next_middleware_context = False
         # Ruta relativa a la raíz del proyecto analizado (la asigna la CLI)
         self.display_path: Optional[str] = None
 

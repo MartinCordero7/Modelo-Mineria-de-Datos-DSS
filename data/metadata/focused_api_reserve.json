@@ -1,0 +1,37 @@
+{
+  "selection": "Pares de JsVul omitidos en los experimentos anteriores, con aviso público revisado para API2 o API3. Se aplican los mismos controles de aislamiento; se conserva el fragmento de archivo sin ejecutar código.",
+  "cases": [
+    {
+      "project": "mandatoryprogrammer/xsshunter-express",
+      "cve": "CVE-2021-41317",
+      "function_name": "set_up_api_server",
+      "category": "API2:2023",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-41317",
+      "scope": "Aplicación de los requisitos de autenticación en rutas de un servidor Express."
+    },
+    {
+      "project": "node-saml/passport-saml",
+      "cve": "CVE-2022-39299",
+      "function_name": "validatePostResponseAsync",
+      "category": "API2:2023",
+      "reference": "https://github.com/advisories/GHSA-m974-647v-whv7",
+      "scope": "Validación de la firma en una respuesta de autenticación."
+    },
+    {
+      "project": "fastify/fastify-secure-session",
+      "cve": "CVE-2024-31999",
+      "function_name": "data",
+      "category": "API2:2023",
+      "reference": "https://github.com/advisories/GHSA-9wwp-q7wq-jx35",
+      "scope": "Alcance limitado a la corrección de una sesión destruida."
+    },
+    {
+      "project": "cveproject/cve-services",
+      "cve": "CVE-2021-46561",
+      "function_name": "updateUser",
+      "category": "API3:2023",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-46561",
+      "scope": "Autorización para cambiar la propiedad de organización de una cuenta en la API."
+    }
+  ]
+}

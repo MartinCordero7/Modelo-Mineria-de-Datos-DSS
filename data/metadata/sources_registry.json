@@ -12,7 +12,8 @@
         "yaml",
         "dockerfile"
       ],
-      "retained": 57
+      "retained_v2_0_0": 57,
+      "retained_v2_0_1": 42
     },
     {
       "source_id": "ZENODO-13870382",
@@ -30,7 +31,35 @@
         "python",
         "javascript"
       ],
-      "retained": 465
+      "retained_v2_0_0": 465,
+      "retained_v2_0_1": 419
+    },
+    {
+      "source_id": "JSVUL-18195839",
+      "reference": "https://doi.org/10.5281/zenodo.18195839",
+      "example_type": "public_patch_pair",
+      "license": "CC BY 4.0 (compilación)",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "retained_v2_0_1": 230,
+      "use": "Cuerpos antes y después, con archivos, avisos y revisiones. Código de terceros conservado localmente."
+    },
+    {
+      "source_id": "CONTROLES-API-REVISADOS",
+      "references": [
+        "https://github.com/fastapi/full-stack-fastapi-template",
+        "https://github.com/nestjs/nest"
+      ],
+      "example_type": "reviewed_control",
+      "license": "MIT",
+      "languages": [
+        "python",
+        "typescript"
+      ],
+      "retained_v2_0_1": 15,
+      "use": "Controles revisados por fragmento. Los selectores, revisiones y alcances figuran en dataset_additions_v2_0_1.json."
     }
   ]
 }
