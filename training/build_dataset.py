@@ -674,6 +674,195 @@ def generate_records():
         })
         rec_id += 1
 
+    # =========================================================================
+    # 13. HARD NEGATIVES MULTI-LENGUAJE Y SOPORTE TYPESCRIPT / NESTJS
+    #     Mitiga falsos positivos por interferencia entre lenguajes y boilerplate
+    # =========================================================================
+    entities = ["Product", "Category", "Order", "Customer", "Invoice", "Inventory"]
+    services = ["AppService", "ProductService", "CategoryService", "OrderService", "AuthService"]
+
+    # 13.1 TypeScript / NestJS Seguro (Constructores, Controladores, Guards, ORM)
+    for i in range(45):
+        ent = entities[i % len(entities)]
+        ent_low = ent.lower()
+        svc = services[i % len(services)]
+        proj = f"nestjs_clean_arch_p{i % 4 + 1}"
+        variant = i % 5
+        if variant == 0:
+            snippet = f"constructor(private readonly {ent_low}Service: {svc}) {{}}"
+        elif variant == 1:
+            snippet = (
+                f"constructor(\n  @InjectRepository({ent})\n"
+                f"  private readonly {ent_low}Repository: Repository<{ent}>,\n) {{}}"
+            )
+        elif variant == 2:
+            snippet = (
+                f"@Get(':id')\n"
+                f"findOne(@Param('id', ParseIntPipe) id: number): Promise<{ent} | null> {{\n"
+                f"  return this.{ent_low}Service.findOne(id);\n}}"
+            )
+        elif variant == 3:
+            snippet = (
+                f"export enum Role{i} {{\n  CLIENT = 'cliente',\n  OPERATOR = 'operador',\n}}\n"
+                f"export const Roles = (...roles: Role{i}[]) => SetMetadata('roles', roles);"
+            )
+        else:
+            snippet = (
+                f"@UseGuards(JwtAuthGuard, RolesGuard)\n@Get()\n"
+                f"findAll(): Promise<{ent}[]> {{\n"
+                f"  return this.{ent_low}Repository.find();\n}}"
+            )
+
+        records.append({
+            "id": f"SAFE-TS-{rec_id:04d}",
+            "code_snippet": snippet,
+            "language": "typescript",
+            "source": "ESPE-NESTJS-BENCHMARK",
+            "project_id": proj,
+            "vulnerability_type": "Safe Code (NestJS TypeScript Boilerplate & ORM)",
+            "is_vulnerable": 0,
+            "cwe_id": "None",
+            "owasp_web": "None",
+            "owasp_api": "None",
+            "file_type": "source_code"
+        })
+        rec_id += 1
+
+    # 13.2 TypeScript / NestJS Seguro (Auth Strategy, Guards, DTOs)
+    for i in range(25):
+        ent = entities[i % len(entities)]
+        ent_low = ent.lower()
+        proj = f"nestjs_auth_safe_p{i % 3 + 1}"
+        if i % 3 == 0:
+            snippet = (
+                f"@Injectable()\nexport class JwtAuthGuard extends AuthGuard('jwt') {{}}\n"
+                f"async validate(payload: JwtPayload) {{\n"
+                f"  return {{ id: payload.sub, email: payload.email, role: payload.role }};\n}}"
+            )
+        elif i % 3 == 1:
+            snippet = (
+                f"async remove(id: string): Promise<void> {{\n"
+                f"  const item = await this.findOne(id);\n"
+                f"  await this.{ent_low}Repository.remove(item);\n}}"
+            )
+        else:
+            snippet = f"@Get()\ngetHello(): string {{\n  return this.appService.getHello();\n}}"
+
+        records.append({
+            "id": f"SAFE-TS-{rec_id:04d}",
+            "code_snippet": snippet,
+            "language": "typescript",
+            "source": "ESPE-NESTJS-BENCHMARK",
+            "project_id": proj,
+            "vulnerability_type": "Safe Code (NestJS Guards & Service Methods)",
+            "is_vulnerable": 0,
+            "cwe_id": "None",
+            "owasp_web": "None",
+            "owasp_api": "None",
+            "file_type": "source_code"
+        })
+        rec_id += 1
+
+    # 13.3 TypeScript / NestJS Vulnerable (Pares contrafactuales reales)
+    for i in range(36):
+        ent = entities[i % len(entities)]
+        ent_low = ent.lower()
+        v_type = i % 3
+        proj_idx = (i // 3) % 4 + 1
+        if v_type == 0:
+            proj = f"nestjs_vuln_sqli_p{proj_idx}"
+            snippet = (
+                f"async searchRaw(term: string): Promise<{ent}[]> {{\n"
+                f"  return this.{ent_low}Repository.query(`SELECT * FROM {ent_low} WHERE name = '${{term}}'`);\n}}"
+            )
+            cwe, o_web, o_api = "CWE-89", "A05:2025", "None"
+            v_name = "NestJS TypeORM Raw Query SQL Injection"
+        elif v_type == 1:
+            proj = f"nestjs_vuln_ssrf_p{proj_idx}"
+            snippet = (
+                f"async fetchWebhook(dto: WebhookDto) {{\n"
+                f"  const res = await firstValueFrom(this.httpService.get(dto.url));\n"
+                f"  return res.data;\n}}"
+            )
+            cwe, o_web, o_api = "CWE-918", "A01:2025", "API7:2023"
+            v_name = "NestJS Unvalidated HttpService SSRF"
+        else:
+            proj = f"nestjs_vuln_jwt_p{proj_idx}"
+            snippet = (
+                f"JwtModule.register({{\n"
+                f"  secret: 'nestjs_hardcoded_jwt_secret_key_999',\n"
+                f"  signOptions: {{ expiresIn: '24h' }},\n}})"
+            )
+            cwe, o_web, o_api = "CWE-798", "A07:2025", "API2:2023"
+            v_name = "NestJS Hardcoded JWT Secret"
+
+        records.append({
+            "id": f"VULN-TS-{rec_id:04d}",
+            "code_snippet": snippet,
+            "language": "typescript",
+            "source": "ESPE-NESTJS-BENCHMARK",
+            "project_id": proj,
+            "vulnerability_type": v_name,
+            "is_vulnerable": 1,
+            "cwe_id": cwe,
+            "owasp_web": o_web,
+            "owasp_api": o_api,
+            "file_type": "source_code"
+        })
+        rec_id += 1
+
+    # 13.4 Python & JavaScript Hard Negatives (Código utilitario/healthcheck limpio sin comentarios)
+    for i in range(24):
+        proj = f"js_boilerplate_safe_p{i % 3 + 1}"
+        if i % 2 == 0:
+            snippet = (
+                f"app.get('/health', (req, res) => {{\n"
+                f"    res.status(200).json({{ status: 'UP', service: 'gateway-{i}' }});\n}});"
+            )
+        else:
+            snippet = (
+                f"function formatCurrency(amount, currency = 'USD') {{\n"
+                f"    return `${{currency}} ${{Number(amount).toFixed(2)}}`;\n}}"
+            )
+        records.append({
+            "id": f"SAFE-JS-{rec_id:04d}",
+            "code_snippet": snippet,
+            "language": "javascript",
+            "source": "ESPE-HARD-NEGATIVES",
+            "project_id": proj,
+            "vulnerability_type": "Safe Code (Express Healthcheck & Helpers)",
+            "is_vulnerable": 0,
+            "cwe_id": "None",
+            "owasp_web": "None",
+            "owasp_api": "None",
+            "file_type": "source_code"
+        })
+        rec_id += 1
+
+    for i in range(24):
+        proj = f"py_boilerplate_safe_p{i % 3 + 1}"
+        if i % 2 == 0:
+            snippet = (
+                f"@app.get('/health')\ndef health_check_{i}():\n"
+                f"    return {{'status': 'healthy', 'version': '1.0.{i}'}}"
+            )
+        else:
+            snippet = f"def compute_total_{i}(subtotal: float, tax: float) -> float:\n    return round(subtotal * (1.0 + tax), 2)"
+        records.append({
+            "id": f"SAFE-PY-{rec_id:04d}",
+            "code_snippet": snippet,
+            "language": "python",
+            "source": "ESPE-HARD-NEGATIVES",
+            "project_id": proj,
+            "vulnerability_type": "Safe Code (FastAPI Healthcheck & Pure Functions)",
+            "is_vulnerable": 0,
+            "cwe_id": "None",
+            "owasp_web": "None",
+            "owasp_api": "None",
+            "file_type": "source_code"
+        })
+        rec_id += 1
+
     # Conversión a DataFrame y validaciones
     df = pd.DataFrame(records)
     

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "best_binary_model": "logistic_regression",
   "best_multilabel_model": "random_forest",
   "binary_test_metrics": {
@@ -14,12 +14,71 @@
     "micro_f1": 1.0,
     "macro_f1": 1.0
   },
+  "per_language_models": {
+    "python": {
+      "languages": [
+        "python"
+      ],
+      "best_binary_model": "logistic_regression",
+      "best_multilabel_model": "random_forest",
+      "test_metrics": {
+        "samples": 98,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "javascript": {
+      "languages": [
+        "javascript"
+      ],
+      "best_binary_model": "logistic_regression",
+      "best_multilabel_model": "random_forest",
+      "test_metrics": {
+        "samples": 67,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "typescript": {
+      "languages": [
+        "typescript"
+      ],
+      "best_binary_model": "logistic_regression",
+      "best_multilabel_model": "random_forest",
+      "test_metrics": {
+        "samples": 28,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "config": {
+      "languages": [
+        "yaml",
+        "dockerfile"
+      ],
+      "best_binary_model": "logistic_regression",
+      "best_multilabel_model": "random_forest",
+      "test_metrics": {
+        "samples": 12,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    }
+  },
   "category_metrics": {
     "A01:2025": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 24
+      "support": 27
     },
     "A02:2025": {
       "precision": 1.0,
@@ -37,13 +96,13 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 26
+      "support": 29
     },
     "A07:2025": {
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 12
+      "support": 15
     },
     "A08:2025": {
       "precision": 1.0,
@@ -67,7 +126,7 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 12
+      "support": 15
     },
     "API3:2023": {
       "precision": 1.0,
@@ -85,7 +144,7 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1_score": 1.0,
-      "support": 6
+      "support": 9
     },
     "API8:2023": {
       "precision": 1.0,

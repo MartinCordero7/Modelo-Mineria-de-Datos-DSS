@@ -94,12 +94,12 @@ def build_binary_classifier(model_type="random_forest", random_state=42):
             max_depth=16,
             class_weight="balanced_subsample",
             random_state=random_state,
-            n_jobs=-1
+            n_jobs=1
         )
     elif model_type == "svm":
         from sklearn.svm import LinearSVC
         from sklearn.calibration import CalibratedClassifierCV
-        base_svc = LinearSVC(C=1.0, class_weight="balanced", random_state=random_state)
+        base_svc = LinearSVC(C=1.0, class_weight="balanced", max_iter=2000, tol=1e-3, random_state=random_state)
         clf = CalibratedClassifierCV(base_svc)
     else:
         raise ValueError(f"Tipo de modelo no soportado: {model_type}")
@@ -128,15 +128,15 @@ def build_multilabel_classifier(model_type="random_forest", random_state=42):
             max_depth=16,
             class_weight="balanced_subsample",
             random_state=random_state,
-            n_jobs=-1
+            n_jobs=1
         )
     elif model_type == "svm":
         from sklearn.svm import LinearSVC
-        base_estimator = LinearSVC(C=1.0, class_weight="balanced", random_state=random_state)
+        base_estimator = LinearSVC(C=1.0, class_weight="balanced", max_iter=2000, tol=1e-3, random_state=random_state)
     else:
         raise ValueError(f"Tipo de modelo no soportado: {model_type}")
 
-    multilabel_clf = MultiOutputClassifier(base_estimator, n_jobs=-1)
+    multilabel_clf = MultiOutputClassifier(base_estimator, n_jobs=1)
 
     return Pipeline([
         ("features", features),

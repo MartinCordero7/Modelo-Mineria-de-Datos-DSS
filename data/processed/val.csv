@@ -1043,3 +1043,154 @@ SAFE-JS-0619,"app.delete('/api/v1/admin/users/:id', requireRole('ADMIN'), (req, 
     userService.deleteUser(id);
     res.status(200).send('Deleted');
 });",javascript,ESPE-SEC-LAB,espe_sec_lab_bfla_safe_p2,Safe Code (Role-Based Access Control),0,None,None,None,source_code
+SAFE-TS-0623,"@Get(':id')
+findOne(@Param('id', ParseIntPipe) id: number): Promise<Order | null> {
+  return this.orderService.findOne(id);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0627,"constructor(
+  @InjectRepository(Product)
+  private readonly productRepository: Repository<Product>,
+) {}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0631,constructor(private readonly invoiceService: AppService) {},typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0635,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get()
+findAll(): Promise<Order[]> {
+  return this.orderRepository.find();
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0639,"export enum Role18 {
+  CLIENT = 'cliente',
+  OPERATOR = 'operador',
+}
+export const Roles = (...roles: Role18[]) => SetMetadata('roles', roles);",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0643,"@Get(':id')
+findOne(@Param('id', ParseIntPipe) id: number): Promise<Invoice | null> {
+  return this.invoiceService.findOne(id);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0647,"constructor(
+  @InjectRepository(Order)
+  private readonly orderRepository: Repository<Order>,
+) {}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0651,constructor(private readonly productService: AppService) {},typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0655,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get()
+findAll(): Promise<Invoice[]> {
+  return this.invoiceRepository.find();
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0659,"export enum Role38 {
+  CLIENT = 'cliente',
+  OPERATOR = 'operador',
+}
+export const Roles = (...roles: Role38[]) => SetMetadata('roles', roles);",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0663,"@Get(':id')
+findOne(@Param('id', ParseIntPipe) id: number): Promise<Product | null> {
+  return this.productService.findOne(id);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_clean_arch_p3,Safe Code (NestJS TypeScript Boilerplate & ORM),0,None,None,None,source_code
+SAFE-TS-0667,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.categoryRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0670,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.invoiceRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0673,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.categoryRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0676,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.invoiceRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0679,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.categoryRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0682,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.invoiceRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0685,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.categoryRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+SAFE-TS-0688,"async remove(id: string): Promise<void> {
+  const item = await this.findOne(id);
+  await this.invoiceRepository.remove(item);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_auth_safe_p2,Safe Code (NestJS Guards & Service Methods),0,None,None,None,source_code
+VULN-TS-0697,"async searchRaw(term: string): Promise<Product[]> {
+  return this.productRepository.query(`SELECT * FROM product WHERE name = '${term}'`);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_sqli_p3,NestJS TypeORM Raw Query SQL Injection,1,CWE-89,A05:2025,None,source_code
+VULN-TS-0709,"async searchRaw(term: string): Promise<Product[]> {
+  return this.productRepository.query(`SELECT * FROM product WHERE name = '${term}'`);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_sqli_p3,NestJS TypeORM Raw Query SQL Injection,1,CWE-89,A05:2025,None,source_code
+VULN-TS-0721,"async searchRaw(term: string): Promise<Product[]> {
+  return this.productRepository.query(`SELECT * FROM product WHERE name = '${term}'`);
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_sqli_p3,NestJS TypeORM Raw Query SQL Injection,1,CWE-89,A05:2025,None,source_code
+VULN-TS-0698,"async fetchWebhook(dto: WebhookDto) {
+  const res = await firstValueFrom(this.httpService.get(dto.url));
+  return res.data;
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_ssrf_p3,NestJS Unvalidated HttpService SSRF,1,CWE-918,A01:2025,API7:2023,source_code
+VULN-TS-0710,"async fetchWebhook(dto: WebhookDto) {
+  const res = await firstValueFrom(this.httpService.get(dto.url));
+  return res.data;
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_ssrf_p3,NestJS Unvalidated HttpService SSRF,1,CWE-918,A01:2025,API7:2023,source_code
+VULN-TS-0722,"async fetchWebhook(dto: WebhookDto) {
+  const res = await firstValueFrom(this.httpService.get(dto.url));
+  return res.data;
+}",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_ssrf_p3,NestJS Unvalidated HttpService SSRF,1,CWE-918,A01:2025,API7:2023,source_code
+VULN-TS-0699,"JwtModule.register({
+  secret: 'nestjs_hardcoded_jwt_secret_key_999',
+  signOptions: { expiresIn: '24h' },
+})",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_jwt_p3,NestJS Hardcoded JWT Secret,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-TS-0711,"JwtModule.register({
+  secret: 'nestjs_hardcoded_jwt_secret_key_999',
+  signOptions: { expiresIn: '24h' },
+})",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_jwt_p3,NestJS Hardcoded JWT Secret,1,CWE-798,A07:2025,API2:2023,source_code
+VULN-TS-0723,"JwtModule.register({
+  secret: 'nestjs_hardcoded_jwt_secret_key_999',
+  signOptions: { expiresIn: '24h' },
+})",typescript,ESPE-NESTJS-BENCHMARK,nestjs_vuln_jwt_p3,NestJS Hardcoded JWT Secret,1,CWE-798,A07:2025,API2:2023,source_code
+SAFE-JS-0728,"function formatCurrency(amount, currency = 'USD') {
+    return `${currency} ${Number(amount).toFixed(2)}`;
+}",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0731,"app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'UP', service: 'gateway-4' });
+});",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0734,"function formatCurrency(amount, currency = 'USD') {
+    return `${currency} ${Number(amount).toFixed(2)}`;
+}",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0737,"app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'UP', service: 'gateway-10' });
+});",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0740,"function formatCurrency(amount, currency = 'USD') {
+    return `${currency} ${Number(amount).toFixed(2)}`;
+}",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0743,"app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'UP', service: 'gateway-16' });
+});",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0746,"function formatCurrency(amount, currency = 'USD') {
+    return `${currency} ${Number(amount).toFixed(2)}`;
+}",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-JS-0749,"app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'UP', service: 'gateway-22' });
+});",javascript,ESPE-HARD-NEGATIVES,js_boilerplate_safe_p2,Safe Code (Express Healthcheck & Helpers),0,None,None,None,source_code
+SAFE-PY-0752,"def compute_total_1(subtotal: float, tax: float) -> float:
+    return round(subtotal * (1.0 + tax), 2)",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0755,"@app.get('/health')
+def health_check_4():
+    return {'status': 'healthy', 'version': '1.0.4'}",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0758,"def compute_total_7(subtotal: float, tax: float) -> float:
+    return round(subtotal * (1.0 + tax), 2)",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0761,"@app.get('/health')
+def health_check_10():
+    return {'status': 'healthy', 'version': '1.0.10'}",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0764,"def compute_total_13(subtotal: float, tax: float) -> float:
+    return round(subtotal * (1.0 + tax), 2)",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0767,"@app.get('/health')
+def health_check_16():
+    return {'status': 'healthy', 'version': '1.0.16'}",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0770,"def compute_total_19(subtotal: float, tax: float) -> float:
+    return round(subtotal * (1.0 + tax), 2)",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
+SAFE-PY-0773,"@app.get('/health')
+def health_check_22():
+    return {'status': 'healthy', 'version': '1.0.22'}",python,ESPE-HARD-NEGATIVES,py_boilerplate_safe_p2,Safe Code (FastAPI Healthcheck & Pure Functions),0,None,None,None,source_code
