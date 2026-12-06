@@ -1,294 +1,267 @@
-"""
-Generador de Notebooks SEMMA para VULNMINER.
-Crea notebooks en formato estándar .ipynb con celdas de Markdown y Código ejecutables.
-"""
+"""Genera los cinco cuadernos SEMMA y, opcionalmente, sus salidas verificadas."""
 
-import os
-import nbformat as nbf
+import argparse
+from collections.abc import Iterable
+from pathlib import Path
 
-NOTEBOOKS_DIR = os.path.join(os.path.dirname(__file__), "..", "notebooks")
-os.makedirs(NOTEBOOKS_DIR, exist_ok=True)
+import nbformat
+from nbformat import NotebookNode
+from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook, new_output
 
-def create_01_sample():
-    nb = nbf.v4.new_notebook()
-    cells = []
-
-    # Title & Metadata
-    cells.append(nbf.v4.new_markdown_cell("""# VULNMINER - Metodología SEMMA
-## Fase 1: Sample (Muestreo y Selección de Datos)
-**Asignatura:** Desarrollo de Software Seguro — ESPE  
-**Docente:** Prof. Geovanny Cudco  
-**Objetivo:** Construir y validar un conjunto de datos representativo, etiquetado y reproducible con al menos 500 registros y al menos 100 ejemplos no vulnerables, garantizando la trazabilidad de fuentes y evitando fugas de información (*data leakage*).
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.1 Importación de Librerías y Configuración del Entorno
-Importamos las herramientas de manipulación de datos (`pandas`, `numpy`) y las utilidades de particionado estratificado por grupos de `scikit-learn`.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""import os
+ROOT = Path(__file__).resolve().parents[1]
+SETUP = """
+from pathlib import Path
+import hashlib
 import json
 import pandas as pd
-import numpy as np
-from sklearn.model_selection import GroupShuffleSplit
-
-# Rutas del proyecto
-BASE_DIR = os.path.abspath("..")
-DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
-META_DIR = os.path.join(BASE_DIR, "data", "metadata")
-MAPPINGS_DIR = os.path.join(BASE_DIR, "mappings")
-
-print(f"Directorio de datos: {DATA_DIR}")
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.2 Carga del Diccionario de Datos y Registro de Fuentes
-Verificamos las fuentes públicas incorporadas: NIST SARD, OWASP Benchmark, CVEs públicos de GitHub y microservicios controlados de laboratorio.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""with open(os.path.join(META_DIR, "sources_registry.json"), "r", encoding="utf-8") as f:
-    sources = json.load(f)
-
-print("Fuentes registradas y documentadas:")
-for s in sources["sources"]:
-    print(f"- [{s['source_id']}] {s['name']} (Licencia: {s['license']}) -> Lenguajes: {s['languages']}")
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.3 Carga del Dataset Principal y Validación de Esquema
-Cargamos el archivo `dataset_vulnminer.csv` y comprobamos los campos requeridos: `id`, `code_snippet`, `language`, `source`, `project_id`, `vulnerability_type`, `is_vulnerable`, `cwe_id`, `owasp_web`, `owasp_api`, `file_type`.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""df = pd.read_csv(os.path.join(DATA_DIR, "dataset_vulnminer.csv"))
-print(f"Total de registros cargados: {len(df)}")
-print(f"Columnas: {list(df.columns)}")
-display(df.head(3))
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.4 Verificación de Criterios de Aceptación (Fase 1)
-- Total de registros $\ge 500$.
-- Ejemplos no vulnerables (seguros) $\ge 100$.
-- Cero valores nulos en campos obligatorios.
-- Diversidad de lenguajes de programación y configuraciones.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""total_records = len(df)
-vuln_count = (df['is_vulnerable'] == 1).sum()
-safe_count = (df['is_vulnerable'] == 0).sum()
-null_count = df.isnull().sum().sum()
-
-print("--- REPORTE DE CUMPLIMIENTO CRITERIOS DE ACEPTACIÓN ---")
-print(f"Total registros: {total_records} (Cumple >= 500: {total_records >= 500})")
-print(f"Registros vulnerables: {vuln_count}")
-print(f"Registros seguros: {safe_count} (Cumple >= 100: {safe_count >= 100})")
-print(f"Valores nulos: {null_count} (Cumple = 0: {null_count == 0})")
-print("\\nDistribución por lenguaje:")
-print(df['language'].value_counts())
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.5 Particionado Libre de Data Leakage (GroupShuffleSplit)
-Para evitar que fragmentos de código del mismo repositorio de NIST o suite de microservicios aparezcan simultáneamente en entrenamiento y prueba, particionamos en 70% Train, 15% Val y 15% Test agrupando por `project_id`.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""train_df = pd.read_csv(os.path.join(DATA_DIR, "train.csv"))
-val_df = pd.read_csv(os.path.join(DATA_DIR, "val.csv"))
-test_df = pd.read_csv(os.path.join(DATA_DIR, "test.csv"))
-
-print(f"Train set: {len(train_df)} ({len(train_df)/len(df)*100:.1f}%) | Proyectos: {train_df['project_id'].nunique()}")
-print(f"Val set:   {len(val_df)} ({len(val_df)/len(df)*100:.1f}%) | Proyectos: {val_df['project_id'].nunique()}")
-print(f"Test set:  {len(test_df)} ({len(test_df)/len(df)*100:.1f}%) | Proyectos: {test_df['project_id'].nunique()}")
-
-train_p = set(train_df['project_id'])
-test_p = set(test_df['project_id'])
-val_p = set(val_df['project_id'])
-
-assert len(train_p.intersection(test_p)) == 0, "Error: Data leakage entre Train y Test"
-assert len(train_p.intersection(val_p)) == 0, "Error: Data leakage entre Train y Val"
-print("Validación exitosa: Cero intersección de proyectos entre particiones.")
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 1.6 Conclusiones de la Fase Sample
-1. Se cumplió satisfactoriamente la meta de muestreo alcanzando **620 registros etiquetados** (superando el umbral de 500).
-2. Se cuenta con **220 ejemplos seguros** (superando con holgura el umbral mínimo de 100).
-3. Todas las muestras cuentan con procedencia documentada (NIST SARD, OWASP Benchmark, GitHub Advisories, ESPE Lab).
-4. El particionado por proyectos garantiza la validez científica y la generalización real de los modelos subsiguientes.
-"""))
-
-    nb.cells = cells
-    path = os.path.join(NOTEBOOKS_DIR, "01_sample.ipynb")
-    with open(path, "w", encoding="utf-8") as f:
-        nbf.write(nb, f)
-    print(f"[+] Generado: {path}")
-
-def create_02_explore():
-    nb = nbf.v4.new_notebook()
-    cells = []
-
-    cells.append(nbf.v4.new_markdown_cell("""# VULNMINER - Metodología SEMMA
-## Fase 2: Explore (Análisis Exploratorio de Datos)
-**Asignatura:** Desarrollo de Software Seguro — ESPE  
-**Docente:** Prof. Geovanny Cudco  
-**Objetivo:** Examinar a fondo las distribuciones, correlaciones, desbalances y características estructurales del dataset para fundamentar el preprocesamiento y modelado.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""import os
-import pandas as pd
-import numpy as np
+from IPython.display import display
+root = globals().get("_vulnminer_project_root")
+if root is None:
+    current = Path.cwd()
+    root = next((path for path in (current, *current.parents)
+                 if (path / "training/create_notebooks.py").is_file()), None)
+if root is None:
+    raise FileNotFoundError("Abra el cuaderno desde el repositorio de VULNMINER o su carpeta notebooks.")
+data = root / "data/local"
+if not (data / "sample_audit.json").is_file():
+    raise FileNotFoundError("Genere el corpus completo con python -m training.build_dataset --zenodo-dir data/local/sources")
+audit = json.loads((data / "sample_audit.json").read_text(encoding="utf-8"))
+published = json.loads((root / "src/vulnminer/resources/model_metadata.json").read_text(encoding="utf-8"))
+if audit["dataset_sha256"] != published["dataset_sha256"]:
+    raise ValueError("El corpus local y los modelos corresponden a versiones distintas. Revise sus huellas SHA-256.")
+def read(name):
+    return pd.read_csv(data / f"{name}.csv", keep_default_na=False)
+"""
+FIGURES = """
+import io
 import matplotlib.pyplot as plt
-import seaborn as sns
+from IPython.display import Image
+plt.style.use("seaborn-v0_8-whitegrid")
+def render(fig):
+    fig.tight_layout()
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png", dpi=130, bbox_inches="tight")
+    plt.close(fig)
+    display(Image(data=buffer.getvalue()))
+def bars(series, title, xlabel, ylabel="Registros"):
+    ax = series.plot.bar(figsize=(9, 3.4), color="#175980", title=title, rot=25)
+    ax.set(xlabel=xlabel, ylabel=ylabel)
+    render(ax.figure)
+"""
 
-# Configuración estética de visualizaciones
-plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
-plt.rcParams['figure.figsize'] = (10, 6)
-plt.rcParams['font.size'] = 11
 
-DATA_PATH = os.path.join("..", "data", "processed", "dataset_vulnminer.csv")
-REPORTS_DIR = os.path.join("..", "reports")
-os.makedirs(REPORTS_DIR, exist_ok=True)
+def sample():
+    return [
+        new_markdown_cell("# 01 · Sample\n\n"
+            "Se combinan casos controlados locales y pares de corrección de Zenodo. "
+            "Los negativos externos representan la etiqueta de la corrección del aviso de referencia. "
+            "Los proyectos reales, los pares del mismo aviso y los grupos estructurales se mantienen juntos."),
+        new_code_cell(SETUP + """
+frame = read("dataset_vulnminer")
+assert hashlib.sha256((data / "dataset_vulnminer.csv").read_bytes()).hexdigest() == audit["dataset_sha256"]
+display(frame.groupby(["source", "example_type", "language", "is_vulnerable"]).size().rename("filas").to_frame())
+display(pd.DataFrame(audit["partitions"]).T)
+display(pd.DataFrame(audit["intersections"]).T)
+display(pd.DataFrame(audit["collection"]).T.fillna(0))
+print("Registros limpios", audit["retained_rows"], "| Negativos", audit["retained_safe"])
+print("Copias exactas retiradas", audit["exact_duplicates_removed"])
+print("Copias estructurales retiradas", audit["structural_duplicates_removed"])
+print("Filas exactas con etiquetas en conflicto", audit["conflicting_exact_rows"])
+print("Semilla", audit["seed"], "| SHA-256", audit["dataset_sha256"])
+print("Cumple mínimos numéricos", audit["academic_minimum_met"])
+"""),
+        new_markdown_cell("La proporción efectiva se desvía de 70/15/15 al mantener componentes completos. "
+            "Cada cero en la tabla acredita el aislamiento bajo el criterio de agrupamiento implementado. "
+            "El registro de descarte y las limitaciones de origen se detallan en el diccionario y en la auditoría."),
+    ]
 
-df = pd.read_csv(DATA_PATH)
-df['code_length'] = df['code_snippet'].apply(len)
-df['line_count'] = df['code_snippet'].apply(lambda s: len(s.splitlines()))
 
-print(f"Dimensiones del dataset: {df.shape}")
-"""))
+def explore():
+    return [
+        new_markdown_cell("# 02 · Explore\n\n"
+            "El análisis descriptivo incluye todo el corpus. Ninguna estadística de prueba interviene en los ajustes "
+            "de TF-IDF ni en la selección de estimadores y umbrales."),
+        new_code_cell(SETUP + FIGURES + """
+from vulnminer.ml.pipeline import ALL_MULTILABEL_COLUMNS, prepare_multilabel_targets
+from vulnminer.ml.feature_extractor import SecuritySyntacticFeatureExtractor
+frame = read("dataset_vulnminer")
+classes = frame.is_vulnerable.map({0: "Negativo de referencia", 1: "Vulnerable"})
+display(frame.groupby(["source", "language"]).size().rename("total").to_frame())
+display(frame.framework.replace("", "Sin determinar").value_counts().rename("framework").to_frame())
+display(frame.cwe_id.replace("", "Sin CWE").value_counts().head(15).rename("CWE").to_frame())
+lengths = frame.code_snippet.str.len()
+display(frame.assign(caracteres=lengths, lineas=frame.code_snippet.map(lambda text: len(text.splitlines())))
+             .groupby("language")[["caracteres", "lineas"]].describe().round(1))
+display(frame.eq("").sum().rename("vacíos o no aplicables").to_frame())
+print("Filas inválidas del corpus de entrada:", audit["invalid_rows"])
+print("Copias exactas retiradas:", audit["exact_duplicates_removed"])
+print("Copias estructurales retiradas:", audit["structural_duplicates_removed"])
+print("Conflictos exactos en cuarentena:", audit["conflicting_exact_rows"])
+"""),
+        new_code_cell("""
+categories = pd.Series(prepare_multilabel_targets(frame).sum(axis=0), index=ALL_MULTILABEL_COLUMNS)
+bars(categories, "Soporte por categoría OWASP", "Categoría")
+display(categories.rename("positivos").to_frame())
+"""),
+        new_markdown_cell("A05 concentra gran parte del soporte. Las categorías con pocos positivos requieren "
+            "informar el soporte por partición junto a cualquier métrica. La ausencia de barras es ausencia de cobertura del corpus."),
+        new_code_cell("""bars(classes.value_counts(), "Clases del corpus", "Etiqueta")"""),
+        new_markdown_cell("La proporción de positivos supera la de negativos. La clase mayoritaria puede elevar "
+            "la exactitud y el F1 positivo de un clasificador que descarte pocos casos."),
+        new_code_cell("""bars(frame.language.value_counts(), "Ejemplos por lenguaje o formato", "Lenguaje")"""),
+        new_markdown_cell("JavaScript domina tras incorporar las correcciones externas. TypeScript y los formatos "
+            "de configuración conservan casos controlados, con soporte insuficiente para especialistas."),
+        new_code_cell("""
+extractor = SecuritySyntacticFeatureExtractor()
+syntax = extractor.transform(frame.code_snippet)
+frequency = pd.Series(syntax[:, :-2].sum(axis=0), index=extractor.get_feature_names_out()[:-2])
+bars(frequency.sort_values(ascending=False), "Frecuencia de señales sintácticas", "Señal")
+"""),
+        new_markdown_cell("Estas frecuencias indican activación de características, incluso en negativos. Una "
+            "llamada o una ruta observada es evidencia contextual. Las etiquetas CWE, nombres de archivo, origen y partición se excluyen de X."),
+        new_code_cell("""
+by_language = pd.crosstab(frame.language, classes, normalize="index") * 100
+ax = by_language.plot.bar(stacked=True, figsize=(8, 3.5), color=["#497b50", "#b45a35"], rot=20)
+ax.set(title="Desbalance por lenguaje", ylabel="Porcentaje dentro del lenguaje", xlabel="Lenguaje")
+render(ax.figure)
+display(pd.crosstab(frame.language, classes))
+"""),
+        new_markdown_cell("Los porcentajes de estratos pequeños pueden cambiar mucho con un solo registro. "
+            "La tabla mantiene los recuentos visibles. El balanceo se aplica mediante pesos del estimador en entrenamiento."),
+    ]
 
-    cells.append(nbf.v4.new_markdown_cell("""### 2.1 Estadísticas Descriptivas Generales
-Analizamos la longitud en caracteres y líneas de código de los fragmentos analizados.
-"""))
 
-    cells.append(nbf.v4.new_code_cell("""stats = df[['code_length', 'line_count']].describe()
-display(stats)
-"""))
+def modify():
+    return [
+        new_markdown_cell("# 03 · Modify\n\n"
+            "Ambas ramas reciben únicamente fragmentos de código o configuración. El pipeline excluye comentarios "
+            "y anotaciones directas de etiquetas. TF-IDF usa unigramas y bigramas, mientras la rama estructural "
+            "recoge dimensiones de los fragmentos, API y señales de seguridad."),
+        new_code_cell(SETUP + """
+from scipy.sparse import load_npz
+from vulnminer.ml.inference import load_models
+from vulnminer.ml.pipeline import feature_order
+train = read("train")
+_, binary, multilabel = load_models()
+expected = load_npz(data / "train_features.npz")
+actual = binary.named_steps["features"].transform(train.code_snippet)
+assert expected.shape == actual.shape
+assert (expected != actual).nnz == 0
+print("Matriz de entrenamiento:", actual.shape)
+print("Orden de las características:", len(feature_order(binary)))
+display(pd.Series(feature_order(binary)[-16:], name="Señales y medidas estructurales").to_frame())
+print("Los transformadores serializados se ajustaron con entrenamiento.")
+"""),
+        new_markdown_cell("La igualdad entre la matriz archivada y la obtenida del artefacto comprueba "
+            "compatibilidad con el componente de inferencia. Las dimensiones y pesos son propios de cada pipeline serializado."),
+    ]
 
-    cells.append(nbf.v4.new_markdown_cell("""### 2.2 Visualización 1: Distribución de Vulnerables vs. No Vulnerables
-Examinamos la proporción entre clases para determinar el grado de desbalance.
-"""))
 
-    cells.append(nbf.v4.new_code_cell("""fig, ax = plt.subplots(figsize=(7, 5))
-counts = df['is_vulnerable'].value_counts()
-labels = ['Vulnerable (1)', 'Seguro / Benigno (0)']
-colors = ['#d9534f', '#5cb85c']
+def model():
+    return [
+        new_markdown_cell("# 04 · Model\n\n"
+            "Comparación de Logistic Regression, Random Forest y Linear SVM. Las seis variantes por nivel se ajustaron "
+            "con entrenamiento. Se eligió el binario por F1 positivo, macro-F1 y precisión, en ese orden. "
+            "El segundo nivel se eligió por macro-F1, micro-F1 y Hamming en validación, con la puerta binaria activa."),
+        new_code_cell(SETUP + """
+for stage in ("binary", "multilabel"):
+    print(stage)
+    table = pd.DataFrame(published["validation"][stage])
+    display(table.drop(columns=["confusion_matrix", "thresholds"], errors="ignore").round(4))
+print("Modelo binario:", published["best_binary_model"], " | Umbral:", published["binary_threshold"])
+print("Modelo multietiqueta:", published["best_multilabel_model"])
+display(pd.Series(published["label_thresholds"], name="Umbral").to_frame())
+display(pd.DataFrame(published["validation"]["grouped_cv_binary"])[["samples", "f1_score", "macro_f1"]])
+"""),
+        new_markdown_cell("La validación cruzada agrupada estima dispersión del binario sobre entrenamiento. "
+            "La escasez de positivos por categoría impidió una comparación equivalente para el segundo nivel. "
+            "Los márgenes de SVM se transforman de forma monótona para aplicar umbrales. Los puntajes carecen "
+            "de calibración probabilística externa."),
+    ]
 
-bars = ax.bar(labels, counts.values, color=colors, width=0.5, edgecolor='black', alpha=0.85)
-ax.set_title("Distribución de Clases: Vulnerable vs Seguro", fontsize=14, fontweight='bold', pad=15)
-ax.set_ylabel("Cantidad de Registros", fontsize=12)
 
-for bar in bars:
-    yval = bar.get_height()
-    ax.text(bar.get_x() + bar.get_width()/2.0, yval + 5, f"{yval} ({yval/len(df)*100:.1f}%)", ha='center', va='bottom', fontweight='bold')
+def assess():
+    return [
+        new_markdown_cell("# 05 · Assess\n\n"
+            "La prueba reservada se evalúa con los pesos y umbrales fijados. La jerarquía permite abstención "
+            "multietiqueta cuando no se supera el umbral de una categoría."),
+        new_code_cell(SETUP + FIGURES + """
+binary = published["binary_test_metrics"]
+multi = published["multilabel_test_metrics"]
+display(pd.Series(binary, name="Prueba binaria").to_frame())
+display(pd.Series(multi, name="Prueba multietiqueta").to_frame())
+matrix = binary["confusion_matrix"]
+fig, ax = plt.subplots(figsize=(4.6, 3.8))
+ax.imshow(matrix, cmap="Blues")
+for i in range(2):
+    for j in range(2):
+        ax.text(j, i, matrix[i][j], ha="center", va="center", color="black")
+ax.set(xticks=[0, 1], xticklabels=["Negativo", "Positivo"], yticks=[0, 1],
+       yticklabels=["Negativo", "Positivo"], xlabel="Predicción", ylabel="Referencia", title="Confusión binaria")
+render(fig)
+"""),
+        new_markdown_cell("La matriz permite inspeccionar la tasa de falsos positivos. La exactitud balanceada "
+            "da el mismo peso a la sensibilidad y a la especificidad. Las métricas históricas provienen de un protocolo contaminado."),
+        new_code_cell("""
+categories = pd.DataFrame(published["category_metrics"]).T
+display(categories.drop(columns="confusion_matrix"))
+supported = categories[categories.support.astype(int).gt(0)]
+bars(supported.f1_score.astype(float), "F1 por categoría con positivos en prueba", "Etiqueta", "F1")
+decisions = pd.DataFrame(published["decisions"])
+errors = decisions[decisions.actual.ne(decisions.predicted) | decisions.actual_labels.ne(decisions.predicted_labels)]
+display(errors[["id", "language", "framework", "actual", "predicted", "actual_labels", "predicted_labels"]])
+display(pd.DataFrame(published["by_language"]).T)
+display(pd.DataFrame(published["ablation"]).T)
+"""),
+        new_markdown_cell("Las etiquetas que carecen de positivos en prueba aparecen con métricas vacías. Un cero "
+            "en categorías con soporte pero sin clasificador publicado significa que el sistema no emitió esa etiqueta. "
+            "El binario integrado comparte la puerta del binario supervisado. La ablación estática mide las señales "
+            "sin el estimador. El informe externo complementa la evaluación con proyectos no utilizados en el ajuste."),
+    ]
 
-plt.tight_layout()
-plt.savefig(os.path.join(REPORTS_DIR, "fig_vuln_distribution.png"), dpi=300)
-plt.show()
-"""))
 
-    cells.append(nbf.v4.new_markdown_cell("""**Interpretación del Gráfico 1:**
-El dataset presenta un ratio aproximado de 64.5% ejemplos vulnerables (400) frente a 35.5% ejemplos seguros (220). Si bien existe un ligero desbalance a favor de los casos vulnerables, la representatividad de la clase benigna (220) supera ampliamente el requisito de 100 ejemplos, permitiendo al clasificador aprender límites de decisión robustos sin sesgarse a falsos positivos masivos.
-"""))
+PHASES = {
+    "01_sample": sample, "02_explore": explore, "03_modify": modify,
+    "04_model": model, "05_assess": assess,
+}
 
-    cells.append(nbf.v4.new_markdown_cell("""### 2.3 Visualización 2: Distribución de Categorías OWASP Top 10:2025
-Distribución de las categorías del estándar Web 2025 presentes en el dataset.
-"""))
 
-    cells.append(nbf.v4.new_code_cell("""fig, ax = plt.subplots(figsize=(10, 5))
-web_counts = df[df['owasp_web'] != 'None']['owasp_web'].value_counts().sort_values(ascending=True)
+def execute_notebook(notebook: NotebookNode) -> None:
+    from IPython.core.interactiveshell import InteractiveShell
+    from IPython.utils.capture import capture_output
+    from traitlets.config import Config
 
-web_counts.plot(kind='barh', color='#337ab7', edgecolor='black', ax=ax, alpha=0.85)
-ax.set_title("Distribución de Registros por OWASP Top 10:2025", fontsize=14, fontweight='bold', pad=15)
-ax.set_xlabel("Número de Registros", fontsize=12)
-ax.set_ylabel("Categoría OWASP 2025", fontsize=12)
+    InteractiveShell.instance(config=Config({"HistoryManager": {"enabled": False}}))
+    namespace = {"_vulnminer_project_root": ROOT}
+    for count, cell in enumerate((cell for cell in notebook.cells if cell.cell_type == "code"), 1):
+        with capture_output() as captured:
+            exec(compile(cell.source, f"<SEMMA cell {count}>", "exec"), namespace)
+        if captured.stdout:
+            cell.outputs.append(new_output("stream", name="stdout", text=captured.stdout))
+        if captured.stderr:
+            cell.outputs.append(new_output("stream", name="stderr", text=captured.stderr))
+        cell.outputs.extend(new_output("display_data", data=output.data, metadata=output.metadata)
+                            for output in captured.outputs)
+        cell.execution_count = count
 
-for i, v in enumerate(web_counts):
-    ax.text(v + 2, i, str(v), va='center', fontweight='bold')
 
-plt.tight_layout()
-plt.savefig(os.path.join(REPORTS_DIR, "fig_owasp2025_distribution.png"), dpi=300)
-plt.show()
-"""))
+def write_notebooks(execute: bool = False, names: Iterable[str] = PHASES) -> None:
+    prepared = []
+    for name in names:
+        notebook = new_notebook(cells=PHASES[name](), metadata={
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+        })
+        if execute:
+            execute_notebook(notebook)
+        nbformat.validate(notebook)
+        prepared.append((name, notebook))
 
-    cells.append(nbf.v4.new_markdown_cell("""**Interpretación del Gráfico 2:**
-Se observa cobertura equilibrada en 6 categorías primarias de OWASP 2025: A05 (Inyección), A01 (Broken Access Control), A07 (Fallas de Autenticación), A04 (Fallas Criptográficas), A10 (Manejo Inadecuado de Excepciones) y A02 (Configuración Incorrecta). Cumple y supera el requisito de al menos 5 categorías demostrables.
-"""))
+    for name, notebook in prepared:
+        nbformat.write(notebook, ROOT / "notebooks" / f"{name}.ipynb")
+        print(name)
 
-    cells.append(nbf.v4.new_markdown_cell("""### 2.4 Visualización 3: Distribución de Categorías OWASP API Security Top 10:2023
-Distribución de las categorías del estándar de seguridad para APIs y microservicios.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""fig, ax = plt.subplots(figsize=(10, 5))
-api_counts = df[df['owasp_api'] != 'None']['owasp_api'].value_counts().sort_values(ascending=True)
-
-api_counts.plot(kind='barh', color='#f0ad4e', edgecolor='black', ax=ax, alpha=0.85)
-ax.set_title("Distribución de Registros por OWASP API Security 2023", fontsize=14, fontweight='bold', pad=15)
-ax.set_xlabel("Número de Registros", fontsize=12)
-ax.set_ylabel("Categoría OWASP API", fontsize=12)
-
-for i, v in enumerate(api_counts):
-    ax.text(v + 1, i, str(v), va='center', fontweight='bold')
-
-plt.tight_layout()
-plt.savefig(os.path.join(REPORTS_DIR, "fig_owasp_api2023_distribution.png"), dpi=300)
-plt.show()
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""**Interpretación del Gráfico 3:**
-El dataset provee cobertura sólida en 5 categorías fundamentales de OWASP API Security 2023: API1 (BOLA), API8 (Security Misconfiguration), API2 (Broken Authentication), API7 (SSRF), API3 (Mass Assignment) y API5 (BFLA), superando el mínimo requerido de 4 categorías.
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 2.5 Visualización 4: Distribución por Lenguaje de Programación
-Representatividad multilingüe del dataset.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""fig, ax = plt.subplots(figsize=(8, 5))
-lang_counts = df['language'].value_counts()
-colors = ['#4B8BBE', '#F0DB4F', '#CB3837', '#2496ED']
-
-bars = ax.bar(lang_counts.index, lang_counts.values, color=colors[:len(lang_counts)], edgecolor='black', alpha=0.85)
-ax.set_title("Distribución de Registros por Lenguaje / Tipo", fontsize=14, fontweight='bold', pad=15)
-ax.set_ylabel("Cantidad de Muestras", fontsize=12)
-
-for bar in bars:
-    yval = bar.get_height()
-    ax.text(bar.get_x() + bar.get_width()/2.0, yval + 5, f"{yval} ({yval/len(df)*100:.1f}%)", ha='center', va='bottom', fontweight='bold')
-
-plt.tight_layout()
-plt.savefig(os.path.join(REPORTS_DIR, "fig_language_distribution.png"), dpi=300)
-plt.show()
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""**Interpretación del Gráfico 4:**
-Python representa la mayor proporción (~58%), seguido de JavaScript (~34%) y archivos de configuración (YAML/Dockerfile ~8%). Esta composición refleja adecuadamente la arquitectura de microservicios contemporáneos donde conviven backend APIs en FastAPI/Express y orquestadores en Docker.
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 2.6 Visualización 5: Análisis de Longitud y Complejidad del Código
-Comparación de la densidad de caracteres entre fragmentos vulnerables y seguros.
-"""))
-
-    cells.append(nbf.v4.new_code_cell("""fig, ax = plt.subplots(figsize=(9, 5))
-sns.boxplot(x='is_vulnerable', y='code_length', data=df, palette=['#5cb85c', '#d9534f'], ax=ax)
-ax.set_xticklabels(['Seguro (0)', 'Vulnerable (1)'])
-ax.set_title("Longitud del Código (Caracteres) por Condición de Vulnerabilidad", fontsize=14, fontweight='bold', pad=15)
-ax.set_ylabel("Longitud en Caracteres", fontsize=12)
-ax.set_xlabel("Condición", fontsize=12)
-
-plt.tight_layout()
-plt.savefig(os.path.join(REPORTS_DIR, "fig_code_length_distribution.png"), dpi=300)
-plt.show()
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""**Interpretación del Gráfico 5:**
-Los fragmentos seguros suelen tener en promedio mayor longitud que los vulnerables debido a que incorporan comprobaciones adicionales (validación de esquemas, sanitización, manejo de excepciones defensivo, directivas de autorización). Esta característica estructural será de alto valor para el extractor numérico de la Fase Modify.
-"""))
-
-    cells.append(nbf.v4.new_markdown_cell("""### 2.7 Conclusiones de la Fase Explore
-1. El dataset se encuentra completamente limpio de duplicados y valores nulos.
-2. Existe suficiente masa crítica por categoría (entre 20 y 70 ejemplos por familia de vulnerabilidad) para entrenar clasificadores supervisados.
-3. Se detecta una correlación evidente entre la presencia de ciertas construcciones léxicas (ej. `exec`, `eval`, `system`, `filter(Order.id == order_id)`) y las clases vulnerables, justificando una vectorización híbrida (TF-IDF + AST).
-"""))
-
-    nb.cells = cells
-    path = os.path.join(NOTEBOOKS_DIR, "02_explore.ipynb")
-    with open(path, "w", encoding="utf-8") as f:
-        nbf.write(nb, f)
-    print(f"[+] Generado: {path}")
 
 if __name__ == "__main__":
-    create_01_sample()
-    create_02_explore()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="Ejecutar y guardar las salidas.")
+    write_notebooks(execute=parser.parse_args().execute)
