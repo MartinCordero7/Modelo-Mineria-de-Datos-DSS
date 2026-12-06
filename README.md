@@ -17,7 +17,16 @@ cd ruta/al/proyecto-microservicios
 vulnminer scan . --standards owasp2025,api2023 --format json,html --output ./reportes
 ```
 
-En Linux o macOS, active el entorno con `source .venv/bin/activate`. También puede instalar el wheel generado con `python -m pip wheel --no-deps --wheel-dir dist .` y `python -m pip install dist/vulnminer-2.0.1-py3-none-any.whl`. El wheel se probó desde las raíces de dos proyectos. [Manual y demostración](docs/manual_usuario.md).
+En Linux o macOS, active el entorno con `source .venv/bin/activate`. Para distribuir la herramienta, genere el wheel con `python -m pip wheel --no-deps --wheel-dir dist .` e instálelo con `python -m pip install dist/vulnminer-2.1.0-py3-none-any.whl`. [Manual y demostración](docs/manual_usuario.md).
+
+## Integración continua
+
+```bash
+vulnminer ci . --base-sha "$BASE_SHA" --head-sha "$HEAD_SHA" \
+  --policy /ruta/confiable/security-policy.yml --output ./reportes
+```
+
+`ci` lee el árbol Git de `HEAD_SHA`, compara sus archivos con el ancestro común de ambos commits y analiza los servicios afectados o el proyecto completo con `--mode full`. Escribe `analisis-ci.json` y devuelve **0** si satisface la política, **1** si hay hallazgos bloqueantes o **2** si existe un fallo de ejecución. `scan` conserva su comportamiento y sus formatos JSON y HTML. [Contrato de CI y ejemplos](docs/CI_INTEGRATION.md) · [Política de ejemplo](security-policy.yml).
 
 ## Resultados
 
